@@ -1217,7 +1217,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #f961cd;
+  background: #5be020;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -1619,7 +1619,7 @@ pre code {
   width: 100%;
 }
 .with-love {
-  color: #37726e;
+  color: #ff6414;
   display: inline-block;
   margin: 0 5px;
 }

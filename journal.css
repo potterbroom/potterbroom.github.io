@@ -1,69 +1,128 @@
-/* A lake at dusk */
-:root { --ink:#183e40; --leaf:#236660; --muted:#607471; --rule:#dee5df; --paper:#fdfcf9; }
-body { margin:0; background:var(--paper); color:#304544; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
-body .headband, .site-nav-toggle, .site-nav-search, .logo-line {display:none!important}
-body .header, body .main-inner, body .footer-inner { width:min(92vw,1000px); margin:0 auto; padding:0; }
-body .header { display:flex; flex-direction:column; }
-.header .site-nav { order:-1; display:block!important; height:auto!important; }
-.header .main-menu { display:flex; align-items:center; gap:32px; margin:0; padding:0; height:85px; }
-.header .main-menu:before { content:""; width:36px; height:36px; background:url(/images/mark.svg) center/contain no-repeat; margin-right:auto; }
-.header .menu .menu-item { margin:0; display:block; }
-.header .menu .menu-item a { display:block; padding:5px 0; font-size:15px; font-weight:500; color:var(--ink); border:0; background:none; }
-.header .menu .menu-item a:hover, .header .menu .menu-item a.menu-item-active, .header .menu .menu-item-active a { box-shadow:0 2px var(--leaf); color:var(--leaf); }
-.menu-item-search a:before {font-family:"Font Awesome 7 Free";font-weight:900;content:"\f002";margin-right:8px;font-size:13px}
-.header .site-brand-container { background:#f6f5ed url('/images/lake.svg') center/cover no-repeat; display:flex; align-items:center; aspect-ratio:1000/246; border-radius:14px; }
-.header .site-meta { margin:0; text-align:left; padding-left:6%; }
-.header .brand { padding:0; background:none; color:var(--ink); border:none; }
-.header .site-title, .post-title, .post-title-link, .post-body h2 { font-family:Georgia,"Songti SC",SimSun,serif; color:var(--ink); font-weight:700; }
-.header .site-title { font-size:clamp(24px,3.3vw,40px); line-height:1.4; }
-.header .site-subtitle { font-size:15px; margin:10px 0 0; color:#48645f; letter-spacing:.2em; }
-body .main-inner { max-width:734px; width:min(86vw,734px); padding:55px 0 60px; }
-main .post-block {margin:0; padding:0; background:transparent}
-main .post-header, main .post-title, main .post-meta, main .post-button { text-align:left; }
-main .post-header { margin:0 0 25px; }
-main .post-title { font-size:30px; line-height:1.5; margin:0; }
-main .post-meta { margin:8px 0 0; color:var(--muted); font-size:14px; }
-main .post-meta a { color:var(--leaf); border:none; }
-main .post-body {font-size:17px; line-height:2; text-align:left; }
-main .post-body p {margin:0 0 1em;}
-main .post-body a, main .post-tags a {color:var(--leaf); border-color:#9abbb3;}
-main .post-body blockquote {border-left:3px solid #d77756; color:#345e59; background:#f3f5ef; padding:14px 20px;}
-main .post-body blockquote p:last-child {margin:0}
-main .post-button { margin:24px 0 0; }
-main .post-button .btn { background:var(--leaf); color:white; border:none; border-radius:6px; padding:6px 19px; font-size:15px; }
-main .post-button .btn:hover {background:var(--ink);color:white}
-main .post-eof {background:var(--rule);width:100%;margin:44px auto;}
-body .footer { background:none; color:var(--muted); padding:0; }
-body .footer-inner { display:flex; border-top:1px solid var(--rule); justify-content:space-between; align-items:center; font-size:14px; padding:22px 0; }
-.reading-links a {color:var(--leaf); border:0; margin-left:22px}
-.reading-links a:hover {text-decoration:underline}
-@media(max-width:760px){
-  .header .main-menu {height:68px; gap:0; justify-content:space-between}
-  .header .main-menu:before {width:26px;height:26px;margin:0}
-  .header .menu .menu-item a {font-size:14px}
-  .menu-item-search a:before {display:none}
-  .header .site-brand-container {aspect-ratio:auto; height:clamp(188px,39vw,234px); background-position: right bottom; background-size:100% auto; align-items:flex-start; }
-  .header .site-meta {padding:20px 0 0 6%}
-  .header .site-title {font-size:clamp(23px,5.7vw,31px)}
-  .header .site-subtitle {font-size:13px;margin-top:5px}
-  body .main-inner {padding:32px 0 44px;}
-  main .post-title { font-size:26px }
-  main .post-body {font-size:16px}
-  main .post-header {margin-bottom:18px}
-  body .footer-inner {font-size:12px}
-  .reading-links a {margin-left:12px}
+/* Swiss edition. Scale the masthead and lead story on one shared grid. */
+:root {
+  --accent:#ff6515; --ink:#080808; --rule:2px solid var(--ink);
+  --unit:min(1vw,16px); --page:min(95.84vw,1534px);
+  --font: "Helvetica Neue",Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --text-color:var(--ink); --link-color:var(--ink); --link-hover-color:var(--ink);
 }
-
-.header .site-nav {visibility:visible; padding:0; overflow:visible}
-.header .main-menu {border:none}
-body .footer-inner {flex-direction:row}
+body {margin:0; font:16px/1.55 var(--font); background:#fff; color:var(--ink)}
+:is(a,button,[role="button"]):focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+a {color:inherit; border:none}
+a:hover {color:inherit}
+.headband,.site-nav-search,.site-nav-toggle,.site-subtitle,.logo-line,.with-love {display:none!important}
+body .header,body .main-inner,body .footer-inner {margin:0 auto;width:var(--page);padding:0;box-sizing:border-box}
+body header.header {display:flex;align-items:center;justify-content:space-between;border-bottom:var(--rule);min-height:calc(6 * var(--unit));padding-bottom:.4vw}
+.header .site-brand-container,.header .site-meta,.header .brand {background:none;margin:0;padding:0;display:block;color:var(--ink);text-align:left;line-height:1.14}
+.header .site-title {color:inherit;font:850 calc(4.18 * var(--unit))/1.16 var(--font);letter-spacing:-.046em;margin:0}
+.header .site-nav {visibility:visible;height:auto;overflow:visible;padding:0}
+.header .main-menu {display:flex;align-items:center;gap:calc(3.35 * var(--unit));padding:0;margin:0;border:none}
+.header .main-menu .menu-item {display:block;margin:0}
+.header .menu-item a {position:relative; padding:.35em 0; color:var(--ink);background:none!important;border:none;font:750 clamp(15px,1.83vw,30px)/1.4 var(--font)}
+.header .menu-item a:after {content:""; position:absolute;left:0;right:0;bottom:-.1em;background:var(--accent);height:.22em;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.header .menu-item a:is(.menu-item-active,:focus-visible,:hover):after {transform:scaleX(1)}
+.header .menu-item-search a {display:flex;align-items:center;gap:.4em;flex-direction:row-reverse}
+.menu-item-search a:before {content:"\f002"; font:900 .93em "Font Awesome 7 Free"}
+/* Index */
+.journal .edition,.journal article,.journal .dateline,.footer-inner,.reading-links,.story,.filters {display:flex;align-items:center}
+.edition {height:calc(7.75 * var(--unit));justify-content:space-between}
+.edition p {margin:0;font-size:calc(4.24 * var(--unit));line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.edition a:hover,.journal h2 a:hover,.dateline a:hover {text-decoration:underline var(--accent) .08em;text-underline-offset:.12em}
+.edition span {font-size:calc(1.78 * var(--unit));font-weight:600;align-self:flex-start;margin-top:calc(1.7 * var(--unit))}
+.journal article {gap:2.8%;align-items:flex-start;margin-bottom:calc(1.1 * var(--unit))}
+.journal .cover {overflow:hidden;display:block;flex:0 0 53%;position:relative;aspect-ratio:780/726;background:#171717}
+.journal .cover img {display:block; width:100%; height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.19,1,.22,1)}
+.cover:is(:hover,:focus-visible) img {transform:scale(1.045)}
+.cover span,.serial,.sections h2 b {display:grid;place-items:center;width:1.77em;aspect-ratio:1;background:var(--accent);font-size:calc(3.25 * var(--unit));font-weight:750;line-height:1;letter-spacing:-.04em}
+.cover span {position:absolute;inset:0 auto auto 0}
+.entry-copy {min-width:0;flex:1;padding-top:calc(1.58 * var(--unit));overflow-wrap:anywhere}
+.dateline {gap:.75em;font-size:clamp(16px,1.9vw,30px);font-weight:600;line-height:1.4}
+.dateline a:before {content:"";display:inline-block;width:2em;height:.11em;vertical-align:middle;background:var(--accent);margin-right:.72em}
+.journal h2 {color:var(--ink);font:900 calc(6.48 * var(--unit))/1.18 var(--font);letter-spacing:-.025em;margin:calc(1.85 * var(--unit)) 0 calc(2.75 * var(--unit))}
+.journal h2.long,.entry h2 {font-size:calc(3.8 * var(--unit));line-height:1.25}
+.journal .summary {font-size:clamp(17px,2.02vw,32px);font-weight:500;line-height:1.5;margin:0;line-break:strict}
+.journal .post-button {font-size:clamp(17px,2.05vw,33px);font-weight:750;text-align:left;margin:calc(3.7 * var(--unit)) 0 0}
+.post-button a,.reading-links a {display:inline-flex;align-items:center;gap:.36em}
+.post-button a {text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:2px}
+.post-button a:after,.reading-links a:after {content:"";display:inline-block;background:var(--accent);width:.83em;height:.83em;clip-path:polygon(28% 0,100% 0,100% 72%,84% 72%,84% 28%,12% 100%,0 88%,72% 16%,28% 16%);transition:transform .23s}
+:is(.post-button,.reading-links) a:is(:hover,:focus-visible):after {transform:translate(15%,-15%)}
+.journal .entry {border-top:var(--rule);padding:3vw 0;gap:5%}
+.entry .entry-copy {padding:0;max-width:1000px}
+.entry .summary {font-size:clamp(17px,1.5vw,22px)}
+.entry .post-button {margin-top:1em;font-size:20px}
+body .footer {background:none;color:var(--ink);padding:0}
+body .footer-inner {border-top:var(--rule);flex-direction:row;justify-content:space-between;font:600 clamp(14px,1.76vw,28px)/1.4 var(--font);letter-spacing:-.025em;padding:.52em 0 .75em}
+.reading-links {gap:1.38em;font-weight:750}
+/* Articles and section index */
+body .main-inner:not(.journal) {width:min(90%,1020px);padding:clamp(36px,5vw,85px) 0}
+body .main-inner.posts-expand {max-width:810px}
 .main-inner .post-block:first-of-type {padding-top:0}
-.posts-expand .post-header {margin:0 0 21px}
-.posts-expand .post-meta {justify-content:flex-start}
-.posts-expand .post-meta-container time {border:none}
-.posts-expand .post-title, .posts-expand .post-title-link {font-size:30px; color:var(--ink); font-weight:700}
-@media(max-width:760px){
-  .posts-expand .post-title, .posts-expand .post-title-link {font-size:26px}
-  .header .menu .menu-item a {padding:5px 0}
-  .header .menu .menu-item {margin:0}
+.posts-expand .post-header {text-align:left;margin:0 0 2em}
+.posts-expand .post-title,.sections h1 {font:850 clamp(36px,4vw,66px)/1.22 var(--font);text-align:left;color:var(--ink);letter-spacing:-.035em;margin:0 0 .4em}
+.posts-expand .post-title:before,.sections h1:before {content:"";display:inline-block;background:var(--accent);width:.32em;height:.32em;margin-right:.27em;vertical-align:.1em}
+.posts-expand .post-meta {justify-content:flex-start;font:500 16px/1.65 var(--font);color:#444}
+.posts-expand .post-body {font:400 clamp(17px,1.42vw,20px)/1.92 var(--font);text-align:left}
+.post-body blockquote {border-left:4px solid var(--accent);color:var(--ink);padding:6px 1em;font-weight:650}
+.post-body a,.post-tags a,.empty a,.topics a {border-bottom:2px solid var(--accent)}
+.post-body a:hover,.post-tags a:hover,.topics a:hover {background:#ffede2}
+.posts-collapse .post-content .post-header:hover:before,.posts-collapse .post-content .collection-title::before {background:var(--accent)}
+.posts-collapse .post-content .post-title {font-size:1.4em}
+.filters {flex-wrap:wrap;gap:1.6em;border-bottom:var(--rule);margin-top:2.2em}
+.filters a {font-weight:650;padding:.65em 0;border-bottom:4px solid transparent}
+.filters small {color:#666;margin-left:.1em}
+.filters a[aria-current],.filters a:hover {border-color:var(--accent)}
+.sections section {margin:3em 0}
+.sections h2 {display:flex;align-items:center;gap:.6em;font:800 clamp(22px,2vw,32px)/1.3 var(--font);color:var(--ink)}
+.sections h2 b {font-size:.76em}
+.story {gap:1.5em;padding:1.1em 0;border-block:1px solid #bbb}
+.story strong {font-size:1.25em;overflow-wrap:anywhere}
+.story span {margin-left:auto;color:#e64d00;font-size:1.5em}
+.story:hover {border-color:var(--accent)}
+.story time,.empty {color:#555}
+.topics {display:flex;align-items:center;flex-wrap:wrap;gap:1.2em}
+.search-pop-overlay .search-popup {border-radius:0;box-shadow:none;transform:none;transition:none;border-top:5px solid var(--accent);box-sizing:border-box}
+.search-pop-overlay .search-header {background:#fff;border-bottom:2px solid var(--ink)}
+.search-popup .search-input {font-family:var(--font)}
+.search-popup .search-keyword {color:#c33d00;border-bottom-color:var(--accent)}
+.search-pop-overlay {transition-duration:.19s}
+.progress-line {position:fixed;top:0;left:0;height:4px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:1000}
+@media (max-width:767px) {
+  :root {--page:92vw}
+  body header.header {flex-direction:column;align-items:flex-start;padding:14px 0 0;gap:9px}
+  .header .site-title {font-size:clamp(25px,7.55vw,40px)}
+  .header .site-nav {width:100%}
+  .header .main-menu {justify-content:space-between;gap:0}
+  .header .menu-item a {padding:9px 0 12px;font-size:clamp(14px,3.8vw,18px)}
+  .header .menu-item a:after {bottom:0}
+  .edition {height:auto;padding:18px 0}
+  .edition p {font-size:clamp(23px,6.1vw,34px)}
+  .edition span {font-size:15px;margin-top:2px}
+  .journal .lead {display:block;margin-bottom:36px}
+  .journal .cover {aspect-ratio:1.52}
+  .cover span,.serial {font-size:clamp(23px,6.5vw,32px)}
+  .entry-copy {padding-top:20px}
+  .journal h2 {font-size:clamp(40px,11vw,60px);margin:12px 0 18px}
+  .journal h2.long,.entry h2 {font-size:clamp(25px,7vw,36px)}
+  .journal .summary {line-height:1.66}
+  .journal .post-button {margin-top:21px}
+  .journal .entry {padding:24px 0}
+  .filters {font-size:14px;gap:3vw}
+  .story {font-size:14px;gap:1em}
+  .story time {white-space:nowrap}
+  body .footer-inner {font-size:clamp(12px,3.45vw,16px);padding:1.2em 0}
+  .reading-links {gap:1em}
 }
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cover:hover img {transform:none}
+}
+body:has(.journal) .back-to-top {display:none}
+.sections [hidden] {display:none!important}
+.header .site-title {font-weight:750}
+@media(min-width:768px) {
+  .header .main-menu {gap:calc(2.92 * var(--unit))}
+  .edition p {letter-spacing:0}
+}
+@media(min-width:768px) and (max-width:980px) {
+  .header .menu-item a {font-size:1.86vw}
+}
+@media(max-width:991px) { body .back-to-top {display:none} }
