@@ -32,8 +32,8 @@ footer:
   since: 2026
   powered: false
   icon:
-    name: fa-solid fa-sailboat
-    color: "#37726e"
+    name: fa-solid fa-square
+    color: "#ff6414"
 custom_file_path:
   head: source/_data/head.njk
   footer: source/_data/footer.njk

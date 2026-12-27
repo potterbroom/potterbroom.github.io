@@ -1,0 +1,32 @@
+{% extends '_layout.njk' %}
+{% block title %}分类 | {{ title }}{% endblock %}
+{% block class %}sections{% endblock %}
+{% block content %}
+  {% set groups = journal_sections(site.posts) %}
+  <h1>文章分类</h1>
+  <nav aria-label="按栏目筛选" class="filters">
+    <a href="#all">全部文章 <small>{{ site.posts.length }}</small></a>
+    {% for group in groups %}
+      <a href="#{{ group.id }}">{{ group.name }} <small>{{ group.posts.length }}</small></a>
+    {% endfor %}
+  </nav>
+  <div aria-live="polite">
+  {% for group in groups %}
+    <section data-section="{{ group.id }}">
+      <h2><b>{{ issue(loop.index) }}</b> {{ group.name }}</h2>
+      {% for post in group.posts %}
+      <a class="story" href="{{ url_for(post.path) }}">
+        <time>{{ date(post.date, 'YYYY.MM.DD') }}</time>
+        <strong>{{ post.title | escape }}</strong>
+        <span aria-hidden="true">↗</span>
+      </a>
+      {% else %}
+      <p class="empty">这个栏目还没有文章。<a href="#all">查看全部文章</a></p>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  </div>
+  {% if site.categories.length %}
+    <div class="topics"><strong>按主题浏览</strong>{{ list_categories({style: 'none', separator: '　', show_count: false}) }}</div>
+  {% endif %}
+{% endblock %}

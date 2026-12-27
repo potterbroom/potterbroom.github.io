@@ -1,6 +1,5 @@
 ---
 title: 分类
-type: categories
+layout: sections
 comments: false
 ---
-

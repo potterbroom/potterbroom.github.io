@@ -1,0 +1,37 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ title }}{% endblock %}
+{% block class %}index journal{% endblock %}
+{% block content %}
+  {% set first = site.posts.length - (page.current - 1) * config.index_generator.per_page %}
+  <div class="edition">
+    <p><a href="/categories/#tech">技术笔记</a>与<a href="/categories/#life">生活随笔</a></p>
+    <span>N° {{ issue(first) }}</span>
+  </div>
+  {% for post in page.posts.toArray() %}
+    {% set number = issue(first - loop.index0) %}
+    {% set lead = loop.first %}
+    <article class="{{ 'lead' if lead else 'entry' }}">
+      {% if lead %}
+      <a class="cover" href="{{ url_for(post.path) }}" aria-label="{{ post.title | escape }}">
+        <img fetchpriority="high" width="1254" height="1254" src="{{ url_for(post.cover or '/images/servers.jpg') | escape }}" alt="{{ (post.cover_alt or '') | escape }}">
+        <span aria-hidden="true">{{ number }}</span>
+      </a>
+      {% else %}
+        <div class="serial">{{ number }}</div>
+      {% endif %}
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="{{ date_xml(post.date) }}">{{ date(post.date, 'YYYY.MM.DD') }}</time>
+          {% if post.categories.length %}
+            {% set category = post.categories.last() %}
+            <a href="{{ url_for(category.path) }}">{{ category.name | escape }}</a>
+          {% endif %}
+        </div>
+        <h2 class="{{ 'long' if post.title.length > 7 else '' }}"><a href="{{ url_for(post.path) }}">{{ post.title | escape }}</a></h2>
+        <p class="summary">{{ summary_text(post) }}</p>
+        <div class="post-button"><a href="{{ url_for(post.path) }}">阅读全文</a></div>
+      </div>
+    </article>
+  {% endfor %}
+  {% include '_partials/pagination.njk' %}
+{% endblock %}
