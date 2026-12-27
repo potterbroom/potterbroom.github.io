@@ -1,0 +1,15 @@
+node_modules/
+public/
+db.json
+.deploy_git/
+.deploy*/
+source/_drafts/
+.env*
+.npmrc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.local/
+

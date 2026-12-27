@@ -1,0 +1,43 @@
+scheme: Muse
+darkmode: false
+preconnect: false
+favicon:
+  small: /images/mark.svg
+  medium: /images/mark.svg
+  apple_touch_icon: /images/mark.svg
+  safari_pinned_tab: /images/mark.svg
+menu:
+  home: / || fa fa-home
+  archives: /archives/ || fa fa-archive
+  categories: /categories/ || fa fa-layer-group
+  tags: /tags/ || fa fa-tags
+  about: /about/ || fa fa-user
+menu_settings:
+  icons: false
+sidebar:
+  display: remove
+motion:
+  enable: false
+post_meta:
+  item_text: false
+  updated_at:
+    enable: false
+local_search:
+  enable: true
+  preload: true
+vendors:
+  fontawesome: /lib/css/all.min.css
+  local_search: /lib/search.js
+footer:
+  since: 2026
+  powered: false
+  icon:
+    name: fa-solid fa-sailboat
+    color: "#37726e"
+custom_file_path:
+  head: source/_data/head.njk
+  footer: source/_data/footer.njk
+
+excerpt_description: false
+avatar:
+  url: /images/mark.svg

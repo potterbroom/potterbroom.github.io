@@ -1,0 +1,69 @@
+/* A lake at dusk */
+:root { --ink:#183e40; --leaf:#236660; --muted:#607471; --rule:#dee5df; --paper:#fdfcf9; }
+body { margin:0; background:var(--paper); color:#304544; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+body .headband, .site-nav-toggle, .site-nav-search, .logo-line {display:none!important}
+body .header, body .main-inner, body .footer-inner { width:min(92vw,1000px); margin:0 auto; padding:0; }
+body .header { display:flex; flex-direction:column; }
+.header .site-nav { order:-1; display:block!important; height:auto!important; }
+.header .main-menu { display:flex; align-items:center; gap:32px; margin:0; padding:0; height:85px; }
+.header .main-menu:before { content:""; width:36px; height:36px; background:url(/images/mark.svg) center/contain no-repeat; margin-right:auto; }
+.header .menu .menu-item { margin:0; display:block; }
+.header .menu .menu-item a { display:block; padding:5px 0; font-size:15px; font-weight:500; color:var(--ink); border:0; background:none; }
+.header .menu .menu-item a:hover, .header .menu .menu-item a.menu-item-active, .header .menu .menu-item-active a { box-shadow:0 2px var(--leaf); color:var(--leaf); }
+.menu-item-search a:before {font-family:"Font Awesome 7 Free";font-weight:900;content:"\f002";margin-right:8px;font-size:13px}
+.header .site-brand-container { background:#f6f5ed url('/images/lake.svg') center/cover no-repeat; display:flex; align-items:center; aspect-ratio:1000/246; border-radius:14px; }
+.header .site-meta { margin:0; text-align:left; padding-left:6%; }
+.header .brand { padding:0; background:none; color:var(--ink); border:none; }
+.header .site-title, .post-title, .post-title-link, .post-body h2 { font-family:Georgia,"Songti SC",SimSun,serif; color:var(--ink); font-weight:700; }
+.header .site-title { font-size:clamp(24px,3.3vw,40px); line-height:1.4; }
+.header .site-subtitle { font-size:15px; margin:10px 0 0; color:#48645f; letter-spacing:.2em; }
+body .main-inner { max-width:734px; width:min(86vw,734px); padding:55px 0 60px; }
+main .post-block {margin:0; padding:0; background:transparent}
+main .post-header, main .post-title, main .post-meta, main .post-button { text-align:left; }
+main .post-header { margin:0 0 25px; }
+main .post-title { font-size:30px; line-height:1.5; margin:0; }
+main .post-meta { margin:8px 0 0; color:var(--muted); font-size:14px; }
+main .post-meta a { color:var(--leaf); border:none; }
+main .post-body {font-size:17px; line-height:2; text-align:left; }
+main .post-body p {margin:0 0 1em;}
+main .post-body a, main .post-tags a {color:var(--leaf); border-color:#9abbb3;}
+main .post-body blockquote {border-left:3px solid #d77756; color:#345e59; background:#f3f5ef; padding:14px 20px;}
+main .post-body blockquote p:last-child {margin:0}
+main .post-button { margin:24px 0 0; }
+main .post-button .btn { background:var(--leaf); color:white; border:none; border-radius:6px; padding:6px 19px; font-size:15px; }
+main .post-button .btn:hover {background:var(--ink);color:white}
+main .post-eof {background:var(--rule);width:100%;margin:44px auto;}
+body .footer { background:none; color:var(--muted); padding:0; }
+body .footer-inner { display:flex; border-top:1px solid var(--rule); justify-content:space-between; align-items:center; font-size:14px; padding:22px 0; }
+.reading-links a {color:var(--leaf); border:0; margin-left:22px}
+.reading-links a:hover {text-decoration:underline}
+@media(max-width:760px){
+  .header .main-menu {height:68px; gap:0; justify-content:space-between}
+  .header .main-menu:before {width:26px;height:26px;margin:0}
+  .header .menu .menu-item a {font-size:14px}
+  .menu-item-search a:before {display:none}
+  .header .site-brand-container {aspect-ratio:auto; height:clamp(188px,39vw,234px); background-position: right bottom; background-size:100% auto; align-items:flex-start; }
+  .header .site-meta {padding:20px 0 0 6%}
+  .header .site-title {font-size:clamp(23px,5.7vw,31px)}
+  .header .site-subtitle {font-size:13px;margin-top:5px}
+  body .main-inner {padding:32px 0 44px;}
+  main .post-title { font-size:26px }
+  main .post-body {font-size:16px}
+  main .post-header {margin-bottom:18px}
+  body .footer-inner {font-size:12px}
+  .reading-links a {margin-left:12px}
+}
+
+.header .site-nav {visibility:visible; padding:0; overflow:visible}
+.header .main-menu {border:none}
+body .footer-inner {flex-direction:row}
+.main-inner .post-block:first-of-type {padding-top:0}
+.posts-expand .post-header {margin:0 0 21px}
+.posts-expand .post-meta {justify-content:flex-start}
+.posts-expand .post-meta-container time {border:none}
+.posts-expand .post-title, .posts-expand .post-title-link {font-size:30px; color:var(--ink); font-weight:700}
+@media(max-width:760px){
+  .posts-expand .post-title, .posts-expand .post-title-link {font-size:26px}
+  .header .menu .menu-item a {padding:5px 0}
+  .header .menu .menu-item {margin:0}
+}
