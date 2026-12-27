@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>Potterbroom</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://potterbroom.github.io/</id>
+  <link href="https://potterbroom.github.io/" rel="alternate"/>
+  <link href="https://potterbroom.github.io/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, Potterbroom</rights>
+  <subtitle>技术笔记与生活随笔</subtitle>
+  <title>Potterbroom 的博客</title>
+  <updated>2026-12-27T13:01:54.879Z</updated>
+  <entry>
+    <author>
+      <name>Potterbroom</name>
+    </author>
+    <category term="随笔" scheme="https://potterbroom.github.io/categories/%E9%9A%8F%E7%AC%94/"/>
+    <category term="博客" scheme="https://potterbroom.github.io/tags/%E5%8D%9A%E5%AE%A2/"/>
+    <category term="生活" scheme="https://potterbroom.github.io/tags/%E7%94%9F%E6%B4%BB/"/>
+    <content>
+      <![CDATA[<p>写程序时，第一件事往往是让屏幕上出现一句「Hello, World!」。今天，借这句熟悉的问候，给这个小站开个头。</p><span id="more"></span><p>我想在这里留两种笔记。</p><p>一种是写给下次遇到同一个问题的自己。比如搭这个博客时，有两个文件夹的分工值得记住。文章写在 <code>source/_posts</code> 里，网页由 Hexo 生成在 <code>public</code> 里。如果直接在网页里改掉一个错字，下次生成时，它还会回来。</p><p>另一种笔记就随意些。一本书里让人停下来的几行字，散步时拐进的一条小路，或者一个还没想明白的问题，都可以先记下来。</p><p>以后翻到这里，我大概会想知道，开篇那天给自己定了什么规矩。想了想，只留一条好了。</p><blockquote><p>把事情写具体，哪怕只写一件。</p></blockquote><p>你好，我是 Potterbroom。谢谢你来读第一篇。</p>]]>
+    </content>
+    <id>https://potterbroom.github.io/posts/hello-world/</id>
+    <link href="https://potterbroom.github.io/posts/hello-world/"/>
+    <published>2026-12-27T12:00:00.000Z</published>
+    <summary>
+      <![CDATA[<p>写程序时，第一件事往往是让屏幕上出现一句「Hello, World!」。今天，借这句熟悉的问候，给这个小站开个头。</p>]]>
+    </summary>
+    <title>你好，世界</title>
+    <updated>2026-12-27T13:01:54.879Z</updated>
+  </entry>
+</feed>
