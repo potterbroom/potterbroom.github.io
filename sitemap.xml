@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://potterbroom.github.io/workflows/</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://potterbroom.github.io/skills/</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://potterbroom.github.io/categories/</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://potterbroom.github.io/posts/hello-world/</loc>
     
     <lastmod>2026-12-28</lastmod>
@@ -29,15 +56,6 @@
   </url>
   
   <url>
-    <loc>https://potterbroom.github.io/categories/</loc>
-    
-    <lastmod>2026-12-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://potterbroom.github.io/tags/</loc>
     
     <lastmod>2026-12-27</lastmod>
@@ -54,20 +72,6 @@
     <priority>1.0</priority>
   </url>
 
-  
-  <url>
-    <loc>https://potterbroom.github.io/tags/%E5%8D%9A%E5%AE%A2/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://potterbroom.github.io/tags/%E7%94%9F%E6%B4%BB/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
   
   <url>
     <loc>https://potterbroom.github.io/tags/AI-%E7%BC%96%E7%A8%8B/</loc>
@@ -97,17 +101,31 @@
     <priority>0.2</priority>
   </url>
   
-
-  
   <url>
-    <loc>https://potterbroom.github.io/categories/%E9%9A%8F%E7%AC%94/</loc>
+    <loc>https://potterbroom.github.io/tags/%E5%8D%9A%E5%AE%A2/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
+    <loc>https://potterbroom.github.io/tags/%E7%94%9F%E6%B4%BB/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+
+  
+  <url>
     <loc>https://potterbroom.github.io/categories/%E7%A0%94%E5%8F%91%E6%95%88%E7%8E%87/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://potterbroom.github.io/categories/%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

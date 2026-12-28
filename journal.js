@@ -28,6 +28,38 @@ document.addEventListener('DOMContentLoaded', () => {
     filter();
     window.addEventListener('hashchange', filter);
   }
+  if (one('.rail')) {
+    const sheets = all('.sheet');
+    const selectSheet = () => {
+      const selected = sheets.find(s => s.id === location.hash.slice(1)) || sheets[0];
+      for (const link of all('.rail a')) {
+        if(link.hash.slice(1) === selected.id) link.setAttribute('aria-current','true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const sheet of sheets) sheet.hidden = sheet !== selected;
+      enter(selected);
+    };
+    selectSheet();
+    window.addEventListener('hashchange',selectSheet);
+    for (const button of all('.copy')) {
+      button.hidden = false;
+      button.addEventListener('click',async () => {
+        const box = button.closest('.copy-box');
+        const prompt = box.querySelector('.prompt');
+        const status = box.querySelector('[role="status"]');
+        try {
+          await navigator.clipboard.writeText(prompt.textContent.trim());
+          status.textContent = '指令已复制';
+        } catch {
+          const selection = window.getSelection();
+          selection.selectAllChildren(prompt);
+          status.textContent = '已选中指令，请用系统菜单复制';
+        }
+        clearTimeout(button.resetTimer);
+        button.resetTimer = setTimeout(()=> status.textContent='', 3300);
+      });
+    }
+  }
   const current = one('.main-menu .menu-item-active');
   if (current) current.setAttribute('aria-current','page');
   const trigger = one('.menu-item-search a');
@@ -49,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(panel) {
     panel.setAttribute('role','dialog');
     panel.setAttribute('aria-label','站内搜索');
-    one('.search-input').setAttribute('aria-label','搜索文章');
+    one('.search-input').setAttribute('aria-label','搜索文章、技能和工作流');
     let open = false;
     new MutationObserver(() => {
       const active = document.body.classList.contains('search-active');
