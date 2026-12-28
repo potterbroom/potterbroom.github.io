@@ -4,7 +4,7 @@
 {% block content %}
   {% set first = site.posts.length - (page.current - 1) * config.index_generator.per_page %}
   <div class="edition">
-    <p><a href="/categories/#tech">技术笔记</a>与<a href="/categories/#life">生活随笔</a></p>
+    <p><a href="/categories/">技术笔记</a>与<a href="/categories/#life">生活随笔</a></p>
     <span>N° {{ issue(first) }}</span>
   </div>
   {% for post in page.posts.toArray() %}

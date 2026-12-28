@@ -1,5 +1,5 @@
 ---
-title: 分类
+title: 栏目
 layout: sections
 comments: false
 ---

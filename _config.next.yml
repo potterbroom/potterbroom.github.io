@@ -8,8 +8,10 @@ favicon:
   safari_pinned_tab: /images/mark.svg
 menu:
   home: / || fa fa-home
+  栏目: /categories/ || fa fa-layer-group
+  技能库: /skills/ || fa fa-wrench
+  工作流: /workflows/ || fa fa-list
   archives: /archives/ || fa fa-archive
-  categories: /categories/ || fa fa-layer-group
   tags: /tags/ || fa fa-tags
   about: /about/ || fa fa-user
 menu_settings:

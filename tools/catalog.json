@@ -1,0 +1,188 @@
+[
+  {
+    "id": "trends",
+    "name": "技术前沿",
+    "en": "Trends",
+    "items": [
+      {
+        "title": "团队里的操作手册，能交给编程助手吗？",
+        "text": "Agent Skills 把任务说明、脚本和参考资料放进同一个目录。拿发布检查做试验，先把输入、禁止操作和验收标准写到 SKILL.md，再让两个支持这一格式的助手各跑一次。比较它们漏掉了哪一步。",
+        "url": "https://agentskills.io/specification",
+        "source": "Agent Skills 格式规范"
+      },
+      {
+        "title": "让 AI 读构建日志，让脚本继续跑测试",
+        "text": "GitHub Agentic Workflows 可以用 Markdown 描述分析任务。先挑一次已经解决的构建失败，让助手只读日志并指出最早的错误行，再拿真实修复记录核对。保留原有的构建和发布流程。",
+        "url": "https://github.github.com/gh-aw/",
+        "source": "GitHub Agentic Workflows"
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "name": "AI 开发",
+    "en": "Engineering",
+    "items": []
+  },
+  {
+    "id": "skills",
+    "name": "技能库",
+    "en": "Skills",
+    "intro": "从手头的问题出发，选一个技能，复制示例到你的编程助手。",
+    "items": [
+      {
+        "id": "debug",
+        "label": "排查故障",
+        "title": "先复现，再改代码",
+        "tool": "Superpowers",
+        "key": "systematic-debugging",
+        "url": "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+        "source": "技能源码",
+        "text": "同一个页面在电脑上正常，换个宽度就出错。先把能触发问题的最小条件找出来，能少改不少无关代码。",
+        "setup": "在 Codex 的插件目录搜索 Superpowers，核对来源为 obra/superpowers，安装后在项目会话中点名使用这个技能。",
+        "prompt": "请用 systematic-debugging 排查手机上的搜索按钮。先不要改代码。在 390、767、768 和 1536 像素宽度下分别从首页点击搜索，记录按钮是否存在、是否可见、能否点击。定位第一处行为差异，给出相关样式的文件名和行号，再建议最小修复。",
+        "check": "能指出哪两个相邻宽度的行为不同。如果无法复现，明确写出测试过的条件，不猜原因。",
+        "related": "/posts/missing-search/",
+        "relatedTitle": "读案例《消失的搜索按钮》"
+      },
+      {
+        "id": "browser",
+        "label": "浏览器验收",
+        "title": "把点击路径变成测试",
+        "tool": "Microsoft",
+        "key": "playwright-cli",
+        "url": "https://github.com/microsoft/playwright-cli",
+        "source": "官方用法",
+        "text": "适合反复验证搜索、表单或跳转。把容易漏掉的手动点击步骤变成可重复的浏览器操作。",
+        "setup": "在装有 Node.js 的电脑上，按官方说明安装 CLI，再在目标项目目录执行第二行。演练用本地预览页和独立的测试账号。",
+        "command": "npm install -g @playwright/cli@latest\nplaywright-cli install --skills",
+        "prompt": "使用 playwright-cli 打开 http://127.0.0.1:4000/，从首页点击“搜索”，输入“你好”，选择《你好，世界》。核对文章标题和地址，点击站名回到首页。保存关键步骤截图和可重复的测试，失败时停在出错步骤，不修改网站代码。",
+        "check": "按标题选择文章，避免依赖搜索排序。检查测试在新会话中能否再次通过。",
+        "related": "/workflows/#check",
+        "relatedTitle": "查看发布前验收流程"
+      },
+      {
+        "id": "review",
+        "label": "代码审查",
+        "title": "给改动做一次独立复查",
+        "tool": "Addy Osmani",
+        "key": "code-review-and-quality",
+        "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality",
+        "source": "技能源码",
+        "text": "适合提交前的最后一轮阅读。把会影响用户的错误放在前面，格式意见留给格式化工具。",
+        "setup": "先阅读技能源码，再在目标项目目录运行下方命令。检查安装工具和写入范围，只选需要的助手。",
+        "command": "npx skills add addyosmani/agent-skills --skill code-review-and-quality",
+        "prompt": "用 code-review-and-quality 只读审查当前 Git 改动。先检查功能回归、异常路径和缺失测试。每个问题给出位置、复现条件和影响。把阻塞合并的问题单列。证据不足时写明待确认项，不改文件，不提交。",
+        "check": "每个阻塞问题都能对应到具体改动和验证步骤。没有可确认的问题时，列出还没跑过的测试。",
+        "related": "/workflows/#review",
+        "relatedTitle": "查看合并前复查流程"
+      }
+    ]
+  },
+  {
+    "id": "workflows",
+    "name": "工作流",
+    "en": "Workflows",
+    "intro": "选一套流程，按步骤操作。每套都有可复制的任务说明和完成标准。",
+    "items": [
+      {
+        "id": "check",
+        "label": "发布前验收",
+        "title": "发布前，走一遍读者的路径",
+        "tool": "Hexo + Playwright",
+        "text": "输入一份本地博客预览和要检查的文章标题。先验证手机上的入口，再检查文章内容。",
+        "steps": [
+          "在博客根目录运行 npm run server，确认预览地址可用。",
+          "在手机和桌面宽度下从首页点进文章，核对标题、正文图和返回链接。",
+          "回到首页，使用搜索和栏目各找到一次同一篇文章，记录失败步骤。"
+        ],
+        "prompt": "检查本地博客 http://127.0.0.1:4000/ 上的《消失的搜索按钮》。分别在 390 和 1536 像素宽度测试首页、栏目、搜索和返回首页。记录实际地址、图片加载情况和横向溢出。只报告结果，不改代码、不发布。",
+        "check": "两个宽度均能从三处找到同一篇文章，配图可见，页面无横向滚动。失败就停在预览阶段，修好再重复同一路径。",
+        "url": "https://playwright.dev/docs/emulation",
+        "source": "Playwright 设备模拟",
+        "related": "/skills/#browser",
+        "relatedTitle": "配套技能：浏览器验收"
+      },
+      {
+        "id": "review",
+        "label": "合并前复查",
+        "title": "让审查意见带上复现步骤",
+        "tool": "Git + 编程助手",
+        "text": "输入一组待合并的 Git 改动和一条可检验的需求。先确认评审范围，避免把无关文件带进来。",
+        "steps": [
+          "运行 git status --short，区分已暂存、未暂存和新增文件。",
+          "按改动范围查看 git diff 和 git diff --cached，标记受影响的用户操作。",
+          "让助手复核高风险路径，在临时副本中验证最严重的一条。"
+        ],
+        "prompt": "只阅读这次 Git 改动。列出受影响的用户操作，选出最值得先验证的一条，给出最小输入、预期行为和失败条件。区分已有故障和本次引入的问题。不要改文件或推送。",
+        "check": "审查结论能被另一人按步骤验证。无法确认时先保留分支，记录缺少的环境和输入，暂缓合并。",
+        "url": "https://git-scm.com/docs/git-diff",
+        "source": "Git diff 文档",
+        "related": "/skills/#review",
+        "relatedTitle": "配套技能：代码审查"
+      },
+      {
+        "id": "brief",
+        "label": "技术写作",
+        "title": "把一条技术消息写成实测笔记",
+        "tool": "原文 + 本地副本 + Hexo",
+        "text": "输入一篇原文，选一个在自己项目里能验证的说法。目标是一篇有证据、可复查的草稿。",
+        "steps": [
+          "记录原文链接、发布日期、软件版本和作者的结论。",
+          "复制一个最小项目，只改变一个条件。记录改动前后的命令、耗时或截图。",
+          "把环境、差异和局限写进本地草稿。检查截图后再决定是否发布。"
+        ],
+        "prompt": "根据我提供的原文与测试记录，写一份 Hexo 中文草稿。开头直接写遇到的问题。分清作者说法、我实际观察到的结果和仍待验证的猜想。附原文链接。缺少数据时列出需要补做的实验，不编造结果，不发布。",
+        "check": "每个数字有出处，每幅图不含隐私。证据不足就保留草稿，待补测后再审阅。",
+        "url": "https://hexo.io/zh-cn/docs/writing",
+        "source": "Hexo 写作指南",
+        "related": "/categories/#trends",
+        "relatedTitle": "从技术前沿找选题"
+      }
+    ]
+  },
+  {
+    "id": "opensource",
+    "name": "开源精选",
+    "en": "Open source",
+    "items": [
+      {
+        "title": "lychee",
+        "text": "改过博客目录后，用它查 Markdown 和生成的 HTML 里有哪些链接已经失效。先检查本地资源，再单独确认超时的外链。",
+        "url": "https://github.com/lycheeverse/lychee",
+        "source": "查看仓库"
+      },
+      {
+        "title": "hyperfine",
+        "text": "改了构建脚本，想知道到底快了多少？用同一份输入重复跑两个版本的命令，记录波动，并把冷启动和热缓存分开比较。",
+        "url": "https://github.com/sharkdp/hyperfine",
+        "source": "查看仓库"
+      }
+    ]
+  },
+  {
+    "id": "productivity",
+    "name": "效率提升",
+    "en": "Productivity",
+    "items": [
+      {
+        "title": "把复现步骤留给下次调试",
+        "text": "一次排查结束后，留下触发条件、最短操作和预期结果。下次再遇到相似故障，先照着做一遍。",
+        "url": "/workflows/#check",
+        "source": "查看验收示例"
+      },
+      {
+        "title": "别把每条收藏都变成待办",
+        "text": "每天只挑一个能在自己项目里验证的问题。保存原文和可测的假设，其余链接留作检索。",
+        "url": "/workflows/#brief",
+        "source": "查看写作流程"
+      }
+    ]
+  },
+  {
+    "id": "life",
+    "name": "生活随笔",
+    "en": "Life",
+    "items": []
+  }
+]
