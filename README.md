@@ -1,4 +1,4 @@
-# Potterbroom 的博客
+# kyle 的博客
 
 [阅读博客](https://potterbroom.github.io/) · [文章归档](https://potterbroom.github.io/archives/) · [订阅](https://potterbroom.github.io/atom.xml)
 
