@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/mark.svg">
+  <link rel="mask-icon" href="/images/mark.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="/lib/css/all.min.css">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"potterbroom.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"remove","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="搭这个博客时，遇到过一个小毛病。电脑上能搜到《你好，世界》，换到手机上，连「搜索」两个字都找不到了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="消失的搜索按钮">
+<meta property="og:url" content="https://potterbroom.github.io/posts/missing-search/">
+<meta property="og:site_name" content="kyle 的博客">
+<meta property="og:description" content="搭这个博客时，遇到过一个小毛病。电脑上能搜到《你好，世界》，换到手机上，连「搜索」两个字都找不到了。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://potterbroom.github.io/posts/missing-search/nav-before.png">
+<meta property="og:image" content="https://potterbroom.github.io/posts/missing-search/nav-after.png">
+<meta property="article:published_time" content="2026-12-28T05:02:58.000Z">
+<meta property="article:modified_time" content="2026-12-28T05:02:58.962Z">
+<meta property="article:author" content="kyle">
+<meta property="article:tag" content="AI 编程">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Playwright">
+<meta property="article:tag" content="回归测试">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://potterbroom.github.io/posts/missing-search/nav-before.png">
+
+
+<link rel="canonical" href="https://potterbroom.github.io/posts/missing-search/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://potterbroom.github.io/posts/missing-search/","path":"posts/missing-search/","title":"消失的搜索按钮"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>消失的搜索按钮 | kyle 的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="/lib/search.js" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="stylesheet" href="/journal.css?v=swiss1">
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss1"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="kyle 的博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">kyle 的博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术笔记与生活随笔</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section">首页</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section">归档</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section">分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section">标签</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section">关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger">搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://potterbroom.github.io/posts/missing-search/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/mark.svg">
+      <meta itemprop="name" content="kyle">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kyle 的博客">
+      <meta itemprop="description" content="kyle 的个人博客，记录解决过的技术问题和生活中的小事。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="消失的搜索按钮 | kyle 的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          消失的搜索按钮
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-28 13:02:58" itemprop="dateCreated datePublished" datetime="2026-12-28T13:02:58+08:00">2026-12-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E7%A0%94%E5%8F%91%E6%95%88%E7%8E%87/" itemprop="url" rel="index"><span itemprop="name">研发效率</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>搭这个博客时，遇到过一个小毛病。电脑上能搜到《你好，世界》，换到手机上，连「搜索」两个字都找不到了。</p>
+<span id="more"></span>
+
+<p>要是当时有人跟我说「搜索测过了，没问题」，我大概会请他把浏览器窗口拖窄一点。</p>
+<p>后来读到 Simon Willison 写的 <a target="_blank" rel="noopener" href="https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/">First run the tests</a>。他习惯让编程助手动手前先跑一遍测试。我想起这个消失的按钮，决定拿它试试。毕竟「搜得到文章」和「能点到搜索」听起来几乎是一回事。</p>
+<h2 id="差一个像素"><a href="#差一个像素" class="headerlink" title="差一个像素"></a>差一个像素</h2><p>这次用的是博客的本地副本。我在浏览器加载样式表时，临时拿掉了导航栏上的一条样式，重现之前的症状。下面是 Chrome 窗口宽度设为 390 像素时的页头。</p>
+<p><img src="/posts/missing-search/nav-before.png" alt="模拟故障时，博客标题下方的导航栏只剩一行空白"></p>
+<p>标题下面空出了一整行。用 Playwright 找「搜索」链接，能找到一个。让它点一下，等到超时，报错说元素不可见。</p>
+<p>有意思的是，在同一个窗口里按下 <code>Ctrl + K</code>，搜索框就弹出来了。输入「你好」，点开《你好，世界》，再点站名回到首页，一路都通。</p>
+<p>我又试了两个相邻的宽度。767 像素，还是空白。768 像素，整排导航回来了。</p>
+<p>这下可以先把搜索脚本放一边了。打开 NexT 的样式表，搜 <code>767px</code>，就能看到这几行。这里只摘出跟问题有关的部分。</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">@media</span> (<span class="attribute">max-width</span>: <span class="number">767px</span>) &#123;</span><br><span class="line">  <span class="selector-class">.site-nav</span> &#123;</span><br><span class="line">    <span class="attribute">visibility</span>: hidden;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>NexT 在小屏幕上默认收起导航，等读者点菜单再展开。这个博客改版时，我想把几个栏目直接排成一行，就把展开菜单的按钮也藏了。少了下面这条样式，原本收起来的导航就没人能打开了。</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.header</span> <span class="selector-class">.site-nav</span> &#123;</span><br><span class="line">  <span class="attribute">visibility</span>: visible;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>把它放回去，还是刚才那个 390 像素的窗口。</p>
+<p><img src="/posts/missing-search/nav-after.png" alt="恢复样式后，首页、归档、分类、标签、关于和搜索重新出现在页头"></p>
+<h2 id="测试从哪一步开始？"><a href="#测试从哪一步开始？" class="headerlink" title="测试从哪一步开始？"></a>测试从哪一步开始？</h2><p>假如测试的第一步是按 <code>Ctrl + K</code>，这次改动前后，结果都会是通过。拿着手机的读者可没这个快捷键。</p>
+<p>所以我想留在回归测试里的，恰好是最容易被省掉的第一步。</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">await</span> page.<span class="title function_">locator</span>(<span class="string">&#x27;.menu-item-search a&#x27;</span>).<span class="title function_">click</span>();</span><br><span class="line"><span class="keyword">await</span> page.<span class="title function_">locator</span>(<span class="string">&#x27;.search-input&#x27;</span>).<span class="title function_">fill</span>(<span class="string">&#x27;你好&#x27;</span>);</span><br><span class="line"><span class="keyword">await</span> page.<span class="title function_">locator</span>(<span class="string">&#x27;.search-result-list a[href*=&quot;hello-world&quot;]&#x27;</span>)</span><br><span class="line">  .<span class="title function_">first</span>().<span class="title function_">click</span>();</span><br><span class="line"><span class="keyword">await</span> page.<span class="title function_">waitForURL</span>(<span class="string">&#x27;**/posts/hello-world/**&#x27;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>这一段从已经打开的首页开始跑。拿掉那条样式时，390 和 767 像素都卡在第一行，768 和 1536 像素顺利通过。恢复样式后，四个宽度下都能从导航点进去，搜到文章，再回到首页。</p>
+<p>至于先跑测试能省几分钟，这次没法算。故障是我特意放进去的，答案我事先就知道。</p>
+<p>倒是下次再请 AI 修页面，我知道该怎么开口了。</p>
+<blockquote>
+<p>先别改代码。把窗口调到 390 像素，从首页点「搜索」，打开《你好，世界》。告诉我，你卡在哪一步？</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-%E7%BC%96%E7%A8%8B/" rel="tag"># AI 编程</a>
+              <a href="/tags/Hexo/" rel="tag"># Hexo</a>
+              <a href="/tags/Playwright/" rel="tag"># Playwright</a>
+              <a href="/tags/%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/" rel="tag"># 回归测试</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/hello-world/" rel="prev" title="你好，世界">
+                  <i class="fa fa-angle-left"></i> 你好，世界
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa-solid fa-square"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">kyle</span>
+  </div><div class="reading-links"><a target="_blank" rel="noopener" href="https://github.com/potterbroom">GitHub</a><a href="/atom.xml" aria-label="RSS 订阅">RSS</a></div>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
