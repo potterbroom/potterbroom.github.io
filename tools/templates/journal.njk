@@ -5,7 +5,7 @@
   {% set first = site.posts.length - (page.current - 1) * config.index_generator.per_page %}
   <div class="edition">
     <p><a href="/categories/">技术笔记</a>与<a href="/categories/#life">生活随笔</a></p>
-    <span>N° {{ issue(first) }}</span>
+    {% if page.current == 1 %}<a class="start-here" href="/about/#start">第一次来，从这里开始 <b aria-hidden="true">↗</b></a>{% endif %}
   </div>
   {% for post in page.posts.toArray() %}
     {% set number = issue(first - loop.index0) %}
@@ -23,8 +23,8 @@
         <div class="dateline">
           <time datetime="{{ date_xml(post.date) }}">{{ date(post.date, 'YYYY.MM.DD') }}</time>
           {% if post.categories.length %}
-            {% set category = post.categories.last() %}
-            <a href="{{ url_for(category.path) }}">{{ category.name | escape }}</a>
+            {% set topic = section_for(post) %}
+            <a href="/categories/#{{ topic.id }}">{{ topic.name }}</a>
           {% endif %}
         </div>
         <h2 class="{{ 'long' if post.title.length > 7 else '' }}"><a href="{{ url_for(post.path) }}">{{ post.title | escape }}</a></h2>

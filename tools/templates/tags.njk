@@ -1,0 +1,14 @@
+{% extends '_layout.njk' %}
+{% block title %}标签 | {{ title }}{% endblock %}
+{% block class %}page posts-expand{% endblock %}
+{% block content %}
+<div class="post-body tag-index">
+  <h1 class="post-title">标签</h1>
+  <p>共 {{ site.tags.length }} 个标签，数字为各标签下的文章数。</p>
+  <nav class="tag-directory" aria-label="按标签找文章">
+    {% for tag in tag_index(site.tags) %}
+    <a href="{{ url_for(tag.path) }}"><strong>{{ tag.name | escape }}</strong><span>{{ tag.count }} 篇</span></a>
+    {% endfor %}
+  </nav>
+</div>
+{% endblock %}

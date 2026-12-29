@@ -1,6 +1,7 @@
 ---
 title: 你好，世界
 date: 2026-12-27 20:00:00
+updated: 2026-12-27 20:00:00
 categories:
   - 随笔
 tags:

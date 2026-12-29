@@ -24,31 +24,34 @@ body header.header {display:flex;align-items:center;justify-content:space-betwee
 .menu-item-search a:before {content:"\f002"; font:900 .93em "Font Awesome 7 Free"}
 /* Index */
 .journal .edition,.journal article,.journal .dateline,.footer-inner,.reading-links,.story,.filters {display:flex;align-items:center}
-.edition {height:calc(7.75 * var(--unit));justify-content:space-between}
-.edition p {margin:0;font-size:calc(4.24 * var(--unit));line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.edition {min-height:calc(6.1 * var(--unit));justify-content:space-between;flex-wrap:wrap}
+.edition p {margin:0;font-size:calc(3.35 * var(--unit));line-height:1.15;font-weight:900;letter-spacing:-.02em}
 .edition a:hover,.journal h2 a:hover,.dateline a:hover {text-decoration:underline var(--accent) .08em;text-underline-offset:.12em}
-.edition span {font-size:calc(1.78 * var(--unit));font-weight:600;align-self:flex-start;margin-top:calc(1.7 * var(--unit))}
+.start-here {display:inline-flex;align-items:center;gap:.65em;min-height:44px;font-size:clamp(16px,1.32vw,21px);font-weight:700}
+.start-here b {font-size:1.35em;color:#cf4600}
 .journal article {gap:2.8%;align-items:flex-start;margin-bottom:calc(1.1 * var(--unit))}
-.journal .cover {overflow:hidden;display:block;flex:0 0 53%;position:relative;aspect-ratio:780/726;background:#171717}
+.journal .cover {overflow:hidden;display:block;flex:0 0 46%;position:relative;aspect-ratio:1.63;background:#171717}
 .journal .cover img {display:block; width:100%; height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.19,1,.22,1)}
 .cover:is(:hover,:focus-visible) img {transform:scale(1.045)}
 .cover span,.serial,.sections h2 b {display:grid;place-items:center;width:1.77em;aspect-ratio:1;background:var(--accent);font-size:calc(3.25 * var(--unit));font-weight:750;line-height:1;letter-spacing:-.04em}
 .cover span {position:absolute;inset:0 auto auto 0}
-.entry-copy {min-width:0;flex:1;padding-top:calc(1.58 * var(--unit));overflow-wrap:anywhere}
-.dateline {gap:.75em;font-size:clamp(16px,1.9vw,30px);font-weight:600;line-height:1.4}
+.entry-copy {min-width:0;flex:1;padding-top:.3vw;overflow-wrap:anywhere}
+.dateline {gap:.75em;font-size:clamp(16px,1.36vw,22px);font-weight:600;line-height:1.4}
 .dateline a:before {content:"";display:inline-block;width:2em;height:.11em;vertical-align:middle;background:var(--accent);margin-right:.72em}
-.journal h2 {color:var(--ink);font:900 calc(6.48 * var(--unit))/1.18 var(--font);letter-spacing:-.025em;margin:calc(1.85 * var(--unit)) 0 calc(2.75 * var(--unit))}
-.journal h2.long,.entry h2 {font-size:calc(3.8 * var(--unit));line-height:1.25}
-.journal .summary {font-size:clamp(17px,2.02vw,32px);font-weight:500;line-height:1.5;margin:0;line-break:strict}
-.journal .post-button {font-size:clamp(17px,2.05vw,33px);font-weight:750;text-align:left;margin:calc(3.7 * var(--unit)) 0 0}
+.journal h2 {color:var(--ink);font:900 calc(4.6 * var(--unit))/1.18 var(--font);letter-spacing:-.025em;margin:.28em 0 .38em;text-wrap:balance}
+.journal h2.long,.entry h2 {font-size:calc(3.3 * var(--unit));line-height:1.25}
+.journal .summary {font-size:clamp(17px,1.5vw,23px);font-weight:500;line-height:1.65;margin:0;line-break:strict}
+.journal .post-button {font-size:clamp(17px,1.55vw,23px);font-weight:750;text-align:left;margin:.9em 0 0}
 .post-button a,.reading-links a {display:inline-flex;align-items:center;gap:.36em}
 .post-button a {text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:2px}
 .post-button a:after,.reading-links a:after {content:"";display:inline-block;background:var(--accent);width:.83em;height:.83em;clip-path:polygon(28% 0,100% 0,100% 72%,84% 72%,84% 28%,12% 100%,0 88%,72% 16%,28% 16%);transition:transform .23s}
 :is(.post-button,.reading-links) a:is(:hover,:focus-visible):after {transform:translate(15%,-15%)}
-.journal .entry {border-top:var(--rule);padding:3vw 0;gap:5%}
+.journal .entry {border-top:var(--rule);padding:1.6vw 0;gap:3%;margin:0}
 .entry .entry-copy {padding:0;max-width:1000px}
-.entry .summary {font-size:clamp(17px,1.5vw,22px)}
-.entry .post-button {margin-top:1em;font-size:20px}
+.entry .summary {font-size:clamp(17px,1.3vw,21px)}
+.entry .post-button {margin-top:.5em;font-size:18px}
+.journal .entry h2 {font-size:clamp(25px,2.3vw,37px)}
+.entry .serial {font-size:clamp(24px,2.2vw,36px)}
 body .footer {background:none;color:var(--ink);padding:0}
 body .footer-inner {border-top:var(--rule);flex-direction:row;justify-content:space-between;font:600 clamp(14px,1.76vw,28px)/1.4 var(--font);letter-spacing:-.025em;padding:.52em 0 .75em}
 .reading-links {gap:1.38em;font-weight:750}
@@ -93,11 +96,10 @@ body .main-inner.posts-expand {max-width:810px}
   .header .main-menu {justify-content:space-between;gap:0}
   .header .menu-item a {padding:9px 0 12px;font-size:clamp(14px,3.8vw,18px)}
   .header .menu-item a:after {bottom:0}
-  .edition {height:auto;padding:18px 0}
+  .edition {padding:14px 0 8px}
   .edition p {font-size:clamp(23px,6.1vw,34px)}
-  .edition span {font-size:15px;margin-top:2px}
-  .journal .lead {display:block;margin-bottom:36px}
-  .journal .cover {aspect-ratio:1.52}
+  .journal .lead {display:block;margin-bottom:22px}
+  .journal .cover {aspect-ratio:2.08;max-height:260px}
   .cover span,.serial {font-size:clamp(23px,6.5vw,32px)}
   .entry-copy {padding-top:20px}
   .journal h2 {font-size:clamp(40px,11vw,60px);margin:12px 0 18px}
@@ -193,8 +195,8 @@ body .main-inner.library,body .main-inner.sections {width:min(91.7%,1190px);padd
   .copy-box {padding:12px 15px}
 }
 @media(max-width:520px) {
-  .header .main-menu .menu-item-tags {display:none}
-  .header .menu-item a {font-size:clamp(13px,3.55vw,16px)}
+  .header .main-menu {display:grid;grid-template-columns:repeat(4,1fr);gap:2px 0}
+  .header .menu-item a,.header .menu-item-search a {display:flex;justify-content:center;align-items:center;min-height:44px;box-sizing:border-box;font-size:16px;padding:7px 0}
   .header .menu-item-search a {gap:0}
   .header .menu-item-search a:before {display:none}
   .filters a {letter-spacing:-.03em}
@@ -203,4 +205,69 @@ body .main-inner.library,body .main-inner.sections {width:min(91.7%,1190px);padd
 @media(max-width:354px) {
   .sections .filters {gap:0 1.8vw;font-size:13px}
   .rail a {font-size:13px}
+}
+
+/* Article index, tag directory and local search */
+.intro a,.origin {border-bottom:2px solid var(--accent)}
+.originals {padding:1.5em 0 2em}
+.originals h2 {margin-bottom:.7em}
+.originals .story {display:grid;grid-template-columns:7em 6em 1fr auto;gap:1em;min-height:48px}
+.originals em {font-style:normal;font-size:16px;font-weight:650}
+.originals .story strong {line-height:1.55}
+.catalog details {border-top:1px solid #999}
+.catalog summary {display:flex;align-items:center;cursor:pointer;list-style:none;gap:1em;font-weight:800;font-size:clamp(19px,1.7vw,26px);padding:.8em 0}
+.catalog summary::-webkit-details-marker {display:none}
+.catalog summary:after {content:'+';margin-left:auto;color:#bd4000;font:600 26px/1 Arial}
+.catalog details[open] summary:after {content:'−'}
+.catalog summary small {color:#454545;font-size:16px;font-weight:500}
+.catalog summary:focus-visible {outline:3px solid var(--accent)}
+.topic-content {max-width:810px;margin-left:auto;padding-bottom:30px}
+.note-row p,.topic-row {font-size:clamp(17px,1.36vw,20px);line-height:1.8}
+.origin {display:inline-block;font-weight:650;margin-top:.6em;padding:6px 0;color:#333;overflow-wrap:anywhere}
+.requirements,.copy-box .replace {font-size:16px;color:#333;line-height:1.75}
+.sheet .copy-box .replace {margin:.8em 0;border-bottom:1px solid #ccc;padding-bottom:.8em}
+.copy {min-height:44px}
+.tag-directory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.post-body .tag-directory a {display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;padding:8px 4px;border-bottom:1px solid #999;font-size:clamp(18px,1.65vw,24px);color:var(--ink)}
+.tag-directory strong {overflow-wrap:anywhere}
+.tag-directory span {font-size:16px;color:#333;white-space:nowrap}
+.tag-directory span:before {content:"";display:inline-block;vertical-align:middle;width:14px;height:3px;background:var(--accent);margin-right:9px}
+.post-body img {max-width:100%;height:auto}
+.post-body figure.highlight,.post-body pre {max-width:100%;overflow-x:auto;box-sizing:border-box}
+.post-body :not(pre)>code {overflow-wrap:anywhere}
+.post-body .toc-inline {border-block:1px solid #aaa;font-size:17px;padding:.55em 0;margin:1.4em 0}
+.post-body .toc-inline a {margin-right:1em;display:inline-block;line-height:2}
+.posts-expand .post-meta {display:flex;flex-wrap:wrap;gap:6px 18px}
+.posts-expand .post-meta .post-meta-item {white-space:nowrap;display:inline-flex;gap:6px;align-items:center;margin:0}
+.posts-expand .post-meta .post-meta-item:before,.posts-expand .post-meta .post-meta-item:after {display:none}
+.post-meta-item time[itemprop="dateModified"]:before {content:"更新 ";font:500 15px var(--font)}
+.posts-expand .post-title {text-wrap:balance;line-break:strict}
+.posts-expand .post-description {display:none}
+.header .main-menu .menu-item a {min-height:44px;min-width:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.search-popup .search-header {align-items:center}
+.search-popup .popup-btn-close {display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}
+.search-popup input.search-input {min-height:44px;font-size:18px}
+.search-popup .search-result-container {flex:1;min-height:0;padding:0 20px 16px}
+.search-pop-overlay .search-popup {display:flex;flex-direction:column}
+.search-stats {margin:1em 0;color:#444}
+.search-popup .search-result-list {margin:0;list-style:none}
+.search-result-list li {border-top:1px solid #ccc}
+.search-popup .search-result-title {display:block;padding:16px 8px;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
+.search-popup .search-result-title:is(:focus,:hover) {background:#fff2e8;outline-offset:-3px}
+.search-result-title small {display:inline-block;color:#983100;font-size:15px;margin-right:1em}
+.search-result-title span {display:block;margin-top:6px;font-size:16px;font-weight:400;color:#343434;line-height:1.7}
+@media(max-width:767px) {
+  .posts-expand .post-title {font-size:clamp(29px,7.7vw,36px)}
+  .header .menu-item a {min-width:44px}
+  .originals .story {grid-template-columns:auto 1fr auto;gap:4px 1em;padding:12px 0}
+  .originals .story strong {grid-row:2;grid-column:1/3;font-size:19px}
+  .originals .story span {grid-row:1/3;grid-column:3}
+  .originals em,.originals time,.catalog summary small {font-size:15px}
+  .journal .post-button a,.filters a,.references a {min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .journal .post-button {margin-top:10px}
+  .tag-directory {grid-template-columns:1fr}
+  .journal .entry {gap:14px}
+  .journal .entry .serial {font-size:22px}
+  .search-popup .search-result-container {padding-inline:12px}
+  .search-popup .search-result-title {font-size:18px}
 }

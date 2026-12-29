@@ -21,8 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     for(const group of groups) {
       group.hidden = key !== '#all' && '#' + group.dataset.section !== key;
+      if (group.matches('details')) group.open = key !== '#all';
       if(!group.hidden) enter(group);
     }
+    one('.originals .empty').hidden = !!one('.originals .story:not([hidden])');
   }
   if(one('.filters')) {
     filter();
@@ -62,38 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const current = one('.main-menu .menu-item-active');
   if (current) current.setAttribute('aria-current','page');
-  const trigger = one('.menu-item-search a');
-  const close = one('.popup-btn-close');
-  function keyboard(el,label) {
-    if(!el) return;
-    el.tabIndex=0;
-    el.setAttribute('aria-label',label);
-    el.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        el.click();
-      }
-    });
-  }
-  keyboard(trigger,'搜索');
-  keyboard(close,'关闭搜索');
-  const panel = one('.search-popup');
-  if(panel) {
-    panel.setAttribute('role','dialog');
-    panel.setAttribute('aria-label','站内搜索');
-    one('.search-input').setAttribute('aria-label','搜索文章、技能和工作流');
-    let open = false;
-    new MutationObserver(() => {
-      const active = document.body.classList.contains('search-active');
-      if(open === active) return;
-      open = active;
-      trigger.setAttribute('aria-expanded',String(open));
-      if(open) {
-        animate(panel, {opacity:[0,1],transform:['translateY(-24px)','translateY(0)']}, {duration:.26});
-        one('.search-input').focus();
-      } else trigger.focus({preventScroll:true});
-    }).observe(document.body,{attributes:true,attributeFilter:['class']});
-  }
   if (!motion || reduce.matches) return;
   animate(one('.cover'),{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']},{duration:.62});
   animate(one('.cover span'),{transform:['translateY(-100%)','translateY(0%)']},{delay:.12,duration:.34});

@@ -17,6 +17,7 @@
         <div class="byline"><span>{{ item.tool }}</span>{% if item.key %}<code>{{ item.key }}</code>{% endif %}</div>
         <h2>{{ item.title }}</h2>
         <p>{{ item.text }}</p>
+        <p class="requirements"><strong>开始前</strong>　{{ item.requires | escape }}</p>
         {% if item.setup %}
           <h3>如何启用</h3><p>{{ item.setup }}</p>
           {% if item.command %}<pre><code>{{ item.command | escape }}</code></pre>{% endif %}
@@ -27,18 +28,23 @@
         {% endif %}
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
+          {% if item.replace %}<p class="replace"><strong>使用时请替换</strong>　{{ item.replace | escape }}</p>{% endif %}
           <p class="prompt">{{ item.prompt | escape }}</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
         <p>{{ item.check }}</p>
-        <div class="references"><a href="{{ item.url }}">{{ item.source }} ↗</a><a href="{{ item.related }}">{{ item.relatedTitle }} ↗</a></div>
+        <div class="references">
+          {% if item.case %}<a href="{{ item.case }}">读案例《{{ item.caseTitle }}》 →</a>{% endif %}
+          <a href="{{ item.related }}">{{ item.relatedTitle }} →</a>
+          <a href="{{ item.url }}">{{ item.source }} · {{ source_domain(item.url) }} ↗</a>
+        </div>
       </article>
       {% endfor %}
     </div>
   </div>
   {% if group.posts.length %}
-    <h2 class="related-title">相关文章</h2>
+    <h2 class="related-title">{{ group.name }}栏目原创文章</h2>
     {% for post in group.posts %}
     <a class="story" href="{{ url_for(post.path) }}"><time>{{ date(post.date, 'YYYY.MM.DD') }}</time><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span></a>
     {% endfor %}

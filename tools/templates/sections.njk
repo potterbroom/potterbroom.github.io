@@ -4,47 +4,41 @@
 {% block content %}
   {% set groups = journal_sections(site.posts) %}
   <div class="library-head"><h1>栏目</h1><a href="/tags/">浏览标签 ↗</a></div>
+  <p class="intro">按主题找文章。只想解决一个问题，去<a href="/skills/">技能库</a>。想跟着做完一件事，去<a href="/workflows/">工作流</a>。</p>
   <nav aria-label="筛选栏目" class="filters">
     <a href="#all">全部</a>
-    {% for group in groups %}
-      <a href="#{{ group.id }}">{{ group.name }}</a>
-    {% endfor %}
+    {% for group in groups %}<a href="#{{ group.id }}">{{ group.name }}</a>{% endfor %}
   </nav>
   <div aria-live="polite" class="catalog">
-  {% for group in groups %}
-    <section data-section="{{ group.id }}">
-      <div>
-        <h2><b>{{ issue(loop.index) }}</b>{{ group.name }}</h2>
-        <div class="english" lang="en">{{ group.en }}</div>
-      </div>
-      <div>
-      {% if group.intro %}
-        <a class="portal" href="/{{ group.id }}/">进入{{ group.name }} <span>↗</span></a>
+    <div class="originals">
+      <h2>原创文章</h2>
+      {% for post in site.posts.sort('date',-1).toArray() %}
+        {% set topic = section_for(post) %}
+        <a class="story" data-section="{{ topic.id }}" href="{{ url_for(post.path) }}">
+          <time>{{ date(post.date,'YYYY.MM.DD') }}</time><em>{{ topic.name }}</em><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span>
+        </a>
+      {% endfor %}
+      <p class="empty" hidden>这个栏目暂时没有原创文章。<a href="#all">查看全部文章</a></p>
+    </div>
+    {% for group in groups %}
+      {% if group.items.length %}
+      <details data-section="{{ group.id }}">
+        <summary>{{ group.name }}<small>{{ ('单项技能' if group.id === 'skills' else '操作流程') if group.intro else '编辑推荐' }} · {{ group.items.length }}</small></summary>
+        <div class="topic-content">
         {% for item in group.items %}
-          <a class="topic-row" href="/{{ group.id }}/#{{ item.id }}">{{ item.title }} <span>↗</span></a>
+          {% if group.intro %}
+            <a class="topic-row" href="/{{ group.id }}/#{{ item.id }}">{{ item.title }} <span>↗</span></a>
+          {% else %}
+            <div class="note-row">
+              <h3><a href="{{ item.url }}">{{ item.title }} <span>↗</span></a></h3>
+              <p>{{ item.text }}</p>
+              <a class="origin" href="{{ item.url }}">{{ item.source }}{% if item.url.startsWith('https://') %} · 外链 {{ source_domain(item.url) }}{% elif item.url.startsWith('/workflows/') %} · 站内工作流{% endif %} ↗</a>
+            </div>
+          {% endif %}
         {% endfor %}
-      {% elif group.items.length %}
-        <div class="caption">{{ '延伸阅读' if group.id === 'trends' else '编辑推荐' }}</div>
-        {% for item in group.items %}
-        <div class="note-row">
-          <h3><a href="{{ item.url }}">{{ item.title }} <span>↗</span></a></h3>
-          <p>{{ item.text }}</p>
         </div>
-        {% endfor %}
+      </details>
       {% endif %}
-      {% if group.posts.length %}
-        <div class="caption">博客文章</div>
-        {% for post in group.posts %}
-          <a class="story" href="{{ url_for(post.path) }}"><time>{{ date(post.date, 'YYYY.MM.DD') }}</time><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span></a>
-        {% endfor %}
-      {% elif not group.items.length %}
-        <a href="/archives/">浏览归档 ↗</a>
-      {% endif %}
-      </div>
-    </section>
-  {% endfor %}
+    {% endfor %}
   </div>
-  {% if site.categories.length %}
-    <div class="topics"><strong>按主题浏览</strong>{{ list_categories({style: 'none', separator: '　', show_count: false}) }}</div>
-  {% endif %}
 {% endblock %}

@@ -3,10 +3,17 @@ const path = require('node:path');
 
 // Keep NexT for article pages, navigation, archives, pagination and search.
 hexo.extend.filter.register('before_generate', function () {
-  this.theme.setView('sections.njk', fs.readFileSync(path.join(this.base_dir, 'tools/templates/sections.njk'), 'utf8'));
-  this.theme.setView('library.njk', fs.readFileSync(path.join(this.base_dir, 'tools/templates/library.njk'), 'utf8'));
-  const entry = path.join(this.base_dir, 'tools/templates/journal.njk');
-  this.theme.setView('index.njk', fs.readFileSync(entry, 'utf8'));
+  const views = {'index':'journal', sections:'sections', library:'library', 'tag-index':'tags'};
+  for (const [view, name] of Object.entries(views)) {
+    this.theme.setView(view + '.njk', fs.readFileSync(path.join(this.base_dir, 'tools/templates', name + '.njk'), 'utf8'));
+  }
+  // NexT resolves nested Nunjucks includes from disk, so substitute at the partial boundary.
+  const partial = '_third-party/index.njk';
+  const original = fs.readFileSync(path.join(this.theme_dir, 'layout', partial), 'utf8');
+  const search = original.replace(/{%-?\s*include ['"]search\/localsearch\.njk['"]\s*-?%}/,
+    '<script defer src="/journal-search.js?v=3"></script>');
+  if (original === search) throw new Error('请检查 NexT 搜索模板路径');
+  this.theme.setView(partial, search);
 });
 hexo.extend.helper.register('issue', n => String(n).padStart(2, '0'));
 hexo.extend.helper.register('summary_text', function(post) {
@@ -16,18 +23,26 @@ hexo.extend.helper.register('summary_text', function(post) {
 });
 
 const catalog = JSON.parse(fs.readFileSync(path.join(hexo.base_dir, 'tools/catalog.json'), 'utf8'));
+hexo.extend.helper.register('source_domain', url => new URL(url).hostname);
+hexo.extend.helper.register('tag_index', tags => tags.toArray().map(tag => ({
+  name: tag.name, path: tag.path, count: tag.posts.length
+})).sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN')));
 const defaults = [
   ['life', /生活|随笔|旅行|读书/], ['skills', /技能库|^skills?$/i],
   ['workflows', /工作流|^workflows?$/i], ['trends', /技术前沿|趋势/],
   ['opensource', /开源/], ['productivity', /效率|生产力/]
 ];
+function sectionFor(post) {
+  const names = post.categories.toArray().map(c => c.name);
+  const match = defaults.find(([, pattern]) => names.some(name => pattern.test(name)));
+  const id = post.section || (match ? match[0] : 'tech');
+  return catalog.find(s => s.id === id) || catalog.find(s => s.id === 'tech');
+}
+hexo.extend.helper.register('section_for', sectionFor);
 function groups(posts) {
   const sections = catalog.map(s => ({...s, posts: []}));
   for (const post of posts.sort('date', -1).toArray()) {
-    const names = post.categories.toArray().map(c => c.name);
-    const match = defaults.find(([, pattern]) => names.some(name => pattern.test(name)));
-    const id = post.section || (match ? match[0] : 'tech');
-    (sections.find(s => s.id === id) || sections.find(s => s.id === 'tech')).posts.push(post);
+    sections.find(s => s.id === sectionFor(post).id).posts.push(post);
   }
   return sections;
 }
@@ -39,10 +54,21 @@ const articleIndex = hexo.extend.generator.get('json');
 hexo.extend.generator.register('json', async function (locals) {
   const result = await articleIndex.call(this, locals);
   const rows = JSON.parse(result.data);
+  const posts = new Map(locals.posts.toArray().map(p => ['/' + p.path, p]));
+  for (const row of rows) {
+    const post = posts.get(decodeURI(row.url));
+    row.kind = '原创文章';
+    if (post) {
+      row.summary = post.description || '';
+      row.keywords = [sectionFor(post).name, ...post.tags.toArray().map(t => t.name)].join(' ');
+    }
+  }
   for (const section of catalog) {
     for (const item of section.items) {
       rows.push({
-        title: section.name + ' / ' + item.title,
+        title: item.title, summary: item.text,
+        kind: section.id === 'skills' ? '技能' : section.id === 'workflows' ? '工作流' : '编辑推荐',
+        keywords: [section.name, item.source, item.label, item.key].filter(Boolean).join(' '),
         url: section.intro ? '/' + section.id + '/#' + item.id : '/categories/#' + section.id,
         content: [item.label, item.tool, item.key, item.text, ...(item.steps || []), item.check].filter(Boolean).join(' ')
       });

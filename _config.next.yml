@@ -23,13 +23,13 @@ motion:
 post_meta:
   item_text: false
   updated_at:
-    enable: false
+    enable: true
+    another_day: true
 local_search:
   enable: true
   preload: true
 vendors:
   fontawesome: /lib/css/all.min.css
-  local_search: /lib/search.js
 footer:
   since: 2026
   powered: false

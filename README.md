@@ -54,9 +54,17 @@ tags: [Hexo, 笔记]
 | 技能库 | skills | 技能使用与实测 |
 | 工作流 | workflows | 可复现的操作流程 |
 | 开源精选 | opensource | 开源项目介绍 |
-| 效率提升 | productivity | 自动化工具与个人效率 |
+| 研发效率 | productivity | 自动化工具与个人效率 |
 | 生活随笔 | life | 生活、阅读与旅行 |
 
 [技能库](https://potterbroom.github.io/skills/)和[工作流](https://potterbroom.github.io/workflows/)会列出相应栏目的文章。想增加可复制的推荐条目时，在 `tools/catalog.json` 中参照现有条目的字段添加，使用唯一的英文 id。重启预览，检查条目、搜索跳转和指令复制。目录里的推荐资料独立于博客文章，不影响文章数量。
 
 首页默认图片是黑白服务器机柜。需要替换某篇文章的封面时，把图片放到 `source/images/`，再在文章开头加入 `cover: /images/文件名.jpg` 和 `cover_alt: 图片说明`。首页和分类页模板在 `tools/templates/`，交互动效由本地托管的 Motion 提供。
+
+## 发布前检查
+
+- 新文章的 `section` 决定首页和栏目归属。建议 `categories` 使用上表里的同名中文栏目，跨主题的内容用 `tags` 补充。标签页自动统计篇数。保留原文章路径，避免旧链接失效。
+- 文章开头到 `<!-- more -->` 的内容用于首页摘要。`description` 可单独写成搜索摘要。正文有实质更新时填写 `updated`，跨日修改会在文章页显示日期。
+- 维护技能或工作流时，写好 `requires`（适用工具和前置条件）、`replace`（读者要替换的示例值）和 `prompt`（复制内容）。需要附实测文章时，同时填写 `case` 与 `caseTitle`。改完 `tools/catalog.json` 后重启预览。
+- 搜索索引由 `scripts/journal.js` 生成，排序和键盘操作在 `source/journal-search.js`。升级 NexT 时检查其 `_third-party/index.njk` 中的搜索模板路径。用「你好」核对标题优先，用「先复现」核对技能卡片跳转，再试方向键、回车、Esc 和无结果提示。
+- 在 390、767、768 像素宽度下从首页点开搜索，检查目录、代码块横向滚动和图片显示。确保「第一次来」及关于页推荐的案例仍能打开。
