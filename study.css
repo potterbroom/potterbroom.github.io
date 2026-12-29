@@ -1,0 +1,80 @@
+.post-body figure.study,dialog.study-zoom{--ink:#171715;--orange:#fa591b;--rust:#ae3302;--paper:#f9f8f4;--line:#bcbcb5;--gray:#e1e1da;font:400 17px/1.88 var(--font);color:var(--ink);text-align:left}
+.study *{box-sizing:border-box}
+.post-body .study .figtitle{font-size:clamp(20px,2vw,25px);line-height:1.4}
+.post-body .study img,dialog.study-zoom img{margin:0;padding:0;border:0}
+.post-body .study button{margin:0;line-height:1.5}
+.post-body .study .matrix{display:table;margin:0}
+.post-body .study .matrix :is(td,th){padding:4px;border-width:0 0 1px}
+dialog.study-zoom button{min-height:44px;font-size:16px;color:#171715;cursor:pointer}
+
+.post-body figure.study{margin:34px 0 36px;border-top:2px solid;padding:17px 0 13px;border-bottom:1px solid var(--line);break-inside:avoid}
+.post-body figure.study>div:first-child{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.post-body figure.study>div:first-child span{font-size:14px;font-weight:bold;white-space:nowrap;color:var(--rust)}
+.post-body figure.study:not(.highlight) figcaption{font-size:15px;font-weight:400;line-height:1.65;text-align:left;color:#54544e;margin:16px 0 0}
+.post-body .study .two,.post-body .study .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.post-body .study .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.post-body .study .shot{background:white;border:1px solid #dadad3;overflow:hidden}
+.post-body .study .shot b,.post-body .study .shot div{display:block;padding:10px 14px;font-size:16px;line-height:1.6}
+.post-body .study .shot img{width:100%;height:auto;display:block}
+.post-body .study .shot div{border-top:1px solid var(--line);font-weight:bold}
+.post-body .study .shot i{font-size:14px;color:var(--rust);font-style:normal;margin-right:.7em}
+.post-body .study .shot summary{cursor:zoom-in}
+.post-body .study button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.post-body .study .zoom{display:block;width:100%;border:0;padding:0;cursor:zoom-in}
+dialog.study-zoom{background:var(--paper);padding:12px;border:none;max-width:95vw;max-height:94vh}
+dialog.study-zoom::backdrop{background:#000a}
+dialog.study-zoom img{display:block;width:min(80vw,62vh);max-width:100%}
+dialog.study-zoom button{display:block;background:none;border:0;margin-left:auto}
+.post-body .study .matrix{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed}
+.post-body .study .matrix td,.post-body .study .matrix th{height:52px;border-bottom:1px solid var(--line);text-align:center;font-weight:500}
+.post-body .study .matrix tr>*:first-child{text-align:left;width:34%;font-weight:700}
+.post-body .study .matrix .new{background:var(--ink);color:white}
+.post-body .study .matrix .again{background:#ffe2d0;color:#8e2b00;font-weight:bold}
+.post-body .study .matrix .na{color:#76766e}
+.post-body .study .numbers b,.post-body .study .meters b{font-size:clamp(30px,3.3vw,42px);letter-spacing:-.035em;line-height:1.3}
+.post-body .study .numbers b small{font-size:16px;font-weight:400;letter-spacing:0}
+.post-body .study .numbers label{display:block;font-size:16px}
+.post-body .study .numbers>div+div b{color:var(--rust)}
+.post-body .study .grid{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:12px}
+.post-body .study .grid i{background:var(--gray);aspect-ratio:1}
+.post-body .study .panel img{display:block;width:100%;height:auto}
+.post-body .study .panel b{font-size:18px;display:block;line-height:1.4;margin:14px 0 5px}
+.post-body .study .panel b em{font:700 16px Arial;color:var(--rust);margin-right:8px}
+.post-body .study .panel p{margin:0;font-size:16px;line-height:1.65}
+.post-body .study .ruler{display:flex;justify-content:space-between;font:14px Arial;margin-top:12px;color:#585852}
+.post-body .study .ticks{position:relative;height:22px;background:linear-gradient(transparent 47%,#bbb 47% 53%,transparent 53%);margin:8px}
+.post-body .study .ticks i{position:absolute;inset-block:0;width:4px;background:var(--ink);transform:translateX(-50%)}
+.post-body .study .ticks.fast i{background:var(--orange)}
+.post-body .study .rate{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;margin-top:16px}
+.post-body .study .rate span{font-size:15px;color:#484843}
+.post-body .study .bar{background:var(--gray);height:19px;margin-top:8px}
+.post-body .study .bar i{display:block;background:var(--ink);height:100%}
+.post-body .study .bar.hot i{background:var(--orange)}
+.post-body .study .choices{display:flex;flex-wrap:wrap;gap:8px}
+.post-body .study .choices button{padding:6px 14px;border:1px solid #777;background:transparent;font-size:15px;font-weight:bold}
+.post-body .study .choices button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.post-body .study .ex{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;text-align:center;font-size:14px;margin:20px 0}
+.post-body .study .ex .column{background:#e6e5df;height:104px;display:flex;align-items:end;position:relative}
+.post-body .study .ex .column i{display:block;width:100%;background:var(--orange)}
+.post-body .study .ex .column:after{content:"";position:absolute;top:50%;width:100%;border-top:1px dashed #282825}
+.post-body .study .meters{border-top:1px solid var(--line);padding-top:14px;font-size:15px;line-height:1.45}
+.post-body .study .meters b{display:block;font-variant-numeric:tabular-nums}
+.post-body .study .meters div:nth-child(2) b{color:var(--rust)}
+.post-body .study #explain{font-size:16px;line-height:1.65;margin:12px 0 0;font-weight:bold}
+
+@media(max-width:680px){
+.post-body .study .two,.post-body .study .three:not(.meters){grid-template-columns:1fr}
+.post-body .study .panel{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center}
+.post-body .study .panel b{margin:0 0 5px;font-size:17px}
+.post-body .study .panel p{font-size:15px}
+.post-body .study .matrix{font-size:14px}
+.post-body .study .matrix th,.post-body .study .matrix td{height:46px}
+.post-body .study .numbers .grid{grid-template-columns:repeat(28,1fr);gap:3px}
+.post-body .study .numbers>div>label{display:inline-block;margin-right:12px}
+.post-body .study .numbers>div>b{display:inline-block;font-size:26px}
+.post-body .study .rate{line-height:1.5;font-size:15px}.rate span{font-size:14px}
+.post-body .study .choices button{padding:6px 9px;font-size:14px}
+.post-body .study .ex{font-size:12px;gap:3px}
+.post-body .study .meters{font-size:14px;gap:5px}
+.post-body .study .meters b{font-size:27px}
+}
