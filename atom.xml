@@ -10,7 +10,28 @@
   <rights>All rights reserved 2026, kyle</rights>
   <subtitle>技术笔记与生活随笔</subtitle>
   <title>kyle 的博客</title>
-  <updated>2026-12-28T05:02:58.962Z</updated>
+  <updated>2026-12-29T04:13:09.225Z</updated>
+  <entry>
+    <author>
+      <name>kyle</name>
+    </author>
+    <category term="工作流" scheme="https://potterbroom.github.io/categories/%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
+    <category term="AI 编程" scheme="https://potterbroom.github.io/tags/AI-%E7%BC%96%E7%A8%8B/"/>
+    <category term="Git" scheme="https://potterbroom.github.io/tags/Git/"/>
+    <category term="代码审查" scheme="https://potterbroom.github.io/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/"/>
+    <content>
+      <![CDATA[<p>翻了下这个博客的提交记录，连续四条都叫「更新博客内容和配置」。</p><p>行，知道更新了。到底改了哪儿？</p><span id="more"></span><p>有个更麻烦的情况。第一版已经看完了，让 AI 顺手改个小地方。等它改完，原先那几条提交也被重新整理了一遍。点开 PR，还是那一长串文件。</p><p>我只想知道，上次看过的那几段，它又动了没有？</p><h2 id="先拿这个博客试一下"><a href="#先拿这个博客试一下" class="headerlink" title="先拿这个博客试一下"></a>先拿这个博客试一下</h2><p>写这篇文章时，<code>HEAD</code> 指向 <code>3821c44</code>。拿当时最近两条提交做个演示。假设第一条看完了，第二条是后来补的。这段历史里没有合并提交，也没发生变基。谁写的代码不影响这个例子。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git diff <span class="attr">--shortstat</span> HEAD~2 HEAD</span><br><span class="line">git diff <span class="attr">--shortstat</span> HEAD~1 HEAD</span><br></pre></td></tr></table></figure><p>从头算，21 个文件。只看最后一次，14 个文件。这里用第二条命令就够了。</p><p>那下面这条命令多告诉了我什么？</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git range-diff HEAD~2..HEAD~1 HEAD~2..HEAD</span><br></pre></td></tr></table></figure><p>把输出里的提交号略掉，剩下这两行。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">1:  … = 1:  … 更新博客内容和配置</span><br><span class="line">-:  … &gt; 2:  … 更新博客内容和配置</span><br></pre></td></tr></table></figure><p>两边的第一条配上了，补丁一样。右边多了一条。把两个范围对调再跑一次，第二行的 <code>&gt;</code> 就变成了 <code>&lt;</code>。哪边多了，跟你把哪版放在前面有关。</p><p>顺便说一句，14 个文件也不少。要是当初只让它改个标题，看到这个数，我会先问一句，剩下的文件为什么也要动？</p><h2 id="换成一次真正的返工"><a href="#换成一次真正的返工" class="headerlink" title="换成一次真正的返工"></a>换成一次真正的返工</h2><p>如果对方把改动塞回了第一条提交，甚至顺手把主分支的新代码也带了进来，<code>HEAD~1</code> 就指不到上次验收的位置了。下次看 PR，先记下当时的基点和分支末端，再跟新的一组比。</p><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git range-diff OLD_BASE..OLD_TIP NEW_BASE..NEW_TIP</span><br><span class="line">git diff <span class="attr">--stat</span> NEW_BASE NEW_TIP</span><br></pre></td></tr></table></figure><p>把四个大写占位符换成两轮各自的基点和末端提交号。旧提交得在本地还能读到。手里只有一份没提交的改动，直接看 <code>git diff</code> 和 <code>git diff --cached</code>。</p><p>我会先翻带 <code>!</code> 的行。提交说明改了也可能出现这个符号，往下看两行才能知道代码动没动。再看 <code>&lt;</code> 和 <code>&gt;</code>，尤其留意左边少掉的测试。两条提交压成一条时，Git 也可能配不上。光凭一个 <code>&lt;</code> 还不能说测试被删了。</p><h2 id="下次拿什么验收"><a href="#下次拿什么验收" class="headerlink" title="下次拿什么验收"></a>下次拿什么验收</h2><p>拿一条已经返工过的 PR，最好有一处改了判断条件、一处只改了提交说明。先把第一轮提过的意见逐条写下来，再对着两版补丁找答案。</p><ul><li>从打开 PR 到定位那行判断，花了多久？</li><li>有几处标了 <code>!</code>，翻开之后只改了说明？</li><li>对照最终文件和测试结果，有没有漏看一处会改变行为的修改？</li></ul><p>前面这个博客例子只验证了追加提交。换过基点以后，哪怕补丁一字没变，调用它的代码也可能变了。这一步还得回到新版本跑测试。至于能省多少时间，等碰到这样的 PR 再记。</p><p><a href="https://git-scm.com/docs/git-range-diff">Git 手册里的 range-diff</a> 写了提交怎么配对。想先看一个顺序被打乱的例子，可以直接翻 <a href="https://github.blog/2018-09-10-highlights-from-git-2-19/">GitHub 介绍 Git 2.19 的文章</a>。</p>]]>
+    </content>
+    <id>https://potterbroom.github.io/posts/git-range-diff/</id>
+    <link href="https://potterbroom.github.io/posts/git-range-diff/"/>
+    <published>2026-12-29T04:13:09.000Z</published>
+    <summary>
+      <![CDATA[<p>翻了下这个博客的提交记录，连续四条都叫「更新博客内容和配置」。</p>
+<p>行，知道更新了。到底改了哪儿？</p>]]>
+    </summary>
+    <title>AI 又改了一版，之前看过的代码还得重看吗？</title>
+    <updated>2026-12-29T04:13:09.225Z</updated>
+  </entry>
   <entry>
     <author>
       <name>kyle</name>
