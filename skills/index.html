@@ -50,9 +50,8 @@
   
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
-  <script src="/lib/search.js" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
+  
+  <script defer src="/journal-search.js?v=3"></script>
 
 
 
@@ -64,9 +63,9 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss2">
+<link rel="stylesheet" href="/journal.css?v=swiss3">
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss2"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss3"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -143,7 +142,7 @@
 
   
   <div class="library-head"><h1>技能库</h1><span lang="en">Skills</span></div>
-  <p class="intro">从手头的问题出发，选一个技能，复制示例到你的编程助手。</p>
+  <p class="intro">只解决一个问题。选一项技能，先看它需要什么，再复制指令试试。</p>
   <div class="desk">
     <nav aria-label="选择技能库条目" class="rail">
       
@@ -160,24 +159,31 @@
         <div class="byline"><span>Superpowers</span><code>systematic-debugging</code></div>
         <h2>先复现，再改代码</h2>
         <p>同一个页面在电脑上正常，换个宽度就出错。先把能触发问题的最小条件找出来，能少改不少无关代码。</p>
+        <p class="requirements"><strong>开始前</strong>　能打开本地预览、读取项目代码的编程助手。先确认技能列表中有 systematic-debugging。</p>
         
           <h3>如何启用</h3><p>在 Codex 的插件目录搜索 Superpowers，核对来源为 obra/superpowers，安装后在项目会话中点名使用这个技能。</p>
           
         
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
+          <p class="replace"><strong>使用时请替换</strong>　把「搜索按钮」换成要测的入口，宽度按自己网站的断点调整。</p>
           <p class="prompt">请用 systematic-debugging 排查手机上的搜索按钮。先不要改代码。在 390、767、768 和 1536 像素宽度下分别从首页点击搜索，记录按钮是否存在、是否可见、能否点击。定位第一处行为差异，给出相关样式的文件名和行号，再建议最小修复。</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
         <p>能指出哪两个相邻宽度的行为不同。如果无法复现，明确写出测试过的条件，不猜原因。</p>
-        <div class="references"><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/tree/main/skills/systematic-debugging">技能源码 ↗</a><a href="/posts/missing-search/">读案例《消失的搜索按钮》 ↗</a></div>
+        <div class="references">
+          
+          <a href="/posts/missing-search/">读案例《消失的搜索按钮》 →</a>
+          <a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/tree/main/skills/systematic-debugging">技能源码 · github.com ↗</a>
+        </div>
       </article>
       
       <article id="browser" class="sheet">
         <div class="byline"><span>Microsoft</span><code>playwright-cli</code></div>
         <h2>把点击路径变成测试</h2>
         <p>适合反复验证搜索、表单或跳转。把容易漏掉的手动点击步骤变成可重复的浏览器操作。</p>
+        <p class="requirements"><strong>开始前</strong>　Node.js 20 及以上、可用的浏览器和已启动的预览站。用 playwright-cli --version 记录本机版本。</p>
         
           <h3>如何启用</h3><p>在装有 Node.js 的电脑上，按官方说明安装 CLI，再在目标项目目录执行第二行。演练用本地预览页和独立的测试账号。</p>
           <pre><code>npm install -g @playwright/cli@latest
@@ -185,30 +191,41 @@ playwright-cli install --skills</code></pre>
         
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
+          <p class="replace"><strong>使用时请替换</strong>　将 http://127.0.0.1:4000/、关键词「你好」和《你好，世界》换成自己的地址、关键词和文章名。</p>
           <p class="prompt">使用 playwright-cli 打开 http://127.0.0.1:4000/，从首页点击“搜索”，输入“你好”，选择《你好，世界》。核对文章标题和地址，点击站名回到首页。保存关键步骤截图和可重复的测试，失败时停在出错步骤，不修改网站代码。</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
         <p>按标题选择文章，避免依赖搜索排序。检查测试在新会话中能否再次通过。</p>
-        <div class="references"><a target="_blank" rel="noopener" href="https://github.com/microsoft/playwright-cli">官方用法 ↗</a><a href="/workflows/#check">查看发布前验收流程 ↗</a></div>
+        <div class="references">
+          
+          <a href="/workflows/#check">查看发布前验收流程 →</a>
+          <a target="_blank" rel="noopener" href="https://github.com/microsoft/playwright-cli">官方用法 · github.com ↗</a>
+        </div>
       </article>
       
       <article id="review" class="sheet">
         <div class="byline"><span>Addy Osmani</span><code>code-review-and-quality</code></div>
         <h2>给改动做一次独立复查</h2>
         <p>适合提交前的最后一轮阅读。把会影响用户的错误放在前面，格式意见留给格式化工具。</p>
+        <p class="requirements"><strong>开始前</strong>　已安装 Git 和 Node.js，项目里有尚未提交的改动。技能版本以安装时选用的仓库提交为准。</p>
         
           <h3>如何启用</h3><p>先阅读技能源码，再在目标项目目录运行下方命令。检查安装工具和写入范围，只选需要的助手。</p>
           <pre><code>npx skills add addyosmani/agent-skills --skill code-review-and-quality</code></pre>
         
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
+          <p class="replace"><strong>使用时请替换</strong>　补上这次需求的验收条件和需要复查的文件范围。</p>
           <p class="prompt">用 code-review-and-quality 只读审查当前 Git 改动。先检查功能回归、异常路径和缺失测试。每个问题给出位置、复现条件和影响。把阻塞合并的问题单列。证据不足时写明待确认项，不改文件，不提交。</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
         <p>每个阻塞问题都能对应到具体改动和验证步骤。没有可确认的问题时，列出还没跑过的测试。</p>
-        <div class="references"><a target="_blank" rel="noopener" href="https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality">技能源码 ↗</a><a href="/workflows/#review">查看合并前复查流程 ↗</a></div>
+        <div class="references">
+          
+          <a href="/workflows/#review">查看合并前复查流程 →</a>
+          <a target="_blank" rel="noopener" href="https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality">技能源码 · github.com ↗</a>
+        </div>
       </article>
       
     </div>

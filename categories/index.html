@@ -50,9 +50,8 @@
   
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
-  <script src="/lib/search.js" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
+  
+  <script defer src="/journal-search.js?v=3"></script>
 
 
 
@@ -64,9 +63,9 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss2">
+<link rel="stylesheet" href="/journal.css?v=swiss3">
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss2"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss3"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -143,179 +142,170 @@
 
   
   <div class="library-head"><h1>栏目</h1><a href="/tags/">浏览标签 ↗</a></div>
+  <p class="intro">按主题找文章。只想解决一个问题，去<a href="/skills/">技能库</a>。想跟着做完一件事，去<a href="/workflows/">工作流</a>。</p>
   <nav aria-label="筛选栏目" class="filters">
     <a href="#all">全部</a>
-    
-      <a href="#trends">技术前沿</a>
-    
-      <a href="#tech">AI 开发</a>
-    
-      <a href="#skills">技能库</a>
-    
-      <a href="#workflows">工作流</a>
-    
-      <a href="#opensource">开源精选</a>
-    
-      <a href="#productivity">效率提升</a>
-    
-      <a href="#life">生活随笔</a>
-    
+    <a href="#trends">技术前沿</a><a href="#tech">AI 开发</a><a href="#skills">技能库</a><a href="#workflows">工作流</a><a href="#opensource">开源精选</a><a href="#productivity">研发效率</a><a href="#life">生活随笔</a>
   </nav>
   <div aria-live="polite" class="catalog">
-  
-    <section data-section="trends">
-      <div>
-        <h2><b>01</b>技术前沿</h2>
-        <div class="english" lang="en">Trends</div>
-      </div>
-      <div>
+    <div class="originals">
+      <h2>原创文章</h2>
       
-        <div class="caption">延伸阅读</div>
         
-        <div class="note-row">
-          <h3><a target="_blank" rel="noopener" href="https://agentskills.io/specification">团队里的操作手册，能交给编程助手吗？ <span>↗</span></a></h3>
-          <p>Agent Skills 把任务说明、脚本和参考资料放进同一个目录。拿发布检查做试验，先把输入、禁止操作和验收标准写到 SKILL.md，再让两个支持这一格式的助手各跑一次。比较它们漏掉了哪一步。</p>
+        <a class="story" data-section="workflows" href="/posts/git-range-diff/">
+          <time>2026.12.29</time><em>工作流</em><strong>AI 又改了一版，之前看过的代码还得重看吗？</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="productivity" href="/posts/missing-search/">
+          <time>2026.12.28</time><em>研发效率</em><strong>消失的搜索按钮</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="life" href="/posts/hello-world/">
+          <time>2026.12.27</time><em>生活随笔</em><strong>你好，世界</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+      <p class="empty" hidden>这个栏目暂时没有原创文章。<a href="#all">查看全部文章</a></p>
+    </div>
+    
+      
+      <details data-section="trends">
+        <summary>技术前沿<small>编辑推荐 · 2</small></summary>
+        <div class="topic-content">
+        
+          
+            <div class="note-row">
+              <h3><a target="_blank" rel="noopener" href="https://agentskills.io/specification">团队里的操作手册，能交给编程助手吗？ <span>↗</span></a></h3>
+              <p>Agent Skills 把任务说明、脚本和参考资料放进同一个目录。拿发布检查做试验，先把输入、禁止操作和验收标准写到 SKILL.md，再让两个支持这一格式的助手各跑一次。比较它们漏掉了哪一步。</p>
+              <a class="origin" target="_blank" rel="noopener" href="https://agentskills.io/specification">Agent Skills 格式规范 · 外链 agentskills.io ↗</a>
+            </div>
+          
+        
+          
+            <div class="note-row">
+              <h3><a target="_blank" rel="noopener" href="https://github.github.com/gh-aw/">让 AI 读构建日志，让脚本继续跑测试 <span>↗</span></a></h3>
+              <p>GitHub Agentic Workflows 可以用 Markdown 描述分析任务。先挑一次已经解决的构建失败，让助手只读日志并指出最早的错误行，再拿真实修复记录核对。保留原有的构建和发布流程。</p>
+              <a class="origin" target="_blank" rel="noopener" href="https://github.github.com/gh-aw/">GitHub Agentic Workflows · 外链 github.github.com ↗</a>
+            </div>
+          
+        
         </div>
+      </details>
+      
+    
+      
+      <details data-section="tech">
+        <summary>AI 开发<small>编辑推荐 · 1</small></summary>
+        <div class="topic-content">
         
-        <div class="note-row">
-          <h3><a target="_blank" rel="noopener" href="https://github.github.com/gh-aw/">让 AI 读构建日志，让脚本继续跑测试 <span>↗</span></a></h3>
-          <p>GitHub Agentic Workflows 可以用 Markdown 描述分析任务。先挑一次已经解决的构建失败，让助手只读日志并指出最早的错误行，再拿真实修复记录核对。保留原有的构建和发布流程。</p>
+          
+            <div class="note-row">
+              <h3><a href="/posts/git-range-diff/">让 AI 帮忙改代码，第二轮怎么验收？ <span>↗</span></a></h3>
+              <p>先找出两次提交里真正改过的部分，看看判断条件和测试有没有一起变。</p>
+              <a class="origin" href="/posts/git-range-diff/">站内文章 · 工作流 ↗</a>
+            </div>
+          
+        
         </div>
-        
+      </details>
       
+    
       
-      </div>
-    </section>
-  
-    <section data-section="tech">
-      <div>
-        <h2><b>02</b>AI 开发</h2>
-        <div class="english" lang="en">Engineering</div>
-      </div>
-      <div>
-      
-      
-        <div class="caption">博客文章</div>
+      <details data-section="skills">
+        <summary>技能库<small>单项技能 · 3</small></summary>
+        <div class="topic-content">
         
-          <a class="story" href="/posts/missing-search/"><time>2026.12.28</time><strong>消失的搜索按钮</strong><span aria-hidden="true">↗</span></a>
+          
+            <a class="topic-row" href="/skills/#debug">先复现，再改代码 <span>↗</span></a>
+          
         
-      
-      </div>
-    </section>
-  
-    <section data-section="skills">
-      <div>
-        <h2><b>03</b>技能库</h2>
-        <div class="english" lang="en">Skills</div>
-      </div>
-      <div>
-      
-        <a class="portal" href="/skills/">进入技能库 <span>↗</span></a>
+          
+            <a class="topic-row" href="/skills/#browser">把点击路径变成测试 <span>↗</span></a>
+          
         
-          <a class="topic-row" href="/skills/#debug">先复现，再改代码 <span>↗</span></a>
+          
+            <a class="topic-row" href="/skills/#review">给改动做一次独立复查 <span>↗</span></a>
+          
         
-          <a class="topic-row" href="/skills/#browser">把点击路径变成测试 <span>↗</span></a>
-        
-          <a class="topic-row" href="/skills/#review">给改动做一次独立复查 <span>↗</span></a>
-        
-      
-      
-      </div>
-    </section>
-  
-    <section data-section="workflows">
-      <div>
-        <h2><b>04</b>工作流</h2>
-        <div class="english" lang="en">Workflows</div>
-      </div>
-      <div>
-      
-        <a class="portal" href="/workflows/">进入工作流 <span>↗</span></a>
-        
-          <a class="topic-row" href="/workflows/#check">发布前，走一遍读者的路径 <span>↗</span></a>
-        
-          <a class="topic-row" href="/workflows/#review">让审查意见带上复现步骤 <span>↗</span></a>
-        
-          <a class="topic-row" href="/workflows/#brief">把一条技术消息写成实测笔记 <span>↗</span></a>
-        
-      
-      
-        <div class="caption">博客文章</div>
-        
-          <a class="story" href="/posts/git-range-diff/"><time>2026.12.29</time><strong>AI 又改了一版，之前看过的代码还得重看吗？</strong><span aria-hidden="true">↗</span></a>
-        
-      
-      </div>
-    </section>
-  
-    <section data-section="opensource">
-      <div>
-        <h2><b>05</b>开源精选</h2>
-        <div class="english" lang="en">Open source</div>
-      </div>
-      <div>
-      
-        <div class="caption">编辑推荐</div>
-        
-        <div class="note-row">
-          <h3><a target="_blank" rel="noopener" href="https://github.com/lycheeverse/lychee">lychee <span>↗</span></a></h3>
-          <p>改过博客目录后，用它查 Markdown 和生成的 HTML 里有哪些链接已经失效。先检查本地资源，再单独确认超时的外链。</p>
         </div>
+      </details>
+      
+    
+      
+      <details data-section="workflows">
+        <summary>工作流<small>操作流程 · 3</small></summary>
+        <div class="topic-content">
         
-        <div class="note-row">
-          <h3><a target="_blank" rel="noopener" href="https://github.com/sharkdp/hyperfine">hyperfine <span>↗</span></a></h3>
-          <p>改了构建脚本，想知道到底快了多少？用同一份输入重复跑两个版本的命令，记录波动，并把冷启动和热缓存分开比较。</p>
+          
+            <a class="topic-row" href="/workflows/#check">发布前，走一遍读者的路径 <span>↗</span></a>
+          
+        
+          
+            <a class="topic-row" href="/workflows/#review">让审查意见带上复现步骤 <span>↗</span></a>
+          
+        
+          
+            <a class="topic-row" href="/workflows/#brief">把一条技术消息写成实测笔记 <span>↗</span></a>
+          
+        
         </div>
+      </details>
+      
+    
+      
+      <details data-section="opensource">
+        <summary>开源精选<small>编辑推荐 · 2</small></summary>
+        <div class="topic-content">
         
-      
-      
-      </div>
-    </section>
-  
-    <section data-section="productivity">
-      <div>
-        <h2><b>06</b>效率提升</h2>
-        <div class="english" lang="en">Productivity</div>
-      </div>
-      <div>
-      
-        <div class="caption">编辑推荐</div>
+          
+            <div class="note-row">
+              <h3><a target="_blank" rel="noopener" href="https://github.com/lycheeverse/lychee">lychee <span>↗</span></a></h3>
+              <p>改过博客目录后，用它查 Markdown 和生成的 HTML 里有哪些链接已经失效。先检查本地资源，再单独确认超时的外链。</p>
+              <a class="origin" target="_blank" rel="noopener" href="https://github.com/lycheeverse/lychee">查看仓库 · 外链 github.com ↗</a>
+            </div>
+          
         
-        <div class="note-row">
-          <h3><a href="/workflows/#check">把复现步骤留给下次调试 <span>↗</span></a></h3>
-          <p>一次排查结束后，留下触发条件、最短操作和预期结果。下次再遇到相似故障，先照着做一遍。</p>
+          
+            <div class="note-row">
+              <h3><a target="_blank" rel="noopener" href="https://github.com/sharkdp/hyperfine">hyperfine <span>↗</span></a></h3>
+              <p>改了构建脚本，想知道到底快了多少？用同一份输入重复跑两个版本的命令，记录波动，并把冷启动和热缓存分开比较。</p>
+              <a class="origin" target="_blank" rel="noopener" href="https://github.com/sharkdp/hyperfine">查看仓库 · 外链 github.com ↗</a>
+            </div>
+          
+        
         </div>
+      </details>
+      
+    
+      
+      <details data-section="productivity">
+        <summary>研发效率<small>编辑推荐 · 2</small></summary>
+        <div class="topic-content">
         
-        <div class="note-row">
-          <h3><a href="/workflows/#brief">别把每条收藏都变成待办 <span>↗</span></a></h3>
-          <p>每天只挑一个能在自己项目里验证的问题。保存原文和可测的假设，其余链接留作检索。</p>
+          
+            <div class="note-row">
+              <h3><a href="/workflows/#check">把复现步骤留给下次调试 <span>↗</span></a></h3>
+              <p>一次排查结束后，留下触发条件、最短操作和预期结果。下次再遇到相似故障，先照着做一遍。</p>
+              <a class="origin" href="/workflows/#check">查看验收示例 · 站内工作流 ↗</a>
+            </div>
+          
+        
+          
+            <div class="note-row">
+              <h3><a href="/workflows/#brief">别把每条收藏都变成待办 <span>↗</span></a></h3>
+              <p>每天只挑一个能在自己项目里验证的问题。保存原文和可测的假设，其余链接留作检索。</p>
+              <a class="origin" href="/workflows/#brief">查看写作流程 · 站内工作流 ↗</a>
+            </div>
+          
+        
         </div>
-        
+      </details>
       
+    
       
-      </div>
-    </section>
-  
-    <section data-section="life">
-      <div>
-        <h2><b>07</b>生活随笔</h2>
-        <div class="english" lang="en">Life</div>
-      </div>
-      <div>
-      
-      
-        <div class="caption">博客文章</div>
-        
-          <a class="story" href="/posts/hello-world/"><time>2026.12.27</time><strong>你好，世界</strong><span aria-hidden="true">↗</span></a>
-        
-      
-      </div>
-    </section>
-  
+    
   </div>
-  
-    <div class="topics"><strong>按主题浏览</strong><a class="category-link" href="/categories/%E5%B7%A5%E4%BD%9C%E6%B5%81/">工作流</a>　<a class="category-link" href="/categories/%E7%A0%94%E5%8F%91%E6%95%88%E7%8E%87/">研发效率</a>　<a class="category-link" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></div>
-  
 
 </div>
   </main>

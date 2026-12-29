@@ -50,9 +50,8 @@
   
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
-  <script src="/lib/search.js" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
+  
+  <script defer src="/journal-search.js?v=3"></script>
 
 
 
@@ -64,9 +63,9 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss2">
+<link rel="stylesheet" href="/journal.css?v=swiss3">
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss2"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss3"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -143,7 +142,7 @@
 
   
   <div class="library-head"><h1>工作流</h1><span lang="en">Workflows</span></div>
-  <p class="intro">选一套流程，按步骤操作。每套都有可复制的任务说明和完成标准。</p>
+  <p class="intro">从准备材料到最后验收，跟着步骤做完一件事。</p>
   <div class="desk">
     <nav aria-label="选择工作流条目" class="rail">
       
@@ -160,6 +159,7 @@
         <div class="byline"><span>Hexo + Playwright</span></div>
         <h2>发布前，走一遍读者的路径</h2>
         <p>输入一份本地博客预览和要检查的文章标题。先验证手机上的入口，再检查文章内容。</p>
+        <p class="requirements"><strong>开始前</strong>　本站使用 Hexo 8.1.2 和 Node.js 20.19 以上版本。浏览器检查需要可运行 Playwright 的环境。</p>
         
           <ol class="procedure">
           <li>在博客根目录运行 npm run server，确认预览地址可用。</li><li>在手机和桌面宽度下从首页点进文章，核对标题、正文图和返回链接。</li><li>回到首页，使用搜索和栏目各找到一次同一篇文章，记录失败步骤。</li>
@@ -167,18 +167,24 @@
         
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
-          <p class="prompt">检查本地博客 http://127.0.0.1:4000/ 上的《消失的搜索按钮》。分别在 390 和 1536 像素宽度测试首页、栏目、搜索和返回首页。记录实际地址、图片加载情况和横向溢出。只报告结果，不改代码、不发布。</p>
+          <p class="replace"><strong>使用时请替换</strong>　把 http://127.0.0.1:4000/ 和《消失的搜索按钮》改成你的预览地址与文章名。</p>
+          <p class="prompt">检查本地博客 http://127.0.0.1:4000/ 上的《消失的搜索按钮》。分别在 390、767、768 和 1536 像素宽度测试首页、栏目、搜索和返回首页。记录实际地址、图片加载情况和横向溢出。只报告结果，不改代码、不发布。</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
-        <p>两个宽度均能从三处找到同一篇文章，配图可见，页面无横向滚动。失败就停在预览阶段，修好再重复同一路径。</p>
-        <div class="references"><a target="_blank" rel="noopener" href="https://playwright.dev/docs/emulation">Playwright 设备模拟 ↗</a><a href="/skills/#browser">配套技能：浏览器验收 ↗</a></div>
+        <p>四个宽度均能从三处找到同一篇文章，配图可见，页面无横向滚动。失败就停在预览阶段，修好再重复同一路径。</p>
+        <div class="references">
+          <a href="/posts/missing-search/">读案例《消失的搜索按钮》 →</a>
+          <a href="/skills/#browser">配套技能：浏览器验收 →</a>
+          <a target="_blank" rel="noopener" href="https://playwright.dev/docs/emulation">Playwright 设备模拟 · playwright.dev ↗</a>
+        </div>
       </article>
       
       <article id="review" class="sheet">
         <div class="byline"><span>Git + 编程助手</span></div>
         <h2>让审查意见带上复现步骤</h2>
         <p>输入一组待合并的 Git 改动和一条可检验的需求。先确认评审范围，避免把无关文件带进来。</p>
+        <p class="requirements"><strong>开始前</strong>　有本地 Git 仓库和清晰的验收条件。若需对照两轮补丁，使用 Git 2.19 或更高版本。</p>
         
           <ol class="procedure">
           <li>运行 git status --short，区分已暂存、未暂存和新增文件。</li><li>按改动范围查看 git diff 和 git diff --cached，标记受影响的用户操作。</li><li>让助手复核高风险路径，在临时副本中验证最严重的一条。</li>
@@ -186,37 +192,48 @@
         
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
+          <p class="replace"><strong>使用时请替换</strong>　说明这次要看未提交的改动，还是指定的两轮提交。</p>
           <p class="prompt">只阅读这次 Git 改动。列出受影响的用户操作，选出最值得先验证的一条，给出最小输入、预期行为和失败条件。区分已有故障和本次引入的问题。不要改文件或推送。</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
         <p>审查结论能被另一人按步骤验证。无法确认时先保留分支，记录缺少的环境和输入，暂缓合并。</p>
-        <div class="references"><a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-diff">Git diff 文档 ↗</a><a href="/skills/#review">配套技能：代码审查 ↗</a></div>
+        <div class="references">
+          <a href="/posts/git-range-diff/">读案例《AI 又改了一版，之前看过的代码还得重看吗？》 →</a>
+          <a href="/skills/#review">配套技能：代码审查 →</a>
+          <a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-diff">Git diff 文档 · git-scm.com ↗</a>
+        </div>
       </article>
       
       <article id="brief" class="sheet">
         <div class="byline"><span>原文 + 本地副本 + Hexo</span></div>
         <h2>把一条技术消息写成实测笔记</h2>
         <p>输入一篇原文，选一个在自己项目里能验证的说法。目标是一篇有证据、可复查的草稿。</p>
+        <p class="requirements"><strong>开始前</strong>　准备一份官方原文、可复现的项目副本和旧方案。记录实际工具版本，写草稿时再用 Hexo。</p>
         
           <ol class="procedure">
-          <li>记录原文链接、发布日期、软件版本和作者的结论。</li><li>复制一个最小项目，只改变一个条件。记录改动前后的命令、耗时或截图。</li><li>把环境、差异和局限写进本地草稿。检查截图后再决定是否发布。</li>
+          <li>每两周翻一次官方发布记录，挑一个手头项目真能用上的变化。比如加上 SKILL.md，发布检查会少漏哪一步？</li><li>留下链接、发布日期、工具版本和作者的原话。先列验收清单，再决定怎么比较。</li><li>用同一份项目副本、模型和任务说明开两个独立会话。先跑旧方案，再只加入 SKILL.md。保存命令、原始输出、失败记录和漏检项。</li><li>按问题、变化、实测、结论、局限写。把作者的说法、自己看到的结果和还没验证的猜想分开。</li><li>人工复核截图、引用和结论。证据不足就留在草稿，工具大版本更新后再回来看一次。</li>
           </ol>
         
         <div class="copy-box">
           <div><h3>试一试</h3><button class="copy" type="button" hidden>复制指令</button></div>
-          <p class="prompt">根据我提供的原文与测试记录，写一份 Hexo 中文草稿。开头直接写遇到的问题。分清作者说法、我实际观察到的结果和仍待验证的猜想。附原文链接。缺少数据时列出需要补做的实验，不编造结果，不发布。</p>
+          <p class="replace"><strong>使用时请替换</strong>　把示例里的 SKILL.md 换成待验证的技术变化，附上原文和两组原始记录。</p>
+          <p class="prompt">根据我给的官方原文和测试记录，写一份 Hexo 中文草稿。比较同一任务有无 SKILL.md 时各漏掉了哪一步，列出环境、版本、失败样例和适用边界。没有测过的地方标为待验证。附原始链接，留给我审阅，不发布。</p>
           <span role="status"></span>
         </div>
         <h3>怎样算完成</h3>
         <p>每个数字有出处，每幅图不含隐私。证据不足就保留草稿，待补测后再审阅。</p>
-        <div class="references"><a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/writing">Hexo 写作指南 ↗</a><a href="/categories/#trends">从技术前沿找选题 ↗</a></div>
+        <div class="references">
+          
+          <a href="/categories/#trends">从技术前沿找选题 →</a>
+          <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/writing">Hexo 写作指南 · hexo.io ↗</a>
+        </div>
       </article>
       
     </div>
   </div>
   
-    <h2 class="related-title">相关文章</h2>
+    <h2 class="related-title">工作流栏目原创文章</h2>
     
     <a class="story" href="/posts/git-range-diff/"><time>2026.12.29</time><strong>AI 又改了一版，之前看过的代码还得重看吗？</strong><span aria-hidden="true">↗</span></a>
     
