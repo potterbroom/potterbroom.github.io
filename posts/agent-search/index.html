@@ -28,7 +28,7 @@
 <meta property="og:image" content="https://potterbroom.github.io/posts/agent-search/ranked.png">
 <meta property="og:image" content="https://potterbroom.github.io/posts/agent-search/unsorted.png">
 <meta property="article:published_time" content="2026-12-29T13:08:32.000Z">
-<meta property="article:modified_time" content="2026-12-29T13:16:15.805Z">
+<meta property="article:modified_time" content="2026-12-31T13:53:21.073Z">
 <meta property="article:author" content="kyle">
 <meta property="article:tag" content="AI 编程">
 <meta property="article:tag" content="Agent">
@@ -59,7 +59,7 @@
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
-  <script defer src="/journal-search.js?v=3"></script>
+  <script defer src="/journal-search.js?v=4"></script>
 
 
 
@@ -71,13 +71,13 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss3">
+<link rel="stylesheet" href="/journal.css?v=swiss4">
 
 <link rel="stylesheet" href="/study.css">
 <script defer src="/study.js"></script>
 
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss3"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss4"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -189,9 +189,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">发表于</span>
-      
 
-      <time title="创建时间：2026-12-29 21:08:32 / 修改时间：21:16:15" itemprop="dateCreated datePublished" datetime="2026-12-29T21:08:32+08:00">2026-12-29</time>
+      <time title="创建时间：2026-12-29 21:08:32" itemprop="dateCreated datePublished" datetime="2026-12-29T21:08:32+08:00">2026-12-29</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-31 21:53:21" itemprop="dateModified" datetime="2026-12-31T21:53:21+08:00">2026-12-31</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -218,9 +224,7 @@
 
 <p>然后我按了下回车，打开的是《消失的搜索按钮》。</p>
 <p>要是我给编程 Agent 留的验收条件只有「能搜到《你好，世界》」，这两次它都可以交差。</p>
-<nav class="toc-inline" aria-label="文章目录"><a href="#看起来差不多的两次搜索">搜索对照</a><a href="#换个对话，谁还记得上次改了什么">接续执行</a><a href="#下次我会把这几行留在仓库里">交接与验收</a></nav>
-
-<h2 id="看起来差不多的两次搜索"><a href="#看起来差不多的两次搜索" class="headerlink" title="看起来差不多的两次搜索"></a>看起来差不多的两次搜索</h2><p>这次拿的是博客已经发布过的<a target="_blank" rel="noopener" href="https://github.com/potterbroom/potterbroom.github.io/commit/7891ecaef2b6653587e81cc59cb8309c1bc40e40">静态版本 7891eca</a>。用 Playwright 在本地打开首页，点搜索，输入「你好」，等结果出现后直接回车。第二遍只在浏览器收到的脚本里去掉这一行。</p>
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%B7%AE%E4%B8%8D%E5%A4%9A%E7%9A%84%E4%B8%A4%E6%AC%A1%E6%90%9C%E7%B4%A2"><span class="chapter-list-text">看起来差不多的两次搜索</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%8D%A2%E4%B8%AA%E5%AF%B9%E8%AF%9D%EF%BC%8C%E8%B0%81%E8%BF%98%E8%AE%B0%E5%BE%97%E4%B8%8A%E6%AC%A1%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88"><span class="chapter-list-text">换个对话，谁还记得上次改了什么</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E4%B8%8B%E6%AC%A1%E6%88%91%E4%BC%9A%E6%8A%8A%E8%BF%99%E5%87%A0%E8%A1%8C%E7%95%99%E5%9C%A8%E4%BB%93%E5%BA%93%E9%87%8C"><span class="chapter-list-text">下次我会把这几行留在仓库里</span></a></li></ol></nav><h2 id="看起来差不多的两次搜索"><a href="#看起来差不多的两次搜索" class="headerlink" title="看起来差不多的两次搜索"></a>看起来差不多的两次搜索</h2><p>这次拿的是博客已经发布过的<a target="_blank" rel="noopener" href="https://github.com/potterbroom/potterbroom.github.io/commit/7891ecaef2b6653587e81cc59cb8309c1bc40e40">静态版本 7891eca</a>。用 Playwright 在本地打开首页，点搜索，输入「你好」，等结果出现后直接回车。第二遍只在浏览器收到的脚本里去掉这一行。</p>
 <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">matches.<span class="title function_">sort</span>(<span class="function">(<span class="params">a,b</span>) =&gt;</span> b.<span class="property">rank</span> - a.<span class="property">rank</span> || b.<span class="property">relevance</span> - a.<span class="property">relevance</span>);</span><br></pre></td></tr></table></figure>
 
 <figure class="study"><div><span>图 01</span><strong class="figtitle">都搜到了，回车打开的却是两篇文章</strong></div><div class="two"><div class="shot"><b>A　保留排序</b><button class="zoom" aria-label="放大保留排序截图"><img src="/posts/agent-search/ranked.png" alt="保留排序时有两条结果，第一条是《你好，世界》" width="780" height="944"></button><div><i>回车 ↵</i>你好，世界</div></div><div class="shot"><b>B　去掉排序</b><button class="zoom" aria-label="放大去掉排序截图"><img src="/posts/agent-search/unsorted.png" alt="去掉排序时有两条结果，第一条是《消失的搜索按钮》" width="780" height="944"></button><div><i>回车 ↵</i>消失的搜索按钮</div></div></div><figcaption>同一份索引、同一个关键词。截图取自 390 像素宽的本地副本，点图可放大。</figcaption></figure>

@@ -14,24 +14,63 @@ document.addEventListener('DOMContentLoaded', () => {
   status.setAttribute('role', 'status');
   const list = document.createElement('ul');
   list.className = 'search-result-list';
-  results.replaceChildren(status, list);
+  const picks = document.createElement('div');
+  picks.className = 'search-picks';
+  const hint = document.createElement('div');
+  hint.className = 'search-hint';
+  hint.textContent = '↑ ↓ 选择　　回车打开　　Esc 关闭';
+  results.replaceChildren(picks, status, list);
+  panel.append(hint);
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-label', '站内搜索');
   input.setAttribute('aria-label', '搜索文章、技能和工作流');
   input.placeholder = '搜索文章、技能和工作流';
   close.setAttribute('aria-label', '关闭搜索');
+  function option(label, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', action);
+    picks.append(button);
+  }
+  function suggestions() {
+    for (const term of ['Agent', 'Git', 'Python', '工作流']) {
+      if (!rows.some(row => [row.title,row.keywords,row.kind].join(' ').toLowerCase().includes(term.toLowerCase()))) continue;
+      option(term, () => {
+        input.value = term;
+        input.focus();
+        input.select();
+        render();
+      });
+    }
+  }
   let rows, fetching, returnTo;
   function render() {
     const q = input.value.trim().toLowerCase();
     list.replaceChildren();
+    picks.replaceChildren();
+    list.classList.toggle('recent', !q);
     results.scrollTop = 0;
     if (!rows) {
-      status.textContent = fetching ? '正在加载搜索索引…' : '索引加载失败，请重新打开搜索重试。';
+      status.textContent = fetching ? '正在加载搜索索引…' : '搜索暂时不可用，请检查网络后重试。';
+      if (!fetching) option('重新加载', () => { input.focus(); load(); });
       return;
     }
     if (!q) {
-      status.textContent = '试试「你好」「先复现」或「Git」。用 ↑ ↓ 选择，回车打开。';
+      suggestions();
+      status.textContent = '最近文章';
+      const recent = rows.filter(row => row.kind === '原创文章')
+        .sort((a,b) => b.date - a.date).slice(0, 3);
+      for (const row of recent) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = row.url;
+        link.className = 'search-result-title';
+        link.textContent = row.title;
+        li.append(link);
+        list.append(li);
+      }
       return;
     }
     const words = [...new Set(q.split(/\s+/))];
@@ -47,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
       matches.push({row, rank, relevance});
     }
     matches.sort((a,b) => b.rank - a.rank || b.relevance - a.relevance);
+    if (!matches.length) suggestions();
     status.textContent = matches.length ? '找到 ' + matches.length + ' 条结果' : '没有找到相关内容。试试更短的词，或换一个关键词。';
     const mark = (node, value) => {
       const lower = value.toLowerCase();
@@ -88,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fetching = true;
     render();
     try {
-      const response = await fetch('/search.json?v=3', {cache:'no-cache'});
+      const response = await fetch('/search.json?v=4', {cache:'no-cache'});
       if (response.ok) rows = await response.json();
     } catch { /* Opening the dialog again retries the request. */ }
     finally { fetching = false; render(); }
@@ -101,6 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.toggle('search-active',open);
     triggers.forEach(t => t.setAttribute('aria-expanded',String(open)));
     if (open) {
+      input.value = '';
+      render();
       load();
       input.focus();
       input.select();
@@ -139,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault(); links[0].click();
     }
     if (e.key === 'Tab') {
-      const focusables = [input,close,...links];
+      const focusables = [input,close,...picks.querySelectorAll('button'),...links];
       const i = focusables.indexOf(document.activeElement);
       e.preventDefault();
       focusables[(i + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus();

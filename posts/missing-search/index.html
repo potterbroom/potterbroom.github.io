@@ -58,7 +58,7 @@
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
-  <script defer src="/journal-search.js?v=3"></script>
+  <script defer src="/journal-search.js?v=4"></script>
 
 
 
@@ -70,10 +70,10 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss3">
+<link rel="stylesheet" href="/journal.css?v=swiss4">
 
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss3"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss4"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -220,11 +220,9 @@
 
 <p><strong>先说结果</strong>　搜索功能一直能用。小屏下导航被收起来了，能展开它的按钮也让我藏了。下面的故障截图来自本地副本，线上已经修复。</p>
 <p><strong>复现环境</strong>　Hexo 8.1.2、NexT Muse、Chrome 和 Playwright。用本地副本打开首页，先把窗口调到 390 像素。文末的测试用到了 Playwright 的 <code>page</code> 对象。</p>
-<nav class="toc-inline" aria-label="文章目录"><a href="#差一个像素">定位断点</a><a href="#测试从哪一步开始？">回归测试</a></nav>
-
 <p>要是当时有人跟我说「搜索测过了，没问题」，我大概会请他把浏览器窗口拖窄一点。</p>
 <p>后来读到 Simon Willison 写的 <a target="_blank" rel="noopener" href="https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/">First run the tests</a>。他习惯让编程助手动手前先跑一遍测试。我想起这个消失的按钮，决定拿它试试。毕竟「搜得到文章」和「能点到搜索」听起来几乎是一回事。</p>
-<h2 id="差一个像素"><a href="#差一个像素" class="headerlink" title="差一个像素"></a>差一个像素</h2><p>这次用的是博客的本地副本。我在浏览器加载样式表时，临时拿掉了导航栏上的一条样式，重现之前的症状。下面是 Chrome 窗口宽度设为 390 像素时的页头。</p>
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%B7%AE%E4%B8%80%E4%B8%AA%E5%83%8F%E7%B4%A0"><span class="chapter-list-text">差一个像素</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%B5%8B%E8%AF%95%E4%BB%8E%E5%93%AA%E4%B8%80%E6%AD%A5%E5%BC%80%E5%A7%8B%EF%BC%9F"><span class="chapter-list-text">测试从哪一步开始？</span></a></li></ol></nav><h2 id="差一个像素"><a href="#差一个像素" class="headerlink" title="差一个像素"></a>差一个像素</h2><p>这次用的是博客的本地副本。我在浏览器加载样式表时，临时拿掉了导航栏上的一条样式，重现之前的症状。下面是 Chrome 窗口宽度设为 390 像素时的页头。</p>
 <p><img src="/posts/missing-search/nav-before.png" alt="模拟故障时，博客标题下方的导航栏只剩一行空白"></p>
 <p>标题下面空出了一整行。用 Playwright 找「搜索」链接，能找到一个。让它点一下，等到超时，报错说元素不可见。</p>
 <p>有意思的是，在同一个窗口里按下 <code>Ctrl + K</code>，搜索框就弹出来了。输入「你好」，点开《你好，世界》，再点站名回到首页，一路都通。</p>

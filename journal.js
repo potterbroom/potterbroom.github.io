@@ -14,14 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function filter() {
     const groups = all('[data-section]');
-    const key = groups.some(g => g.dataset.section === location.hash.slice(1)) ? location.hash : '#all';
+    const key = all('.filters a').some(a => a.hash === location.hash) ? location.hash : '#all';
     for (const tab of all('.filters a')) {
       if(tab.hash === key) tab.setAttribute('aria-current', 'true');
       else tab.removeAttribute('aria-current');
     }
     for(const group of groups) {
-      group.hidden = key !== '#all' && '#' + group.dataset.section !== key;
-      if (group.matches('details')) group.open = key !== '#all';
+      group.hidden = key === '#notes' ? group.dataset.section === 'life' : key !== '#all' && '#' + group.dataset.section !== key;
+      if (group.matches('details')) group.open = key !== '#all' && key !== '#notes';
       if(!group.hidden) enter(group);
     }
     one('.originals .empty').hidden = !!one('.originals .story:not([hidden])');
@@ -65,9 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const current = one('.main-menu .menu-item-active');
   if (current) current.setAttribute('aria-current','page');
   if (!motion || reduce.matches) return;
-  animate(one('.cover'),{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']},{duration:.62});
-  animate(one('.cover span'),{transform:['translateY(-100%)','translateY(0%)']},{delay:.12,duration:.34});
-  all('.lead .entry-copy > *').forEach((node,i)=>enter(node,.06+i*.06));
   enter(one('.posts-expand .post-header, .collection-title'));
   motion.inView('.entry, .posts-collapse .post-header', (node) => { enter(node); });
   if(one('.main-inner.post') && document.documentElement.scrollHeight>innerHeight) {
