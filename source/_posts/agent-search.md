@@ -1,6 +1,8 @@
 ---
 title: Agent 说搜到了，我按了下回车
 date: 2026-12-29 21:08:32
+cover: /images/covers/search.svg
+summary: 搜到了《你好，世界》，回车却进了另一篇。让 Agent 接着改，怎么守住上一轮的结果？
 section: trends
 study: true
 description: Agent 做长周期任务时，怎么发现上次改好的功能又坏了？用博客搜索复现一次，再看 LoopsBench 怎么验收。
@@ -15,8 +17,6 @@ tags: [AI 编程, Agent, Playwright, 回归测试, LoopsBench]
 然后我按了下回车，打开的是《消失的搜索按钮》。
 
 要是我给编程 Agent 留的验收条件只有「能搜到《你好，世界》」，这两次它都可以交差。
-
-<nav class="toc-inline" aria-label="文章目录"><a href="#看起来差不多的两次搜索">搜索对照</a><a href="#换个对话，谁还记得上次改了什么">接续执行</a><a href="#下次我会把这几行留在仓库里">交接与验收</a></nav>
 
 ## 看起来差不多的两次搜索
 

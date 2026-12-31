@@ -11,13 +11,13 @@ hexo.extend.filter.register('before_generate', function () {
   const partial = '_third-party/index.njk';
   const original = fs.readFileSync(path.join(this.theme_dir, 'layout', partial), 'utf8');
   const search = original.replace(/{%-?\s*include ['"]search\/localsearch\.njk['"]\s*-?%}/,
-    '<script defer src="/journal-search.js?v=3"></script>');
+    '<script defer src="/journal-search.js?v=4"></script>');
   if (original === search) throw new Error('请检查 NexT 搜索模板路径');
   this.theme.setView(partial, search);
 });
 hexo.extend.helper.register('issue', n => String(n).padStart(2, '0'));
 hexo.extend.helper.register('summary_text', function(post) {
-  const clean = this.strip_html(post.excerpt || post.description || post.content)
+  const clean = this.strip_html(post.summary || post.description || post.excerpt || post.content)
     .replace(/\s+/g, ' ').trim();
   return this.truncate(clean, { length: 130, omission: '…' });
 });
@@ -49,6 +49,17 @@ function groups(posts) {
 hexo.extend.helper.register('journal_sections', groups);
 hexo.extend.helper.register('library_for', (posts, id) => groups(posts).find(s => s.id === id));
 
+// Derive links and labels from the same rendered headings, including duplicate IDs.
+hexo.extend.filter.register('after_post_render', function (data) {
+  if (data.layout !== 'post' || data.inline_toc === false) return data;
+  const makeToc = this.extend.helper.get('toc');
+  const toc = makeToc.call(this, data.content, {min_depth:2, max_depth:2, list_number:false, class:'chapter-list'});
+  if (toc && (toc.match(/<li /g) || []).length >= 2) {
+    data.content = data.content.replace(/<h2\b/i, tag => '<nav class="toc-inline" aria-label="文章目录">' + toc + '</nav>' + tag);
+  }
+  return data;
+}, 30);
+
 // Preserve the article index and link each curated result to its own panel.
 const articleIndex = hexo.extend.generator.get('json');
 hexo.extend.generator.register('json', async function (locals) {
@@ -59,7 +70,8 @@ hexo.extend.generator.register('json', async function (locals) {
     const post = posts.get(decodeURI(row.url));
     row.kind = '原创文章';
     if (post) {
-      row.summary = post.description || '';
+      row.date = post.date.valueOf();
+      row.summary = post.summary || post.description || '';
       row.keywords = [sectionFor(post).name, ...post.tags.toArray().map(t => t.name)].join(' ');
     }
   }

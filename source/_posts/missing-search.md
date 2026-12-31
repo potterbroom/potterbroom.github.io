@@ -1,6 +1,8 @@
 ---
 title: 消失的搜索按钮
 date: 2026-12-28 13:02:58
+cover: /images/covers/mobile.svg
+summary: 把浏览器从 767 像素拉到 768 像素，消失的搜索按钮回来了。这一个像素差在哪？
 updated: 2026-12-29 16:08:01
 section: productivity
 description: 手机上的搜索按钮去哪儿了？把窗口从 767 像素拉到 768 像素，整排导航又回来了。
@@ -15,8 +17,6 @@ tags: [AI 编程, Hexo, Playwright, 回归测试]
 **先说结果**　搜索功能一直能用。小屏下导航被收起来了，能展开它的按钮也让我藏了。下面的故障截图来自本地副本，线上已经修复。
 
 **复现环境**　Hexo 8.1.2、NexT Muse、Chrome 和 Playwright。用本地副本打开首页，先把窗口调到 390 像素。文末的测试用到了 Playwright 的 `page` 对象。
-
-<nav class="toc-inline" aria-label="文章目录"><a href="#差一个像素">定位断点</a><a href="#测试从哪一步开始？">回归测试</a></nav>
 
 要是当时有人跟我说「搜索测过了，没问题」，我大概会请他把浏览器窗口拖窄一点。
 

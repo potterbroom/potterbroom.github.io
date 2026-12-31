@@ -1,6 +1,8 @@
 ---
 title: 我删了四个字符，测试就绿了？
 date: 2026-12-30 17:00:22
+cover: /images/servers.jpg
+summary: 删掉提示符，测试就通过了。对照六份 Markdown，看看 Python 究竟跑了几条示例。
 section: productivity
 description: 删掉 Python 示例开头的四个字符，失败数就归零了。拿六份 Markdown 文件试试，看看 doctest 到底执行了几条。
 categories: 研发效率
@@ -14,8 +16,6 @@ tags: [Python, doctest, 技术写作, 自动化测试]
 <!-- more -->
 
 **复现环境**　Windows、PowerShell、Python 3.13.0。下面只用 Python 标准库。
-
-<nav class="toc-inline" aria-label="文章目录"><a href="#顺序根本没变">文件名排序</a><a href="#三次对照">三次对照</a><a href="#放进-Markdown-里再跑一次">文件实测</a><a href="#漏了一条怎么办">检查执行数</a></nav>
 
 ## 顺序根本没变
 

@@ -22,6 +22,9 @@ external_link:
   enable: true
   field: site
 post_asset_folder: true
+# Keep the original archive URL after renaming the display category.
+category_map:
+  生活随笔: 随笔
 render_drafts: false
 future: false
 highlight:

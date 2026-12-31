@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+<defs>
+<linearGradient id="steel" x1="0" y1="0" x2="0.95" y2=".4"><stop stop-color="#717171"/><stop offset=".24" stop-color="#fafafa"/><stop offset=".45" stop-color="#d2d2d2"/><stop offset=".66" stop-color="#989898"/><stop offset=".94" stop-color="#515151"/><stop offset="1" stop-color="#aaa"/></linearGradient>
+<linearGradient id="paper" x2=".97" y2=".77"><stop stop-color="#fff"/><stop offset="1" stop-color="#aaa"/></linearGradient>
+<radialGradient id="light" cx=".48" cy=".4" r=".65"><stop stop-color="#434343"/><stop offset="1" stop-color="#0d0d0d"/></radialGradient>
+<radialGradient id="glow" cx=".32" cy=".21" r=".81"><stop stop-color="#ffbe7f"/><stop offset=".47" stop-color="#ff6916"/><stop offset=".8" stop-color="#ec4b00"/><stop offset="1" stop-color="#942800"/></radialGradient>
+<pattern id="dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#fff" opacity=".28"/></pattern>
+</defs>
+<path fill="url(#light)" d="M0 0H800V450H0Z"/>
+<path fill="url(#dot)" d="M0 0H800V450H0Z"/>
+<path stroke="#aaa" stroke-width="2" d="M40 398h24m-12-12v24M736 52h24m-12-12v24M736 398h24m-12-12v24"/>
+<g transform=""><g transform="translate(400 225) rotate(-18)">
+<circle r="190" fill="#101010" stroke="#eee" stroke-width="3"/>
+<g stroke="url(#steel)" stroke-width="2.5">
+<ellipse rx="30" ry="190"/><ellipse rx="60" ry="190"/><ellipse rx="88" ry="190"/><ellipse rx="114" ry="190"/><ellipse rx="137" ry="190"/><ellipse rx="156" ry="190"/><ellipse rx="172" ry="190"/><ellipse rx="183" ry="190"/>
+<ellipse cy="-168" ry="5.0" rx="88.7"/><ellipse cy="-147" ry="9.2" rx="120.4"/><ellipse cy="-126" ry="12.9" rx="142.2"/><ellipse cy="-105" ry="16.0" rx="158.4"/><ellipse cy="-84" ry="18.5" rx="170.4"/><ellipse cy="-63" ry="20.5" rx="179.3"/><ellipse cy="-42" ry="21.9" rx="185.3"/><ellipse cy="-21" ry="22.7" rx="188.8"/><ellipse cy="0" ry="23.0" rx="190.0"/><ellipse cy="21" ry="22.7" rx="188.8"/><ellipse cy="42" ry="21.9" rx="185.3"/><ellipse cy="63" ry="20.5" rx="179.3"/><ellipse cy="84" ry="18.5" rx="170.4"/><ellipse cy="105" ry="16.0" rx="158.4"/><ellipse cy="126" ry="12.9" rx="142.2"/><ellipse cy="147" ry="9.2" rx="120.4"/><ellipse cy="168" ry="5.0" rx="88.7"/>
+</g>
+<path d="M-189-40C-375-18-386 55 0 55S375-18 189-40" stroke="#ff6515" stroke-width="8"/>
+<circle cx="294" cy="17" r="22" fill="url(#glow)"/></g></g>
+</svg>

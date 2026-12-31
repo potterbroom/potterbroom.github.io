@@ -1,9 +1,11 @@
 ---
 title: 你好，世界
 date: 2026-12-27 20:00:00
+cover: /images/covers/world.svg
+summary: 给下一次卡住的自己留几行笔记，也给读书、散步和没想明白的事留个位置。
 updated: 2026-12-27 20:00:00
 categories:
-  - 随笔
+  - 生活随笔
 tags:
   - 博客
   - 生活
