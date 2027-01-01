@@ -3,7 +3,7 @@
 {% block class %}library{% endblock %}
 {% block content %}
   {% set group = library_for(site.posts, page.library) %}
-  <div class="library-head"><h1>{{ group.name }}</h1><span lang="en">{{ group.en }}</span></div>
+  <div class="library-head"><h1>{{ group.name }}</h1>{% if group.id == 'skills' %}<a href="/workflows/">查看工作流 ↗</a>{% else %}<a href="/skills/">查看技能库 ↗</a>{% endif %}</div>
   <p class="intro">{{ group.intro }}</p>
   <div class="desk">
     <nav aria-label="选择{{ group.name }}条目" class="rail">
@@ -44,7 +44,7 @@
     </div>
   </div>
   {% if group.posts.length %}
-    <h2 class="related-title">{{ group.name }}栏目原创文章</h2>
+    <h2 class="related-title">相关文章</h2>
     {% for post in group.posts %}
     <a class="story" href="{{ url_for(post.path) }}"><time>{{ date(post.date, 'YYYY.MM.DD') }}</time><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span></a>
     {% endfor %}

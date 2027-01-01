@@ -1,0 +1,56 @@
+{
+  "updated": "2026-12-31",
+  "weekly": {
+    "learning": "Agent 开发",
+    "building": "博客交互改版",
+    "next": "让 Agent 从断点接着做"
+  },
+  "skills": [
+    {
+      "id": "agent", "name": "Agent", "x": 50, "y": 42,
+      "tier": 3, "activeThisWeek": true, "level": 65,
+      "note": "在啃 Agent 的核心架构，边学边记笔记。",
+      "links": [
+        { "label": "Agent 的搜索测试", "href": "/posts/agent-search/" },
+        { "label": "先复现再改", "href": "/skills/#debug" }
+      ]
+    },
+    {
+      "id": "python", "name": "Python", "x": 22, "y": 68,
+      "tier": 2, "activeThisWeek": false, "level": 70,
+      "note": "日常写点小脚本，把重复的活儿交给 Python。",
+      "links": [{ "label": "没跑起来的 doctest", "href": "/posts/doctest-missing-examples/" }]
+    },
+    {
+      "id": "git", "name": "Git", "x": 78, "y": 66,
+      "tier": 2, "activeThisWeek": false, "level": 75,
+      "note": "用 Git 管版本，博客也是这么发上去的。",
+      "links": [
+        { "label": "两版提交怎么比", "href": "/posts/git-range-diff/" },
+        { "label": "代码复查", "href": "/skills/#review" }
+      ]
+    },
+    {
+      "id": "workflow", "name": "工作流", "x": 76, "y": 24,
+      "tier": 2, "activeThisWeek": true, "level": 60,
+      "note": "把发布前要检查的地方，整理成一套流程。",
+      "links": [
+        { "label": "发布前验收", "href": "/workflows/#check" },
+        { "label": "浏览器测试", "href": "/skills/#browser" }
+      ]
+    },
+    {
+      "id": "writing", "name": "技术写作", "x": 24, "y": 22,
+      "tier": 1, "activeThisWeek": false, "level": 55,
+      "note": "把踩过的坑写成人话，再留一份能照着做的步骤。",
+      "links": [
+        { "label": "写一篇实测笔记", "href": "/workflows/#brief" },
+        { "label": "消失的搜索按钮", "href": "/posts/missing-search/" }
+      ]
+    }
+  ],
+  "edges": [
+    ["agent", "python"], ["agent", "workflow"], ["agent", "writing"],
+    ["python", "git"], ["workflow", "git"]
+  ]
+}

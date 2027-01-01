@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fetching = true;
     render();
     try {
-      const response = await fetch('/search.json?v=4', {cache:'no-cache'});
+      const response = await fetch('/search.json?v=5', {cache:'no-cache'});
       if (response.ok) rows = await response.json();
     } catch { /* Opening the dialog again retries the request. */ }
     finally { fetching = false; render(); }
@@ -147,7 +147,8 @@ document.addEventListener('DOMContentLoaded', () => {
       input.focus();
       input.select();
     } else {
-      (returnTo === document.body ? triggers[0] : returnTo)?.focus({preventScroll:true});
+      const visible = triggers.find(t => t.getClientRects().length);
+      (returnTo === document.body || !returnTo?.getClientRects().length ? visible : returnTo)?.focus({preventScroll:true});
     }
   }
   for (const el of [...triggers,close]) {

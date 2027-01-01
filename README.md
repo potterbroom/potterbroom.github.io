@@ -43,6 +43,14 @@ tags: [Hexo, 笔记]
 - `npm run deploy` 会提交站点源码并同步两个分支。若推送失败，先检查本地提交及远端更新，解决冲突后重试，避免强制推送。
 
 
+## 每周更新技术星图
+
+首页第一屏的数据只改 `source/_data/star-map.json`。更新 `updated` 和 `weekly` 三句话，把这周忙的 1–2 项设为 `activeThisWeek: true`，其余设为 `false`。`level` 是 0–100 的自评，和当周是否活跃分开。生成时会把活跃项排在前面，同组按 `tier` 从高到低排列，同档按文件里的先后顺序。第一个节点默认选中，Tab 也按这个顺序走。
+
+增加技能时复制一个节点，换成不重复的英文小写 `id`，填写名称、短评和 1–3 个以 / 开头的站内入口。在 `edges` 增加一对节点 id。位置 `x/y` 是百分比，建议落在 15 到 85 之间。大小分为入门 1、熟悉 2、主力 3。先在手机宽度下确认按钮没有挤在一起，普通周更无需移动坐标。
+
+运行 `npm run build` 后本地预览，用 Tab 和回车逐个切换，确认亮点、进度条、链接和日期。确认后再运行 `npm run deploy`。
+
 ## 栏目与封面
 
 首页按日期倒序排列，每篇使用 16:9 封面、日期、栏目、完整标题和最多两行摘要。标签放在文章页和标签页。文章里有两个或更多二级标题时，会从标题生成目录，无需手写目录链接。在文章开头的两个分隔线之间加入 `section: tech` 即可指定栏目，原始分类和标签保留。未指定时根据 categories 匹配，未命中归入 AI 开发。
@@ -60,6 +68,13 @@ tags: [Hexo, 笔记]
 [技能库](https://potterbroom.github.io/skills/)和[工作流](https://potterbroom.github.io/workflows/)会列出相应栏目的文章。想增加可复制的推荐条目时，在 `tools/catalog.json` 中参照现有条目的字段添加，使用唯一的英文 id。重启预览，检查条目、搜索跳转和指令复制。目录里的推荐资料独立于博客文章，不影响文章数量。
 
 首页摘要优先使用 `summary`，建议写 35 到 42 个字。未填写时依次取 `description`、摘要分隔线前的内容或正文。缺少封面时显示黑白服务器机柜。需要替换某篇文章的封面时，把图片放到 `source/images/`，再在文章开头加入 `cover: /images/文件名.jpg` 和 `cover_alt: 图片说明`。首页和分类页模板在 `tools/templates/`，交互动效由本地托管的 Motion 提供。
+
+## 前端维护
+
+- 首页和导航样式在 `source/journal.css`。文章、目录、归档、标签和栏目样式在 `source/reading.css`，搜索单独使用 `source/search-ui.css`。
+- `tools/templates/collection.njk` 同时生成归档、单个标签和分类列表。关于页的文字仍在 `source/about/index.md`。修改模板后重新生成，检查分页和旧链接。
+- 星图使用 `source/star-map.css` 和 `source/star-map.js`。标题旁的小图标支持点击和键盘触发彩蛋，三秒后自动收起。开启系统的减少动态效果时只显示静态插图。
+- 修改静态资源后更新 `source/_data/head.njk` 中相应的版本参数。搜索脚本的版本在 `scripts/journal.js`。
 
 ## 发布前检查
 

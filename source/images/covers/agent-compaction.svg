@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<defs>
+  <radialGradient id="bg" cx=".68" cy=".1" r="1.06"><stop stop-color="#454545"/><stop offset="1" stop-color="#111"/></radialGradient>
+  <linearGradient id="metal" x2=".84" y2=".72"><stop stop-color="#888"/><stop offset=".34" stop-color="#f6f6f4"/><stop offset=".65" stop-color="#b1b1b1"/><stop offset="1" stop-color="#777"/></linearGradient>
+  <linearGradient id="dark" x2=".5" y2="1"><stop stop-color="#555"/><stop offset=".8" stop-color="#101010"/></linearGradient>
+  <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle r="1.4" cx="2" cy="2" fill="#eee" opacity=".34"/></pattern>
+  <pattern id="fine" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(37)"><path d="M0 0V5" stroke="#111" stroke-width="2"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0H800V450H0z"/><path fill="url(#grid)" d="M0 0H800V450H0z"/>
+<g fill="none" stroke="#ddd" stroke-width="2"><path d="M32 400h30m-15-15v30M738 45h30m-15-15v30"/></g>
+<g transform="translate(404 225) rotate(-17)">
+<path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-289 -160l21 -7v320l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-258 -148l21 -7v296l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-227 -136l21 -7v272l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-196 -124l21 -7v248l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-165 -112l21 -7v224l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-134 -100l21 -7v200l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-103 -88l21 -7v176l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-72 -76l21 -7v152l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M-41 -64l21 -7v128l-21 7z"/><path fill="#ff6415" stroke="#111" stroke-width="3" d="M-10 -52l21 -7v104l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M21 -64l21 -7v128l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M52 -76l21 -7v152l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M83 -88l21 -7v176l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M114 -100l21 -7v200l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M145 -112l21 -7v224l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M176 -124l21 -7v248l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M207 -136l21 -7v272l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M238 -148l21 -7v296l-21 7z"/><path fill="url(#metal)" stroke="#111" stroke-width="3" d="M269 -160l21 -7v320l-21 7z"/>
+<g fill="none" stroke="#ff6415" stroke-width="14"><path d="M0 -223v130m-35-34L0-92l35-35M0 223V93m-35 34L0 92l35 35"/></g></g>
+</svg>

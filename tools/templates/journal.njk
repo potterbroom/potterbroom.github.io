@@ -7,6 +7,59 @@
     <p><a href="/categories/#notes">技术笔记</a><span>与</span><a href="/categories/#life">生活随笔</a></p>
     {% if page.current == 1 %}<a class="start-here" href="/about/#start">第一次来，从这里开始</a>{% endif %}
   </div>
+  {% if page.current == 1 %}
+    {% set chart = star_map() %}
+    <section class="stars" aria-label="技术星图与本周动态">
+      <div class="sky">
+        <div class="sky-head">
+          <h2><button class="sky-secret" type="button" title="这里藏着谁？" aria-label="看看星图里藏着谁"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16 10 5l10 7-6 8z" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4" cy="16" r="2.5"/><circle cx="10" cy="5" r="2.5"/><circle cx="14" cy="20" r="2.5"/></g><circle cx="20" cy="12" r="3" fill="var(--accent)"/></svg></button>技术星图</h2>
+          <span class="sky-key">本周活跃</span>
+        </div>
+        <div class="sky-chart" role="group" aria-label="选择技能">
+          <svg width="100%" height="100%" aria-hidden="true" focusable="false">
+            {% for line in chart.lines %}
+              <line data-from="skill-{{ line.a.id }}" data-to="skill-{{ line.b.id }}" x1="{{ line.a.x }}%" y1="{{ line.a.y }}%" x2="{{ line.b.x }}%" y2="{{ line.b.y }}%"/>
+            {% endfor %}
+          </svg>
+          {% set current = chart.skills[0] %}
+          <span class="sky-marker tier-{{ current.tier }}" style="left:{{ current.x }}%;top:{{ current.y }}%" aria-hidden="true"></span>
+          {% for skill in chart.skills %}
+          <button type="button" class="star tier-{{ skill.tier }}{% if skill.activeThisWeek %} lit{% endif %}{% if skill.y < 34 %} upper{% endif %}" style="left:{{ skill.x }}%;top:{{ skill.y }}%" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="skill-{{ skill.id }}" aria-label="{{ skill.name | escape }}{% if skill.activeThisWeek %}，本周活跃{% endif %}">
+            <span class="point" aria-hidden="true"></span><span class="star-name">{{ skill.name | escape }}</span>
+          </button>
+          {% endfor %}
+        </div>
+        <svg class="sky-guest" viewBox="0 0 100 60" aria-hidden="true" fill="var(--paper)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+          <g class="guest-cat">
+            <path d="M11 65Q6 53 12 42L11 22 25 32Q33 29 41 32L53 20 54 40Q61 51 54 65Z"/>
+            <path d="M17 51l-12-2m13 6L6 57m44-8 11-4m-10 8 10 1M32 52l3 2 3-3"/>
+            <path d="M26 44v3m17-5v3" stroke-width="3"/>
+            <path class="guest-paw" d="M51 64Q63 60 66 42Q69 34 75 39Q81 45 72 64"/>
+          </g>
+          <path class="guest-star" d="M74 11Q75 21 84 22Q75 23 74 33Q73 23 64 22Q73 21 74 11" stroke="none" fill="var(--accent)"/>
+        </svg>
+        <span role="status" class="guest-status"></span>
+      </div>
+      <div class="sky-info">
+        <div class="sky-details" aria-live="polite" aria-atomic="true">
+          <span class="sky-level">熟练度 <meter min="0" max="100" value="{{ current.level }}" style="--level:{{ current.level }}%" aria-label="{{ current.name | escape }} 熟练度"></meter></span>
+          {% for skill in chart.skills %}
+          <div class="sky-detail" data-level="{{ skill.level }}" id="skill-{{ skill.id }}"{% if not loop.first %} hidden{% endif %}>
+            <h3>{{ skill.name | escape }}</h3>
+            <p>{{ skill.note | escape }}</p>
+            <div class="sky-links">
+              {% for link in skill.links %}<a href="{{ link.href | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="week">
+          <div class="sky-head"><h3>本周动态</h3><time datetime="{{ chart.updated }}">{{ chart.updated | replace('-', '.') }}</time></div>
+          <dl><dt>在学</dt><dd>{{ chart.weekly.learning | escape }}</dd><dt>在做</dt><dd>{{ chart.weekly.building | escape }}</dd><dt>下一步</dt><dd>{{ chart.weekly.next | escape }}</dd></dl>
+        </div>
+      </div>
+    </section>
+  {% endif %}
   {% for post in page.posts.toArray() %}
     {% set number = issue(first - loop.index0) %}
     <article class="entry">

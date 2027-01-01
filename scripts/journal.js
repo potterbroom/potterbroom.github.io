@@ -3,7 +3,8 @@ const path = require('node:path');
 
 // Keep NexT for article pages, navigation, archives, pagination and search.
 hexo.extend.filter.register('before_generate', function () {
-  const views = {'index':'journal', sections:'sections', library:'library', 'tag-index':'tags'};
+  const views = {index:'journal', sections:'sections', library:'library', 'tag-index':'tags',
+    archive:'collection', category:'collection', tag:'collection', profile:'profile'};
   for (const [view, name] of Object.entries(views)) {
     this.theme.setView(view + '.njk', fs.readFileSync(path.join(this.base_dir, 'tools/templates', name + '.njk'), 'utf8'));
   }
@@ -11,11 +12,40 @@ hexo.extend.filter.register('before_generate', function () {
   const partial = '_third-party/index.njk';
   const original = fs.readFileSync(path.join(this.theme_dir, 'layout', partial), 'utf8');
   const search = original.replace(/{%-?\s*include ['"]search\/localsearch\.njk['"]\s*-?%}/,
-    '<script defer src="/journal-search.js?v=4"></script>');
+    '<script defer src="/journal-search.js?v=5"></script>');
   if (original === search) throw new Error('请检查 NexT 搜索模板路径');
   this.theme.setView(partial, search);
 });
 hexo.extend.helper.register('issue', n => String(n).padStart(2, '0'));
+hexo.extend.helper.register('journal_years', posts => {
+  const years = new Map();
+  for (const post of posts.toArray()) {
+    const year = post.date.format('YYYY');
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(post);
+  }
+  return Array.from(years, ([year, entries]) => ({year, entries}));
+});
+hexo.extend.helper.register('star_map', function () {
+  const data = this.site.data['star-map'];
+  const skills = [...data.skills].sort((a,b) =>
+    Number(b.activeThisWeek) - Number(a.activeThisWeek) || b.tier - a.tier);
+  const nodes = new Map(skills.map(s => [s.id, s]));
+  if (!skills.length || nodes.size !== skills.length) throw Error('星图的节点为空或有重复 id');
+  for (const s of skills) {
+    if (!/^[a-z][a-z0-9-]*$/.test(s.id) || ![1,2,3].includes(s.tier) ||
+        ![s.x,s.y,s.level].every(v => Number.isFinite(v) && v >= 0 && v <= 100) ||
+        typeof s.activeThisWeek !== 'boolean' || !s.links?.length || s.links.length > 3 ||
+        s.links.some(l => !l.label || !/^\/(?!\/)/.test(l.href))) {
+      throw Error('请检查星图节点及站内链接：' + s.id);
+    }
+  }
+  const lines = data.edges.map(([from,to]) => {
+    if (!nodes.has(from) || !nodes.has(to)) throw Error('星图连线找不到节点：' + from + ' / ' + to);
+    return {a:nodes.get(from), b:nodes.get(to)};
+  });
+  return {...data, skills, lines};
+});
 hexo.extend.helper.register('summary_text', function(post) {
   const clean = this.strip_html(post.summary || post.description || post.excerpt || post.content)
     .replace(/\s+/g, ' ').trim();

@@ -4,7 +4,7 @@
 {% block content %}
   {% set groups = journal_sections(site.posts) %}
   <div class="library-head"><h1>栏目</h1><a href="/tags/">浏览标签 ↗</a></div>
-  <p class="intro">按主题找文章。只想解决一个问题，去<a href="/skills/">技能库</a>。想跟着做完一件事，去<a href="/workflows/">工作流</a>。</p>
+  <p class="intro">按主题找文章。单项方法在<a href="/skills/">技能库</a>，完整步骤在<a href="/workflows/">工作流</a>。</p>
   <nav aria-label="筛选栏目" class="filters">
     <a href="#all">全部</a>
     <a href="#notes">技术笔记</a>
@@ -12,11 +12,11 @@
   </nav>
   <div aria-live="polite" class="catalog">
     <div class="originals">
-      <h2>原创文章</h2>
+      <h2>原创文章 <span class="total">{{ site.posts.length }} 篇</span></h2>
       {% for post in site.posts.sort('date',-1).toArray() %}
         {% set topic = section_for(post) %}
         <a class="story" data-section="{{ topic.id }}" href="{{ url_for(post.path) }}">
-          <time>{{ date(post.date,'YYYY.MM.DD') }}</time><em>{{ topic.name }}</em><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span>
+          <time datetime="{{ date_xml(post.date) }}">{{ date(post.date,'YYYY.MM.DD') }}</time><em>{{ topic.name }}</em><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span>
         </a>
       {% endfor %}
       <p class="empty" hidden>这个栏目暂时没有原创文章。<a href="#all">查看全部文章</a></p>

@@ -1,0 +1,27 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ (page.tag or page.category or '归档') | escape }} | {{ title }}{% endblock %}
+{% block class %}collection{% endblock %}
+{% block content %}
+  <div class="library-head">
+    <h1>{{ (page.tag or page.category or '归档') | escape }}</h1>
+    {% if page.tag %}<a href="/tags/">全部标签 ↗</a>
+    {% elif page.category %}<a href="/categories/">全部栏目 ↗</a>
+    {% elif page.year %}<a href="/archives/">全部年份 ↗</a>
+    {% else %}<a href="/tags/">按标签看 ↗</a>{% endif %}
+  </div>
+  {% if page.tag or page.category %}<p class="intro">{{ '标签' if page.tag else '栏目' }} · 本页 {{ page.posts.length }} 篇文章</p>
+  {% elif page.year %}<p class="intro">{{ page.year }} 年{% if page.month %} {{ page.month }} 月{% endif %}</p>
+  {% else %}<p class="intro">共 {{ site.posts.length }} 篇文章，按发布时间倒序排列。</p>{% endif %}
+  {% for batch in journal_years(page.posts) %}
+  <section class="year-block">
+    <h2>{{ batch.year }}</h2>
+    <div>
+      {% for post in batch.entries %}
+      {% set topic = section_for(post) %}
+      <a class="story" href="{{ url_for(post.path) }}"><time datetime="{{ date_xml(post.date) }}">{{ date(post.date, 'MM.DD') }}</time><em>{{ topic.name }}</em><strong>{{ post.title | escape }}</strong><span aria-hidden="true">↗</span></a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  {% include '_partials/pagination.njk' %}
+{% endblock %}

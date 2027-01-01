@@ -1,0 +1,7 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ page.title | escape }} | {{ title }}{% endblock %}
+{% block class %}profile{% endblock %}
+{% block content %}
+  <div class="library-head"><h1>{{ page.title | escape }}</h1><a href="/archives/">所有文章 ↗</a></div>
+  <article class="post-body">{{ page.content | safe }}</article>
+{% endblock %}
