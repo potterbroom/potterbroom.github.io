@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/mark.svg">
+  <link rel="mask-icon" href="/images/mark.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="/lib/css/all.min.css">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"potterbroom.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"remove","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="压缩得越晚，搜资料和写代码的成绩竟然朝两个方向走。差别可能藏在对话框外面。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent 压缩完上下文，还记得哪条要求？">
+<meta property="og:url" content="https://potterbroom.github.io/posts/agent-compaction/">
+<meta property="og:site_name" content="kyle 的博客">
+<meta property="og:description" content="压缩得越晚，搜资料和写代码的成绩竟然朝两个方向走。差别可能藏在对话框外面。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2027-01-01T02:33:07.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:33:08.696Z">
+<meta property="article:author" content="kyle">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="CompAct-Bench">
+<meta property="article:tag" content="上下文压缩">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://potterbroom.github.io/posts/agent-compaction/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://potterbroom.github.io/posts/agent-compaction/","path":"posts/agent-compaction/","title":"Agent 压缩完上下文，还记得哪条要求？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Agent 压缩完上下文，还记得哪条要求？ | kyle 的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+  <script defer src="/journal-search.js?v=5"></script>
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
+
+<link rel="stylesheet" href="/study.css">
+<script defer src="/study.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="kyle 的博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">kyle 的博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术笔记与生活随笔</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section">首页</a></li><li class="menu-item menu-item-栏目"><a href="/categories/" rel="section">栏目</a></li><li class="menu-item menu-item-技能库"><a href="/skills/" rel="section">技能库</a></li><li class="menu-item menu-item-工作流"><a href="/workflows/" rel="section">工作流</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section">归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section">标签</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section">关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger">搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://potterbroom.github.io/posts/agent-compaction/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/mark.svg">
+      <meta itemprop="name" content="kyle">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kyle 的博客">
+      <meta itemprop="description" content="kyle 的个人博客，分享 AI 开发实践、开源工具、技能与工作流，也写生活随笔。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Agent 压缩完上下文，还记得哪条要求？ | kyle 的博客">
+      <meta itemprop="description" content="压缩得越晚，搜资料和写代码的成绩竟然朝两个方向走。差别可能藏在对话框外面。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Agent 压缩完上下文，还记得哪条要求？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2027-01-01 10:33:07 / 修改时间：10:33:08" itemprop="dateCreated datePublished" datetime="2027-01-01T10:33:07+08:00">2027-01-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E5%89%8D%E6%B2%BF/" itemprop="url" rel="index"><span itemprop="name">技术前沿</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">压缩得越晚，搜资料和写代码的成绩竟然朝两个方向走。差别可能藏在对话框外面。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>我给首页星图留了两条要求。</p>
+<p>一条是「点 Git，右边切换到 Git」。另一条是「再点一次，别把选中状态取消了」。</p>
+<span id="more"></span>
+
+<p>要是交接时只剩下「已经做好节点切换」，下一轮接手的人会测第二次点击吗？</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.25673">CompAct-Bench</a> 里我最想看的就是这个问题。它没有给一段摘要打文笔分，而是把摘要交还给干活的模型，让它往下做。</p>
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%85%88%E6%8C%91%E4%B8%80%E6%9D%A1%E8%B7%91%E9%80%9A%E8%BF%87%E7%9A%84%E8%AE%B0%E5%BD%95"><span class="chapter-list-text">先挑一条跑通过的记录</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%88%9A%E6%89%8D%E6%9F%A5%E5%88%B0%E7%9A%84%E9%82%A3%E5%8F%A5%E8%AF%9D%EF%BC%8C%E5%AD%98%E5%9C%A8%E5%93%AA%E5%84%BF%E4%BA%86"><span class="chapter-list-text">刚才查到的那句话，存在哪儿了</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E7%BB%99%E4%B8%8B%E4%B8%80%E8%BD%AE%E7%95%99%E4%B8%80%E6%9D%A1%E8%83%BD%E6%9F%A5%E7%9A%84%E8%AE%B0%E5%BD%95"><span class="chapter-list-text">给下一轮留一条能查的记录</span></a></li></ol></nav><h2 id="先挑一条跑通过的记录"><a href="#先挑一条跑通过的记录" class="headerlink" title="先挑一条跑通过的记录"></a>先挑一条跑通过的记录</h2><p>假设一次任务走了 40 步。在第 10、20 或 30 步停下来，把此前的对话和工具输出压短，再让执行模型接着跑。这是理解实验的简化例子，论文按进度分组，也控制了各组原轨迹的长度分布。</p>
+<p>这里有两个容易看串的数。<strong>50%</strong> 指走到了原轨迹的一半。<strong>10%</strong> 才是主实验里希望保留下来的字符比例。每份压缩结果拿去独立续跑三次，取平均成绩。</p>
+<figure class="study"><div><span>图 01</span><strong class="figtitle">越晚压缩，两类任务走向相反</strong></div><div style="display:grid;grid-template-columns:3.2em 1fr 1fr;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;align-items:center"><b>进度</b><b>搜索</b><b>写代码</b><b>25%</b><div>52.9%<div style="background:#e8e7e3"><i style="display:block;height:9px;width:52.9%;background:#222"></i></div></div><div>64.0%<div style="background:#e8e7e3"><i style="display:block;height:9px;width:64.0%;background:#fa591b"></i></div></div><b>50%</b><div>42.6%<div style="background:#e8e7e3"><i style="display:block;height:9px;width:42.6%;background:#222"></i></div></div><div>72.7%<div style="background:#e8e7e3"><i style="display:block;height:9px;width:72.7%;background:#fa591b"></i></div></div><b>75%</b><div>34.6%<div style="background:#e8e7e3"><i style="display:block;height:9px;width:34.6%;background:#222"></i></div></div><div>86.1%<div style="background:#e8e7e3"><i style="display:block;height:9px;width:86.1%;background:#fa591b"></i></div></div></div><figcaption>按原轨迹进度设置压缩点。两列都是压缩后续做的平均成绩，刻度从 0 到 100%。数据来自 CompAct-Bench 图 2 及对应正文。</figcaption></figure>
+
+<p>搜索从 52.9% 掉到 34.6%，写代码从 64.0% 升到 86.1%。再看办公类任务，最高点出现在中间。想统一规定「等快结束了再压缩」，光这三组结果就很难说通。</p>
+<h2 id="刚才查到的那句话，存在哪儿了"><a href="#刚才查到的那句话，存在哪儿了" class="headerlink" title="刚才查到的那句话，存在哪儿了"></a>刚才查到的那句话，存在哪儿了</h2><p>比如要写一篇版本更新的文章。我看了五页文档，只有第四页说这项功能还得手动打开。摘要要是只保留「已经支持」，文章里最有用的半句话就没了。浏览器历史也许还在，但下一轮得先知道有必要回去翻。</p>
+<p>换成改首页，按钮已经写进模板，重复点击时提前返回的判断也在脚本里。就算交接只写了一句话，下一轮还有机会读文件、再点两次。</p>
+<p>这是我对差异的一种解释。实验没有逐条标注哪句用户要求最常丢，代码组后半程也可能恰好剩下较少的工作。不能拿图里的两条趋势证明原因。</p>
+<h2 id="给下一轮留一条能查的记录"><a href="#给下一轮留一条能查的记录" class="headerlink" title="给下一轮留一条能查的记录"></a>给下一轮留一条能查的记录</h2><p>我会把「已完成节点切换」改成下面这句。</p>
+<blockquote>
+<p>打开首页，连续点两次 Git。第二次点完，Git 仍然选中，面板里还有「两版提交怎么比」。再按 Tab，焦点应该能走到下一个技能。</p>
+</blockquote>
+<p>搜资料时也照这个思路，留原文链接、定位到小节，再记下那条会改变结论的限制。篇幅很短，但接手的人知道从哪一步开始怀疑。</p>
+<p>如果任务真的停了，可以顺着看<a href="/posts/agent-handoff/">怎么从断点继续</a>。</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.25673">论文全文 · 实验设置、图 2 与分任务结果</a>　2026 年 11 月 19 日首次提交。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/" rel="tag"># 上下文压缩</a>
+              <a href="/tags/CompAct-Bench/" rel="tag"># CompAct-Bench</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/coding-harness/" rel="prev" title="同一个模型，换个编程助手，为什么表现差这么多？">
+                  <i class="fa fa-angle-left"></i> 同一个模型，换个编程助手，为什么表现差这么多？
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
+    <span class="with-love">
+      <i class="fa-solid fa-square"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">kyle</span>
+  </div><div class="reading-links"><a target="_blank" rel="noopener" href="https://github.com/potterbroom">GitHub</a><a href="/atom.xml" aria-label="RSS 订阅">RSS</a></div>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

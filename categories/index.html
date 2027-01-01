@@ -51,7 +51,7 @@
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
-  <script defer src="/journal-search.js?v=4"></script>
+  <script defer src="/journal-search.js?v=5"></script>
 
 
 
@@ -63,10 +63,13 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss4">
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
 
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss4"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -143,7 +146,7 @@
 
   
   <div class="library-head"><h1>栏目</h1><a href="/tags/">浏览标签 ↗</a></div>
-  <p class="intro">按主题找文章。只想解决一个问题，去<a href="/skills/">技能库</a>。想跟着做完一件事，去<a href="/workflows/">工作流</a>。</p>
+  <p class="intro">按主题找文章。单项方法在<a href="/skills/">技能库</a>，完整步骤在<a href="/workflows/">工作流</a>。</p>
   <nav aria-label="筛选栏目" class="filters">
     <a href="#all">全部</a>
     <a href="#notes">技术笔记</a>
@@ -151,36 +154,66 @@
   </nav>
   <div aria-live="polite" class="catalog">
     <div class="originals">
-      <h2>原创文章</h2>
+      <h2>原创文章 <span class="total">12 篇</span></h2>
+      
+        
+        <a class="story" data-section="trends" href="/posts/agent-compaction/">
+          <time datetime="2027-01-01T02:33:07.000Z">2027.01.01</time><em>技术前沿</em><strong>Agent 压缩完上下文，还记得哪条要求？</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="tech" href="/posts/coding-harness/">
+          <time datetime="2027-01-01T02:33:06.000Z">2027.01.01</time><em>AI 开发</em><strong>同一个模型，换个编程助手，为什么表现差这么多？</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="tech" href="/posts/rag-effective-date/">
+          <time datetime="2027-01-01T02:33:05.000Z">2027.01.01</time><em>AI 开发</em><strong>文档只改了一条，知识库怎么连旧规矩也翻出来了？</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="skills" href="/posts/agent-forgetting/">
+          <time datetime="2027-01-01T02:33:04.000Z">2027.01.01</time><em>技能库</em><strong>我说「忘了这件事」，怎么验收？</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="workflows" href="/posts/agent-handoff/">
+          <time datetime="2027-01-01T02:33:03.000Z">2027.01.01</time><em>工作流</em><strong>Agent 昨晚没跑完，今天从哪一步接？</strong><span aria-hidden="true">↗</span>
+        </a>
+      
+        
+        <a class="story" data-section="opensource" href="/posts/openclaw-restore/">
+          <time datetime="2027-01-01T02:33:02.000Z">2027.01.01</time><em>开源精选</em><strong>OpenClaw 改错了知识库，能退回到哪一步？</strong><span aria-hidden="true">↗</span>
+        </a>
       
         
         <a class="story" data-section="productivity" href="/posts/doctest-missing-examples/">
-          <time>2026.12.30</time><em>研发效率</em><strong>我删了四个字符，测试就绿了？</strong><span aria-hidden="true">↗</span>
+          <time datetime="2026-12-30T09:00:22.000Z">2026.12.30</time><em>研发效率</em><strong>我删了四个字符，测试就绿了？</strong><span aria-hidden="true">↗</span>
         </a>
       
         
         <a class="story" data-section="trends" href="/posts/agent-search/">
-          <time>2026.12.29</time><em>技术前沿</em><strong>Agent 说搜到了，我按了下回车</strong><span aria-hidden="true">↗</span>
+          <time datetime="2026-12-29T13:08:32.000Z">2026.12.29</time><em>技术前沿</em><strong>Agent 说搜到了，我按了下回车</strong><span aria-hidden="true">↗</span>
         </a>
       
         
         <a class="story" data-section="trends" href="/posts/pi1-robot/">
-          <time>2026.12.29</time><em>技术前沿</em><strong>木勺掉了，机器人知道自己手里是空的吗？</strong><span aria-hidden="true">↗</span>
+          <time datetime="2026-12-29T13:08:31.000Z">2026.12.29</time><em>技术前沿</em><strong>木勺掉了，机器人知道自己手里是空的吗？</strong><span aria-hidden="true">↗</span>
         </a>
       
         
         <a class="story" data-section="workflows" href="/posts/git-range-diff/">
-          <time>2026.12.29</time><em>工作流</em><strong>AI 又改了一版，之前看过的代码还得重看吗？</strong><span aria-hidden="true">↗</span>
+          <time datetime="2026-12-29T04:13:09.000Z">2026.12.29</time><em>工作流</em><strong>AI 又改了一版，之前看过的代码还得重看吗？</strong><span aria-hidden="true">↗</span>
         </a>
       
         
         <a class="story" data-section="productivity" href="/posts/missing-search/">
-          <time>2026.12.28</time><em>研发效率</em><strong>消失的搜索按钮</strong><span aria-hidden="true">↗</span>
+          <time datetime="2026-12-28T05:02:58.000Z">2026.12.28</time><em>研发效率</em><strong>消失的搜索按钮</strong><span aria-hidden="true">↗</span>
         </a>
       
         
         <a class="story" data-section="life" href="/posts/hello-world/">
-          <time>2026.12.27</time><em>生活随笔</em><strong>你好，世界</strong><span aria-hidden="true">↗</span>
+          <time datetime="2026-12-27T12:00:00.000Z">2026.12.27</time><em>生活随笔</em><strong>你好，世界</strong><span aria-hidden="true">↗</span>
         </a>
       
       <p class="empty" hidden>这个栏目暂时没有原创文章。<a href="#all">查看全部文章</a></p>
@@ -331,8 +364,8 @@
     <div class="footer-inner">
 
   <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
     <span class="with-love">
       <i class="fa-solid fa-square"></i>
     </span>

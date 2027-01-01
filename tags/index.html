@@ -51,7 +51,7 @@
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
-  <script defer src="/journal-search.js?v=4"></script>
+  <script defer src="/journal-search.js?v=5"></script>
 
 
 
@@ -63,10 +63,13 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss4">
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
 
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss4"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -139,48 +142,74 @@
 </header>
     </div>
 
-    <div class="main-inner page posts-expand">
+    <div class="main-inner directory">
 
-<div class="post-body tag-index">
-  <h1 class="post-title">标签</h1>
-  <p>共 18 个标签，数字为各标签下的文章数。</p>
+<div class="tag-index">
+  <div class="library-head"><h1>标签</h1><a href="/archives/">按时间看 ↗</a></div>
+  <div class="tag-tools"><span role="status">共 30 个标签</span>
+    <input type="search" placeholder="筛选标签" aria-label="筛选标签" hidden>
+  </div>
   <nav class="tag-directory" aria-label="按标签找文章">
     
-    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/"><strong>AI 编程</strong><span>3 篇</span></a>
+    <a href="/tags/Agent/"><strong>Agent</strong><span>5 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><strong>回归测试</strong><span>2 篇</span></a>
+    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/"><strong>AI 编程</strong><span>3 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/Playwright/"><strong>Playwright</strong><span>2 篇</span></a>
+    <a href="/tags/Playwright/"><strong>Playwright</strong><span>3 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E5%8D%9A%E5%AE%A2/"><strong>博客</strong><span>1 篇</span></a>
+    <a href="/tags/%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><strong>回归测试</strong><span>2 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/"><strong>代码审查</strong><span>1 篇</span></a>
+    <a href="/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/"><strong>知识库</strong><span>2 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/"><strong>机器人</strong><span>1 篇</span></a>
+    <a href="/tags/Harness-%E5%B7%A5%E7%A8%8B/"><strong>Harness 工程</strong><span>2 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E6%8A%80%E6%9C%AF%E5%86%99%E4%BD%9C/"><strong>技术写作</strong><span>1 篇</span></a>
+    <a href="/tags/%E5%8D%9A%E5%AE%A2/"><strong>博客</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><strong>具身智能</strong><span>1 篇</span></a>
+    <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/"><strong>代码审查</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E7%94%9F%E6%B4%BB/"><strong>生活</strong><span>1 篇</span></a>
+    <a href="/tags/%E4%B8%AA%E4%BA%BA-Agent/"><strong>个人 Agent</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/"><strong>自动化测试</strong><span>1 篇</span></a>
+    <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/"><strong>机器人</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/Agent/"><strong>Agent</strong><span>1 篇</span></a>
+    <a href="/tags/%E6%8A%80%E6%9C%AF%E5%86%99%E4%BD%9C/"><strong>技术写作</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/doctest/"><strong>doctest</strong><span>1 篇</span></a>
+    <a href="/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><strong>具身智能</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/Git/"><strong>Git</strong><span>1 篇</span></a>
+    <a href="/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/"><strong>软件开发</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/Hexo/"><strong>Hexo</strong><span>1 篇</span></a>
+    <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/"><strong>上下文压缩</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/LoopsBench/"><strong>LoopsBench</strong><span>1 篇</span></a>
+    <a href="/tags/%E7%94%9F%E6%B4%BB/"><strong>生活</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/Python/"><strong>Python</strong><span>1 篇</span></a>
+    <a href="/tags/%E9%80%89%E6%8B%A9%E6%80%A7%E9%81%97%E5%BF%98/"><strong>选择性遗忘</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/VLA/"><strong>VLA</strong><span>1 篇</span></a>
+    <a href="/tags/%E9%95%BF%E5%91%A8%E6%9C%9F%E4%BB%BB%E5%8A%A1/"><strong>长周期任务</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
-    <a href="/tags/%CF%80%E2%82%81/"><strong>π₁</strong><span>1 篇</span></a>
+    <a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/"><strong>自动化测试</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/CompAct-Bench/"><strong>CompAct-Bench</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/doctest/"><strong>doctest</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/Git/"><strong>Git</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/Hexo/"><strong>Hexo</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/LoopsBench/"><strong>LoopsBench</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/MEMFORGET/"><strong>MEMFORGET</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/OpenClaw/"><strong>OpenClaw</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/Python/"><strong>Python</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/RAG/"><strong>RAG</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/TimelyRAG/"><strong>TimelyRAG</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/VLA/"><strong>VLA</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
+    
+    <a href="/tags/%CF%80%E2%82%81/"><strong>π₁</strong><span>1 篇 <i aria-hidden="true">↗</i></span></a>
     
   </nav>
 </div>
@@ -192,8 +221,8 @@
     <div class="footer-inner">
 
   <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
     <span class="with-love">
       <i class="fa-solid fa-square"></i>
     </span>

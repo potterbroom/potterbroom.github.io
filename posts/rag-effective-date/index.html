@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/mark.svg">
+  <link rel="mask-icon" href="/images/mark.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="/lib/css/all.min.css">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"potterbroom.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"remove","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="接口限额从 10 改成 30，超时依旧是 5 秒。把旧文档删掉，第二个问题就答不上来了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="文档只改了一条，知识库怎么连旧规矩也翻出来了？">
+<meta property="og:url" content="https://potterbroom.github.io/posts/rag-effective-date/">
+<meta property="og:site_name" content="kyle 的博客">
+<meta property="og:description" content="接口限额从 10 改成 30，超时依旧是 5 秒。把旧文档删掉，第二个问题就答不上来了。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2027-01-01T02:33:05.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:33:08.685Z">
+<meta property="article:author" content="kyle">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="TimelyRAG">
+<meta property="article:tag" content="知识库">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://potterbroom.github.io/posts/rag-effective-date/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://potterbroom.github.io/posts/rag-effective-date/","path":"posts/rag-effective-date/","title":"文档只改了一条，知识库怎么连旧规矩也翻出来了？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>文档只改了一条，知识库怎么连旧规矩也翻出来了？ | kyle 的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+  <script defer src="/journal-search.js?v=5"></script>
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
+
+<link rel="stylesheet" href="/study.css">
+<script defer src="/study.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="kyle 的博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">kyle 的博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术笔记与生活随笔</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section">首页</a></li><li class="menu-item menu-item-栏目"><a href="/categories/" rel="section">栏目</a></li><li class="menu-item menu-item-技能库"><a href="/skills/" rel="section">技能库</a></li><li class="menu-item menu-item-工作流"><a href="/workflows/" rel="section">工作流</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section">归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section">标签</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section">关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger">搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://potterbroom.github.io/posts/rag-effective-date/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/mark.svg">
+      <meta itemprop="name" content="kyle">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kyle 的博客">
+      <meta itemprop="description" content="kyle 的个人博客，分享 AI 开发实践、开源工具、技能与工作流，也写生活随笔。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="文档只改了一条，知识库怎么连旧规矩也翻出来了？ | kyle 的博客">
+      <meta itemprop="description" content="接口限额从 10 改成 30，超时依旧是 5 秒。把旧文档删掉，第二个问题就答不上来了。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          文档只改了一条，知识库怎么连旧规矩也翻出来了？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2027-01-01 10:33:05 / 修改时间：10:33:08" itemprop="dateCreated datePublished" datetime="2027-01-01T10:33:05+08:00">2027-01-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">AI 开发</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">接口限额从 10 改成 30，超时依旧是 5 秒。把旧文档删掉，第二个问题就答不上来了。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>有个接口，第一版写了两句话。</p>
+<blockquote>
+<p>每分钟最多请求 10 次。单次超时 5 秒。</p>
+</blockquote>
+<p>两个月后补了条通知。</p>
+<blockquote>
+<p>9 月 1 日起，限额调到每分钟 30 次。</p>
+</blockquote>
+<span id="more"></span>
+
+<p>现在问知识库，9 月 2 日可以请求几次，多久超时？</p>
+<p>答案很简单，30 次，5 秒。麻烦在于，<strong>没有一份文档单独写全了这个答案</strong>。</p>
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%9C%80%E6%96%B0%E7%9A%84%E9%82%A3%E4%BB%BD%E6%96%87%E6%A1%A3%E5%B0%91%E4%BA%86%E5%8D%8A%E4%B8%AA%E7%AD%94%E6%A1%88"><span class="chapter-list-text">最新的那份文档少了半个答案</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%85%88%E6%8A%8A%E4%B8%A4%E4%B8%AA%E6%97%A5%E6%9C%9F%E6%8B%86%E5%BC%80"><span class="chapter-list-text">先把两个日期拆开</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%88%91%E4%BC%9A%E5%A4%9A%E7%95%99%E4%B8%80%E4%B8%AA%E6%95%85%E6%84%8F%E4%B8%8D%E6%94%B9%E7%9A%84%E9%97%AE%E9%A2%98"><span class="chapter-list-text">我会多留一个故意不改的问题</span></a></li></ol></nav><h2 id="最新的那份文档少了半个答案"><a href="#最新的那份文档少了半个答案" class="headerlink" title="最新的那份文档少了半个答案"></a>最新的那份文档少了半个答案</h2><p>这是我编的接口例子。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.11572">TimelyRAG</a> 研究的是一类相似的问题，尤其常见于法规修订。旧规定只改了一部分，其他条款仍然有效。检索时，老文档和新文档看起来都很像问题本身。</p>
+<figure class="study"><div><span>图 01</span><strong class="figtitle">两份原文，三个有效区间</strong></div><div class="three"><div class="shot"><b>7 月起 · 限额</b><div><i>10 次 / 分钟</i>到 9 月 1 日前</div></div><div class="shot"><b>9 月起 · 限额</b><div><i>30 次 / 分钟</i>从 9 月 1 日算</div></div><div class="shot"><b>7 月起 · 超时</b><div><i>5 秒</i>两次查询都有效</div></div></div><figcaption>假设 7 月 1 日上线，8 月 25 日发布调整通知。以上为演示数据。</figcaption></figure>
+
+<p>8 月 28 日去问，当天限额依旧是 10 次。这时候通知已经能搜到了。把通知发布日期当成生效日期，就会提前四天改答案。</p>
+<h2 id="先把两个日期拆开"><a href="#先把两个日期拆开" class="headerlink" title="先把两个日期拆开"></a>先把两个日期拆开</h2><p>一份文件什么时候能查到，和它说的事什么时候生效，要分开记。提问也一样。今天问「上个月的限额」，系统得知道我在回头查旧账。</p>
+<p>论文的做法是先拿到候选证据，再结合时间信息调整排序。它优先用事件时间。缺少可靠时间时，对受影响的距离项用入库时间作替代，还要留意提问当时能否看到这份材料。</p>
+<p>下面用已经拆好的规则跑一个更小的例子。直接复制到浏览器控制台即可。</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> rules = [</span><br><span class="line">  [<span class="string">&#x27;限额&#x27;</span>, <span class="number">10</span>, <span class="string">&#x27;2026-07-01&#x27;</span>, <span class="string">&#x27;2026-09-01&#x27;</span>],</span><br><span class="line">  [<span class="string">&#x27;限额&#x27;</span>, <span class="number">30</span>, <span class="string">&#x27;2026-09-01&#x27;</span>, <span class="literal">null</span>],</span><br><span class="line">  [<span class="string">&#x27;超时&#x27;</span>,  <span class="number">5</span>, <span class="string">&#x27;2026-07-01&#x27;</span>, <span class="literal">null</span>]</span><br><span class="line">];</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">lookup</span>(<span class="params">day</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> rules.<span class="title function_">filter</span>(<span class="function">(<span class="params">[, , start, end]</span>) =&gt;</span></span><br><span class="line">    start &lt;= day &amp;&amp; (!end || day &lt; end)</span><br><span class="line">  ).<span class="title function_">map</span>(<span class="function">(<span class="params">[name, value]</span>) =&gt;</span> [name, value]);</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">lookup</span>(<span class="string">&#x27;2026-08-28&#x27;</span>));</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">lookup</span>(<span class="string">&#x27;2026-09-02&#x27;</span>));</span><br></pre></td></tr></table></figure>
+
+<p>第一行应得到限额 10、超时 5；第二行限额 30、超时 5。这里用了同一格式的日期字符串，区间左闭右开。最费劲的一步已经由人做了，三条规则的起止日期全标好了。这段代码只能核对日期边界，离复现论文里的检索器还有距离。</p>
+<h2 id="我会多留一个故意不改的问题"><a href="#我会多留一个故意不改的问题" class="headerlink" title="我会多留一个故意不改的问题"></a>我会多留一个故意不改的问题</h2><p>给知识库做回归测试，我会把问题存成一对。「现在限额多少」应该跟着修订变，「超时多久」得保持原样。再加一个通知已发布、尚未生效的日期，三个坑就都能试到了。</p>
+<p>如果检索结果里压根没出现超时条款，再换一个更会组织语言的模型，也很难知道那 5 秒是从哪儿来的。</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2609.11572">TimelyRAG 全文 · 第 3.3 节</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/" rel="tag"># 知识库</a>
+              <a href="/tags/RAG/" rel="tag"># RAG</a>
+              <a href="/tags/TimelyRAG/" rel="tag"># TimelyRAG</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/agent-forgetting/" rel="prev" title="我说「忘了这件事」，怎么验收？">
+                  <i class="fa fa-angle-left"></i> 我说「忘了这件事」，怎么验收？
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/coding-harness/" rel="next" title="同一个模型，换个编程助手，为什么表现差这么多？">
+                  同一个模型，换个编程助手，为什么表现差这么多？ <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
+    <span class="with-love">
+      <i class="fa-solid fa-square"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">kyle</span>
+  </div><div class="reading-links"><a target="_blank" rel="noopener" href="https://github.com/potterbroom">GitHub</a><a href="/atom.xml" aria-label="RSS 订阅">RSS</a></div>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

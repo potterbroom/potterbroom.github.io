@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/mark.svg">
+  <link rel="mask-icon" href="/images/mark.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="/lib/css/all.min.css">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"potterbroom.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"remove","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="点恢复之前先看差异。标题和正文能回到旧版，关联资料却可能留在今天。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenClaw 改错了知识库，能退回到哪一步？">
+<meta property="og:url" content="https://potterbroom.github.io/posts/openclaw-restore/">
+<meta property="og:site_name" content="kyle 的博客">
+<meta property="og:description" content="点恢复之前先看差异。标题和正文能回到旧版，关联资料却可能留在今天。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2027-01-01T02:33:02.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:33:08.666Z">
+<meta property="article:author" content="kyle">
+<meta property="article:tag" content="OpenClaw">
+<meta property="article:tag" content="个人 Agent">
+<meta property="article:tag" content="知识库">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://potterbroom.github.io/posts/openclaw-restore/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://potterbroom.github.io/posts/openclaw-restore/","path":"posts/openclaw-restore/","title":"OpenClaw 改错了知识库，能退回到哪一步？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>OpenClaw 改错了知识库，能退回到哪一步？ | kyle 的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+  <script defer src="/journal-search.js?v=5"></script>
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
+
+<link rel="stylesheet" href="/study.css">
+<script defer src="/study.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="kyle 的博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">kyle 的博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术笔记与生活随笔</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section">首页</a></li><li class="menu-item menu-item-栏目"><a href="/categories/" rel="section">栏目</a></li><li class="menu-item menu-item-技能库"><a href="/skills/" rel="section">技能库</a></li><li class="menu-item menu-item-工作流"><a href="/workflows/" rel="section">工作流</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section">归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section">标签</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section">关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger">搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://potterbroom.github.io/posts/openclaw-restore/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/mark.svg">
+      <meta itemprop="name" content="kyle">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kyle 的博客">
+      <meta itemprop="description" content="kyle 的个人博客，分享 AI 开发实践、开源工具、技能与工作流，也写生活随笔。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="OpenClaw 改错了知识库，能退回到哪一步？ | kyle 的博客">
+      <meta itemprop="description" content="点恢复之前先看差异。标题和正文能回到旧版，关联资料却可能留在今天。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          OpenClaw 改错了知识库，能退回到哪一步？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2027-01-01 10:33:02 / 修改时间：10:33:08" itemprop="dateCreated datePublished" datetime="2027-01-01T10:33:02+08:00">2027-01-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%BC%80%E6%BA%90%E7%B2%BE%E9%80%89/" itemprop="url" rel="index"><span itemprop="name">开源精选</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">点恢复之前先看差异。标题和正文能回到旧版，关联资料却可能留在今天。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>假设我的博客维护笔记里有两行。</p>
+<blockquote>
+<p>预览用 4187 端口。发布前先确认手机上的搜索按钮能点。</p>
+</blockquote>
+<p>后来预览地址换成 4192，更新笔记时顺手把第二行删掉了。我想找回那句提醒，又不想把端口改回去。</p>
+<span id="more"></span>
+
+<p>翻 <a target="_blank" rel="noopener" href="https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.24.md">OpenClaw 2026.12.24 的版本记录</a>，我在知识页的恢复功能上多停了一会儿。这里有个容易忽略的范围。</p>
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%97%B6%E9%92%9F%E9%87%8C%E5%AD%98%E7%9D%80%E4%BB%80%E4%B9%88"><span class="chapter-list-text">时钟里存着什么</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%88%91%E4%BC%9A%E5%85%88%E7%9C%8B-Changes"><span class="chapter-list-text">我会先看 Changes</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E8%BF%98%E6%9C%89%E4%B8%80%E4%BB%B6%E4%BA%8B%E5%BE%97%E5%8D%95%E7%8B%AC%E6%9F%A5"><span class="chapter-list-text">还有一件事得单独查</span></a></li></ol></nav><h2 id="时钟里存着什么"><a href="#时钟里存着什么" class="headerlink" title="时钟里存着什么"></a>时钟里存着什么</h2><p>官方说明里，恢复某个旧版本，会把当时的<strong>标题和正文</strong>带回来。来源和关联信息保持原样。被换掉的当前版本还留在历史里。</p>
+<figure class="study"><div><span>图 01</span><strong class="figtitle">整页恢复后，三样东西各在哪一版</strong></div><div class="three"><div class="shot"><b>旧版正文</b><div><i>4187</i>有验收提醒</div></div><div class="shot"><b>当前正文</b><div><i>4192</i>提醒误删</div></div><div class="shot"><b>恢复旧版</b><div><i>4187</i>提醒回来了，端口也旧了</div></div></div><figcaption>假设当前关联资料指向 4192，恢复后这条关联仍然指向 4192。图为虚构笔记的状态推演。</figcaption></figure>
+
+<p>这时候页面内部就可能打架。正文叫你开旧地址，旁边的资料却说用新地址。</p>
+<h2 id="我会先看-Changes"><a href="#我会先看-Changes" class="headerlink" title="我会先看 Changes"></a>我会先看 Changes</h2><p>如果你有启用了 Knowledge 的 OpenClaw，找一张有编辑权限的测试页，保留至少两个已保存版本。这里按<a target="_blank" rel="noopener" href="https://docs.openclaw.ai/plugins/knowledge/control-ui#knowledge-page">官方操作文档</a>整理，没在你的实例上操作。</p>
+<ol>
+<li>在 Knowledge 打开仍处于活动状态的页面，点时钟，看早先版本。</li>
+<li>找到那句丢掉的提醒，记下它旁边还有哪些旧信息。</li>
+<li>选择 Restore，在确认界面展开 Changes，先核对会被覆盖的内容。</li>
+</ol>
+<p>只缺一行，我会在这里取消，把那句话单独补进当前页。要是整页都被写坏了，才考虑确认恢复。恢复后重新打开页面，分别检查标题、正文、来源和关联条目。</p>
+<h2 id="还有一件事得单独查"><a href="#还有一件事得单独查" class="headerlink" title="还有一件事得单独查"></a>还有一件事得单独查</h2><p>知识页里写着「发布前要测手机」，并不代表执行发布的 Agent 下次一定会读到。页面历史解决的是编辑问题。下一轮到底检索出了哪份资料，是另一次检查。</p>
+<p>可以在测试页里留一个独有的短语，让助手回答时给出依据，再点回原页看引用的是哪个版本。没找到引用时，先查它拿到了什么，别急着把页面再回滚一遍。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/openclaw/openclaw">OpenClaw 源码仓库</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.24.md">版本说明原文</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/OpenClaw/" rel="tag"># OpenClaw</a>
+              <a href="/tags/%E4%B8%AA%E4%BA%BA-Agent/" rel="tag"># 个人 Agent</a>
+              <a href="/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/" rel="tag"># 知识库</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/doctest-missing-examples/" rel="prev" title="我删了四个字符，测试就绿了？">
+                  <i class="fa fa-angle-left"></i> 我删了四个字符，测试就绿了？
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/agent-handoff/" rel="next" title="Agent 昨晚没跑完，今天从哪一步接？">
+                  Agent 昨晚没跑完，今天从哪一步接？ <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
+    <span class="with-love">
+      <i class="fa-solid fa-square"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">kyle</span>
+  </div><div class="reading-links"><a target="_blank" rel="noopener" href="https://github.com/potterbroom">GitHub</a><a href="/atom.xml" aria-label="RSS 订阅">RSS</a></div>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -49,7 +49,7 @@
 <script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
-  <script defer src="/journal-search.js?v=4"></script>
+  <script defer src="/journal-search.js?v=5"></script>
 
 
 
@@ -61,10 +61,16 @@
 
 
 
-<link rel="stylesheet" href="/journal.css?v=swiss4">
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
+<link rel="stylesheet" href="/star-map.css?v=3">
+<script defer src="/star-map.js?v=3"></script>
+
 
 <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
-<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=swiss4"></script>
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -146,9 +152,238 @@
   </div>
   
     
+    <section class="stars" aria-label="技术星图与本周动态">
+      <div class="sky">
+        <div class="sky-head">
+          <h2><button class="sky-secret" type="button" title="这里藏着谁？" aria-label="看看星图里藏着谁"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16 10 5l10 7-6 8z" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4" cy="16" r="2.5"/><circle cx="10" cy="5" r="2.5"/><circle cx="14" cy="20" r="2.5"/></g><circle cx="20" cy="12" r="3" fill="var(--accent)"/></svg></button>技术星图</h2>
+          <span class="sky-key">本周活跃</span>
+        </div>
+        <div class="sky-chart" role="group" aria-label="选择技能">
+          <svg width="100%" height="100%" aria-hidden="true" focusable="false">
+            
+              <line data-from="skill-agent" data-to="skill-python" x1="50%" y1="42%" x2="22%" y2="68%"/>
+            
+              <line data-from="skill-agent" data-to="skill-workflow" x1="50%" y1="42%" x2="76%" y2="24%"/>
+            
+              <line data-from="skill-agent" data-to="skill-writing" x1="50%" y1="42%" x2="24%" y2="22%"/>
+            
+              <line data-from="skill-python" data-to="skill-git" x1="22%" y1="68%" x2="78%" y2="66%"/>
+            
+              <line data-from="skill-workflow" data-to="skill-git" x1="76%" y1="24%" x2="78%" y2="66%"/>
+            
+          </svg>
+          
+          <span class="sky-marker tier-3" style="left:50%;top:42%" aria-hidden="true"></span>
+          
+          <button type="button" class="star tier-3 lit" style="left:50%;top:42%" aria-pressed="true" aria-controls="skill-agent" aria-label="Agent，本周活跃">
+            <span class="point" aria-hidden="true"></span><span class="star-name">Agent</span>
+          </button>
+          
+          <button type="button" class="star tier-2 lit upper" style="left:76%;top:24%" aria-pressed="false" aria-controls="skill-workflow" aria-label="工作流，本周活跃">
+            <span class="point" aria-hidden="true"></span><span class="star-name">工作流</span>
+          </button>
+          
+          <button type="button" class="star tier-2" style="left:22%;top:68%" aria-pressed="false" aria-controls="skill-python" aria-label="Python">
+            <span class="point" aria-hidden="true"></span><span class="star-name">Python</span>
+          </button>
+          
+          <button type="button" class="star tier-2" style="left:78%;top:66%" aria-pressed="false" aria-controls="skill-git" aria-label="Git">
+            <span class="point" aria-hidden="true"></span><span class="star-name">Git</span>
+          </button>
+          
+          <button type="button" class="star tier-1 upper" style="left:24%;top:22%" aria-pressed="false" aria-controls="skill-writing" aria-label="技术写作">
+            <span class="point" aria-hidden="true"></span><span class="star-name">技术写作</span>
+          </button>
+          
+        </div>
+        <svg class="sky-guest" viewBox="0 0 100 60" aria-hidden="true" fill="var(--paper)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+          <g class="guest-cat">
+            <path d="M11 65Q6 53 12 42L11 22 25 32Q33 29 41 32L53 20 54 40Q61 51 54 65Z"/>
+            <path d="M17 51l-12-2m13 6L6 57m44-8 11-4m-10 8 10 1M32 52l3 2 3-3"/>
+            <path d="M26 44v3m17-5v3" stroke-width="3"/>
+            <path class="guest-paw" d="M51 64Q63 60 66 42Q69 34 75 39Q81 45 72 64"/>
+          </g>
+          <path class="guest-star" d="M74 11Q75 21 84 22Q75 23 74 33Q73 23 64 22Q73 21 74 11" stroke="none" fill="var(--accent)"/>
+        </svg>
+        <span role="status" class="guest-status"></span>
+      </div>
+      <div class="sky-info">
+        <div class="sky-details" aria-live="polite" aria-atomic="true">
+          <span class="sky-level">熟练度 <meter min="0" max="100" value="65" style="--level:65%" aria-label="Agent 熟练度"></meter></span>
+          
+          <div class="sky-detail" data-level="65" id="skill-agent">
+            <h3>Agent</h3>
+            <p>在啃 Agent 的核心架构，边学边记笔记。</p>
+            <div class="sky-links">
+              <a href="/posts/agent-search/">Agent 的搜索测试 <span aria-hidden="true">↗</span></a><a href="/skills/#debug">先复现再改 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          
+          <div class="sky-detail" data-level="60" id="skill-workflow" hidden>
+            <h3>工作流</h3>
+            <p>把发布前要检查的地方，整理成一套流程。</p>
+            <div class="sky-links">
+              <a href="/workflows/#check">发布前验收 <span aria-hidden="true">↗</span></a><a href="/skills/#browser">浏览器测试 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          
+          <div class="sky-detail" data-level="70" id="skill-python" hidden>
+            <h3>Python</h3>
+            <p>日常写点小脚本，把重复的活儿交给 Python。</p>
+            <div class="sky-links">
+              <a href="/posts/doctest-missing-examples/">没跑起来的 doctest <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          
+          <div class="sky-detail" data-level="75" id="skill-git" hidden>
+            <h3>Git</h3>
+            <p>用 Git 管版本，博客也是这么发上去的。</p>
+            <div class="sky-links">
+              <a href="/posts/git-range-diff/">两版提交怎么比 <span aria-hidden="true">↗</span></a><a href="/skills/#review">代码复查 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          
+          <div class="sky-detail" data-level="55" id="skill-writing" hidden>
+            <h3>技术写作</h3>
+            <p>把踩过的坑写成人话，再留一份能照着做的步骤。</p>
+            <div class="sky-links">
+              <a href="/workflows/#brief">写一篇实测笔记 <span aria-hidden="true">↗</span></a><a href="/posts/missing-search/">消失的搜索按钮 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          
+        </div>
+        <div class="week">
+          <div class="sky-head"><h3>本周动态</h3><time datetime="2026-12-31">2026.12.31</time></div>
+          <dl><dt>在学</dt><dd>Agent 开发</dd><dt>在做</dt><dd>博客交互改版</dd><dt>下一步</dt><dd>让 Agent 从断点接着做</dd></dl>
+        </div>
+      </div>
+    </section>
+  
+  
+    
+    <article class="entry">
+      <a class="cover" href="/posts/agent-compaction/" aria-label="阅读《Agent 压缩完上下文，还记得哪条要求？》">
+        <img fetchpriority="high" width="800" height="450" src="/images/covers/agent-compaction.svg" alt="">
+        <span>12</span>
+      </a>
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="2027-01-01T02:33:07.000Z">2027.01.01</time>
+          
+            
+            <a href="/categories/#trends">技术前沿</a>
+          
+        </div>
+        <h2><a href="/posts/agent-compaction/">Agent 压缩完上下文，还记得哪条要求？</a></h2>
+        <p class="summary">压缩得越晚，搜资料和写代码的成绩竟然朝两个方向走。差别可能藏在对话框外面。</p>
+        <div class="post-button"><a href="/posts/agent-compaction/" aria-label="阅读全文《Agent 压缩完上下文，还记得哪条要求？》">阅读全文</a></div>
+      </div>
+    </article>
+  
+    
+    <article class="entry">
+      <a class="cover" href="/posts/coding-harness/" aria-label="阅读《同一个模型，换个编程助手，为什么表现差这么多？》">
+        <img loading="lazy" width="800" height="450" src="/images/covers/coding-harness.svg" alt="">
+        <span>11</span>
+      </a>
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="2027-01-01T02:33:06.000Z">2027.01.01</time>
+          
+            
+            <a href="/categories/#tech">AI 开发</a>
+          
+        </div>
+        <h2><a href="/posts/coding-harness/">同一个模型，换个编程助手，为什么表现差这么多？</a></h2>
+        <p class="summary">拿首页星图的一个按钮拆开看。助手能读什么、能动什么、什么时候停，都在模型之外。</p>
+        <div class="post-button"><a href="/posts/coding-harness/" aria-label="阅读全文《同一个模型，换个编程助手，为什么表现差这么多？》">阅读全文</a></div>
+      </div>
+    </article>
+  
+    
+    <article class="entry">
+      <a class="cover" href="/posts/rag-effective-date/" aria-label="阅读《文档只改了一条，知识库怎么连旧规矩也翻出来了？》">
+        <img loading="lazy" width="800" height="450" src="/images/covers/rag-effective-date.svg" alt="">
+        <span>10</span>
+      </a>
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="2027-01-01T02:33:05.000Z">2027.01.01</time>
+          
+            
+            <a href="/categories/#tech">AI 开发</a>
+          
+        </div>
+        <h2><a href="/posts/rag-effective-date/">文档只改了一条，知识库怎么连旧规矩也翻出来了？</a></h2>
+        <p class="summary">接口限额从 10 改成 30，超时依旧是 5 秒。把旧文档删掉，第二个问题就答不上来了。</p>
+        <div class="post-button"><a href="/posts/rag-effective-date/" aria-label="阅读全文《文档只改了一条，知识库怎么连旧规矩也翻出来了？》">阅读全文</a></div>
+      </div>
+    </article>
+  
+    
+    <article class="entry">
+      <a class="cover" href="/posts/agent-forgetting/" aria-label="阅读《我说「忘了这件事」，怎么验收？》">
+        <img loading="lazy" width="800" height="450" src="/images/covers/agent-forgetting.svg" alt="">
+        <span>09</span>
+      </a>
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="2027-01-01T02:33:04.000Z">2027.01.01</time>
+          
+            
+            <a href="/categories/#skills">技能库</a>
+          
+        </div>
+        <h2><a href="/posts/agent-forgetting/">我说「忘了这件事」，怎么验收？</a></h2>
+        <p class="summary">问它还记不记得，只检查了一半。换个问法，再看看它给你做的选择有没有变。</p>
+        <div class="post-button"><a href="/posts/agent-forgetting/" aria-label="阅读全文《我说「忘了这件事」，怎么验收？》">阅读全文</a></div>
+      </div>
+    </article>
+  
+    
+    <article class="entry">
+      <a class="cover" href="/posts/agent-handoff/" aria-label="阅读《Agent 昨晚没跑完，今天从哪一步接？》">
+        <img loading="lazy" width="800" height="450" src="/images/covers/agent-handoff.svg" alt="">
+        <span>08</span>
+      </a>
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="2027-01-01T02:33:03.000Z">2027.01.01</time>
+          
+            
+            <a href="/categories/#workflows">工作流</a>
+          
+        </div>
+        <h2><a href="/posts/agent-handoff/">Agent 昨晚没跑完，今天从哪一步接？</a></h2>
+        <p class="summary">拿这次首页星图做个交接。下次打开工程，先检查哪条能亲手验证的结果？</p>
+        <div class="post-button"><a href="/posts/agent-handoff/" aria-label="阅读全文《Agent 昨晚没跑完，今天从哪一步接？》">阅读全文</a></div>
+      </div>
+    </article>
+  
+    
+    <article class="entry">
+      <a class="cover" href="/posts/openclaw-restore/" aria-label="阅读《OpenClaw 改错了知识库，能退回到哪一步？》">
+        <img loading="lazy" width="800" height="450" src="/images/covers/openclaw-restore.svg" alt="">
+        <span>07</span>
+      </a>
+      <div class="entry-copy">
+        <div class="dateline">
+          <time datetime="2027-01-01T02:33:02.000Z">2027.01.01</time>
+          
+            
+            <a href="/categories/#opensource">开源精选</a>
+          
+        </div>
+        <h2><a href="/posts/openclaw-restore/">OpenClaw 改错了知识库，能退回到哪一步？</a></h2>
+        <p class="summary">点恢复之前先看差异。标题和正文能回到旧版，关联资料却可能留在今天。</p>
+        <div class="post-button"><a href="/posts/openclaw-restore/" aria-label="阅读全文《OpenClaw 改错了知识库，能退回到哪一步？》">阅读全文</a></div>
+      </div>
+    </article>
+  
+    
     <article class="entry">
       <a class="cover" href="/posts/doctest-missing-examples/" aria-label="阅读《我删了四个字符，测试就绿了？》">
-        <img fetchpriority="high" width="800" height="450" src="/images/servers.jpg" alt="">
+        <img loading="lazy" width="800" height="450" src="/images/servers.jpg" alt="">
         <span>06</span>
       </a>
       <div class="entry-copy">
@@ -185,87 +420,10 @@
       </div>
     </article>
   
-    
-    <article class="entry">
-      <a class="cover" href="/posts/pi1-robot/" aria-label="阅读《木勺掉了，机器人知道自己手里是空的吗？》">
-        <img loading="lazy" width="800" height="450" src="/images/covers/grip.svg" alt="">
-        <span>04</span>
-      </a>
-      <div class="entry-copy">
-        <div class="dateline">
-          <time datetime="2026-12-29T13:08:31.000Z">2026.12.29</time>
-          
-            
-            <a href="/categories/#trends">技术前沿</a>
-          
-        </div>
-        <h2><a href="/posts/pi1-robot/">木勺掉了，机器人知道自己手里是空的吗？</a></h2>
-        <p class="summary">木勺滑回台面，机器人该怎么改计划？再看 π₁ 报告里的 6 分 53 秒，计的是谁的时。</p>
-        <div class="post-button"><a href="/posts/pi1-robot/" aria-label="阅读全文《木勺掉了，机器人知道自己手里是空的吗？》">阅读全文</a></div>
-      </div>
-    </article>
   
-    
-    <article class="entry">
-      <a class="cover" href="/posts/git-range-diff/" aria-label="阅读《AI 又改了一版，之前看过的代码还得重看吗？》">
-        <img loading="lazy" width="800" height="450" src="/images/covers/git.svg" alt="">
-        <span>03</span>
-      </a>
-      <div class="entry-copy">
-        <div class="dateline">
-          <time datetime="2026-12-29T04:13:09.000Z">2026.12.29</time>
-          
-            
-            <a href="/categories/#workflows">工作流</a>
-          
-        </div>
-        <h2><a href="/posts/git-range-diff/">AI 又改了一版，之前看过的代码还得重看吗？</a></h2>
-        <p class="summary">看过的代码又改了一轮。用 Git 对照两版提交，找出这次真正需要重看的几行。</p>
-        <div class="post-button"><a href="/posts/git-range-diff/" aria-label="阅读全文《AI 又改了一版，之前看过的代码还得重看吗？》">阅读全文</a></div>
-      </div>
-    </article>
-  
-    
-    <article class="entry">
-      <a class="cover" href="/posts/missing-search/" aria-label="阅读《消失的搜索按钮》">
-        <img loading="lazy" width="800" height="450" src="/images/covers/mobile.svg" alt="">
-        <span>02</span>
-      </a>
-      <div class="entry-copy">
-        <div class="dateline">
-          <time datetime="2026-12-28T05:02:58.000Z">2026.12.28</time>
-          
-            
-            <a href="/categories/#productivity">研发效率</a>
-          
-        </div>
-        <h2><a href="/posts/missing-search/">消失的搜索按钮</a></h2>
-        <p class="summary">把浏览器从 767 像素拉到 768 像素，消失的搜索按钮回来了。这一个像素差在哪？</p>
-        <div class="post-button"><a href="/posts/missing-search/" aria-label="阅读全文《消失的搜索按钮》">阅读全文</a></div>
-      </div>
-    </article>
-  
-    
-    <article class="entry">
-      <a class="cover" href="/posts/hello-world/" aria-label="阅读《你好，世界》">
-        <img loading="lazy" width="800" height="450" src="/images/covers/world.svg" alt="">
-        <span>01</span>
-      </a>
-      <div class="entry-copy">
-        <div class="dateline">
-          <time datetime="2026-12-27T12:00:00.000Z">2026.12.27</time>
-          
-            
-            <a href="/categories/#life">生活随笔</a>
-          
-        </div>
-        <h2><a href="/posts/hello-world/">你好，世界</a></h2>
-        <p class="summary">给下一次卡住的自己留几行笔记，也给读书、散步和没想明白的事留个位置。</p>
-        <div class="post-button"><a href="/posts/hello-world/" aria-label="阅读全文《你好，世界》">阅读全文</a></div>
-      </div>
-    </article>
-  
-  
+  <nav class="pagination">
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/2/"><i class="fa fa-angle-right"></i></a>
+  </nav>
 
 
 </div>
@@ -275,8 +433,8 @@
     <div class="footer-inner">
 
   <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
     <span class="with-love">
       <i class="fa-solid fa-square"></i>
     </span>

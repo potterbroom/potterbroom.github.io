@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/mark.svg">
+  <link rel="mask-icon" href="/images/mark.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="/lib/css/all.min.css">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"potterbroom.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"remove","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="拿首页星图的一个按钮拆开看。助手能读什么、能动什么、什么时候停，都在模型之外。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="同一个模型，换个编程助手，为什么表现差这么多？">
+<meta property="og:url" content="https://potterbroom.github.io/posts/coding-harness/">
+<meta property="og:site_name" content="kyle 的博客">
+<meta property="og:description" content="拿首页星图的一个按钮拆开看。助手能读什么、能动什么、什么时候停，都在模型之外。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2027-01-01T02:33:06.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:33:08.690Z">
+<meta property="article:author" content="kyle">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Harness 工程">
+<meta property="article:tag" content="软件开发">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://potterbroom.github.io/posts/coding-harness/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://potterbroom.github.io/posts/coding-harness/","path":"posts/coding-harness/","title":"同一个模型，换个编程助手，为什么表现差这么多？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>同一个模型，换个编程助手，为什么表现差这么多？ | kyle 的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+  <script defer src="/journal-search.js?v=5"></script>
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
+
+<link rel="stylesheet" href="/study.css">
+<script defer src="/study.js"></script>
+
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="kyle 的博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">kyle 的博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术笔记与生活随笔</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section">首页</a></li><li class="menu-item menu-item-栏目"><a href="/categories/" rel="section">栏目</a></li><li class="menu-item menu-item-技能库"><a href="/skills/" rel="section">技能库</a></li><li class="menu-item menu-item-工作流"><a href="/workflows/" rel="section">工作流</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section">归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section">标签</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section">关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger">搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://potterbroom.github.io/posts/coding-harness/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/mark.svg">
+      <meta itemprop="name" content="kyle">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kyle 的博客">
+      <meta itemprop="description" content="kyle 的个人博客，分享 AI 开发实践、开源工具、技能与工作流，也写生活随笔。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="同一个模型，换个编程助手，为什么表现差这么多？ | kyle 的博客">
+      <meta itemprop="description" content="拿首页星图的一个按钮拆开看。助手能读什么、能动什么、什么时候停，都在模型之外。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          同一个模型，换个编程助手，为什么表现差这么多？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2027-01-01 10:33:06 / 修改时间：10:33:08" itemprop="dateCreated datePublished" datetime="2027-01-01T10:33:06+08:00">2027-01-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">AI 开发</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">拿首页星图的一个按钮拆开看。助手能读什么、能动什么、什么时候停，都在模型之外。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>我说「把首页星图做一下」，最后屏幕上出现一张图。到了这一步，有的助手会说完成了，有的还会把窗口缩到 320 像素，按一遍 Tab。</p>
+<p>差别从哪儿来的？</p>
+<span id="more"></span>
+
+<p>先把模型名字遮住，看看它周围那圈程序。有人叫它 Harness。这个词听着挺大，落到我的博客里，先看三个很小的决定就够了。</p>
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%89%93%E5%BC%80%E4%BB%93%E5%BA%93%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%85%88%E7%BB%99%E5%AE%83%E7%9C%8B%E4%BB%80%E4%B9%88"><span class="chapter-list-text">打开仓库之后，先给它看什么</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%86%99%E5%AE%8C%E6%96%87%E4%BB%B6%E4%BB%A5%E5%90%8E%EF%BC%8C%E8%B0%81%E8%AE%A9%E5%AE%83%E5%86%8D%E8%B7%91%E4%B8%80%E9%81%8D"><span class="chapter-list-text">写完文件以后，谁让它再跑一遍</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E6%83%B3%E6%AF%94%E8%BE%83%E4%B8%A4%E6%AC%BE%E5%8A%A9%E6%89%8B%EF%BC%8C%E6%88%91%E4%BC%9A%E5%85%88%E8%AE%B0%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="chapter-list-text">想比较两款助手，我会先记四件事</span></a></li></ol></nav><h2 id="打开仓库之后，先给它看什么"><a href="#打开仓库之后，先给它看什么" class="headerlink" title="打开仓库之后，先给它看什么"></a>打开仓库之后，先给它看什么</h2><p>搜「首页」能搜到维护文档、旧文章和模板。真要改页面，得找到 <code>tools/templates/journal.njk</code>，再顺着构建脚本确认 Hexo 到底加载了哪份模板。</p>
+<p>如果助手只能看到搜索结果前几行，和能继续追到 <code>scripts/journal.js</code>，面对的其实是两份不同的题目。</p>
+<p>一篇<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.00006">对 11 套编程助手做源码分析的预印本</a>把外围程序拆成七块。下面是我拿博客任务做的归并，原表在论文的表 1。</p>
+<figure class="study"><div><span>图 01</span><strong class="figtitle">一次改动，先后经过哪些地方</strong></div><div class="three"><div class="shot"><b>收到请求</b><div><i>输入</i>模型接入、记忆与上下文</div></div><div class="shot"><b>动手修改</b><div><i>执行</i>工具与动作、安全与权限</div></div><div class="shot"><b>决定下一步</b><div><i>调度</i>主循环、协作与扩展</div></div></div><figcaption>这三栏用于读图。实际运行中，读文件、改代码和验收可能反复交替。</figcaption></figure>
+
+<h2 id="写完文件以后，谁让它再跑一遍"><a href="#写完文件以后，谁让它再跑一遍" class="headerlink" title="写完文件以后，谁让它再跑一遍"></a>写完文件以后，谁让它再跑一遍</h2><p>论文里两个例子挺好懂。研究者看到的 Mini-SWE-Agent 版本可以用一个循环配一把 Bash 工具干活。OpenHands 的实现则会把交互写进事件记录，还能成批处理动作。</p>
+<p>回到星图，假设浏览器上一次点的是 Git。这时跑一条「面板标题是 Git」的断言，可以通过。可我要验的是<strong>第二次点击不会取消</strong>。要让助手看见这个差别，得让它控制浏览器，再把点击前后的选中状态送回下一轮。</p>
+<p>工具再多，没人要求点第二次，仍然可能漏。</p>
+<h2 id="想比较两款助手，我会先记四件事"><a href="#想比较两款助手，我会先记四件事" class="headerlink" title="想比较两款助手，我会先记四件事"></a>想比较两款助手，我会先记四件事</h2><p>拿同一份仓库快照，固定模型版本和请求，分别保存第一次读到的文件、实际执行的命令、失败后拿到的反馈，以及最后声称完成时的证据。</p>
+<p>如果一边连浏览器都没连上，先记作工具条件不同。两边都能跑测试，再比较谁发现了第二次点击的问题。每轮都从干净副本开始，免得后一个顺手捡了前一个的改动。</p>
+<p>这只是对照方案。源码研究能说明系统怎么搭，不能凭架构图断定哪一款更聪明。真要按这个方法选工具，我会先从自己最常返工的一个小任务开始。</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2609.00006">论文全文 · Harness Engineering，表 1 和第 6–12 节</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/Harness-%E5%B7%A5%E7%A8%8B/" rel="tag"># Harness 工程</a>
+              <a href="/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/" rel="tag"># 软件开发</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/rag-effective-date/" rel="prev" title="文档只改了一条，知识库怎么连旧规矩也翻出来了？">
+                  <i class="fa fa-angle-left"></i> 文档只改了一条，知识库怎么连旧规矩也翻出来了？
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/agent-compaction/" rel="next" title="Agent 压缩完上下文，还记得哪条要求？">
+                  Agent 压缩完上下文，还记得哪条要求？ <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
+    <span class="with-love">
+      <i class="fa-solid fa-square"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">kyle</span>
+  </div><div class="reading-links"><a target="_blank" rel="noopener" href="https://github.com/potterbroom">GitHub</a><a href="/atom.xml" aria-label="RSS 订阅">RSS</a></div>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

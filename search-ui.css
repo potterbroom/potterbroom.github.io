@@ -1,0 +1,40 @@
+/* NexT handles the overlay. Keep the dialog as short as the current results allow. */
+.search-pop-overlay {transition-duration:.15s}
+.search-pop-overlay .search-popup {
+  display:flex;flex-direction:column;box-sizing:border-box;transform:none;transition:none;
+  margin:clamp(16px,10vh,96px) auto auto;width:min(92vw,680px);height:auto;max-height:80vh;max-height:80dvh;
+  background:#fff;border-top:3px solid var(--accent);border-radius:0;box-shadow:0 18px 70px #1112
+}
+.search-pop-overlay .search-header {align-items:center;flex:none;background:#fff;border-bottom:var(--hair);padding:8px 14px}
+.search-popup .popup-btn-close {display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;color:#555}
+.search-popup .search-input-container {min-width:0}
+.search-popup input.search-input {min-height:44px;font:500 18px/1.45 var(--font);color:var(--ink)}
+.search-popup input.search-input:focus {outline:none}
+.search-popup .search-result-container {flex:0 1 auto;min-height:0;padding:0 22px 10px;overflow-y:auto;overscroll-behavior:contain;background:white}
+.search-picks:not(:empty) {display:flex;flex-wrap:wrap;gap:6px 10px;padding-top:17px}
+.search-picks button {background:white;color:var(--ink);font:600 15px/1.4 var(--font);min-height:42px;padding:0 14px;border:1px solid var(--line);cursor:pointer;transition:border-color var(--flow)}
+.search-picks button:is(:hover,:focus-visible) {background:var(--paper);border-color:var(--accent)}
+.search-popup .search-stats {font:600 15px/1.55 var(--font);color:var(--muted);margin:20px 0 9px}
+.search-popup .search-result-list {margin:0;padding:0;list-style:none}
+.search-result-list li {border-top:var(--hair)}
+.search-popup .search-result-title {display:block;padding:15px 4px;font-size:19px;line-height:1.55;overflow-wrap:anywhere;border:none;transition:background var(--flow)}
+.search-result-title small {display:inline-block;font-size:14px;font-weight:600;color:var(--rust);margin-right:12px}
+.search-result-title span {display:block;font-size:16px;line-height:1.68;color:#43433e;margin-top:6px;font-weight:400}
+.search-popup .search-keyword {color:var(--rust);background:#fff0e6;border:0}
+.search-popup .recent a {display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:18px;font-weight:650;text-wrap:balance}
+.search-popup .recent a:after {content:'↗';color:var(--rust);font-size:20px}
+.search-popup .search-result-title:is(:hover,:focus-visible) {background:var(--paper);outline-offset:-2px}
+.search-hint {border-top:var(--hair);font:500 14px/1.55 var(--font);padding:11px 22px;color:var(--muted);background:var(--paper)}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes search-in {from{transform:translateY(-5px);opacity:.6}to{transform:none;opacity:1}}
+  .search-active .search-popup {animation:search-in .15s cubic-bezier(0,0,.38,.9)}
+}
+@media(max-width:767px) {
+  .search-pop-overlay .search-popup {width:96vw;margin-top:2dvh;max-height:94dvh}
+  .search-pop-overlay .search-header {padding:4px 8px}
+  .search-popup .search-result-container {padding-inline:14px}
+  .search-picks:not(:empty) {gap:6px}
+  .search-picks button {padding:0 8px;font-size:15px}
+  .search-popup .search-result-title {font-size:17px}
+  .search-hint {display:none}
+}
