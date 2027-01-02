@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/mark.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/mark.svg">
+  <link rel="mask-icon" href="/images/mark.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="/lib/css/all.min.css">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"potterbroom.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"remove","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="用 Python 重现跨年周报分组错误，看看 1 月初和 12 月底的日期分别去了哪儿，再用两组固定日期检查修复结果。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="元旦这周，周报怎么只算了四天？">
+<meta property="og:url" content="https://potterbroom.github.io/posts/iso-week-year/">
+<meta property="og:site_name" content="kyle 的博客">
+<meta property="og:description" content="用 Python 重现跨年周报分组错误，看看 1 月初和 12 月底的日期分别去了哪儿，再用两组固定日期检查修复结果。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2027-01-02T13:23:40.000Z">
+<meta property="article:modified_time" content="2027-01-02T13:25:08.606Z">
+<meta property="article:author" content="kyle">
+<meta property="article:tag" content="ISO 8601">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="回归测试">
+<meta property="article:tag" content="日期处理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://potterbroom.github.io/posts/iso-week-year/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://potterbroom.github.io/posts/iso-week-year/","path":"posts/iso-week-year/","title":"元旦这周，周报怎么只算了四天？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>元旦这周，周报怎么只算了四天？ | kyle 的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+  <script defer src="/journal-search.js?v=5"></script>
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="stylesheet" href="/journal.css?v=5">
+<link rel="stylesheet" href="/reading.css?v=5">
+<link rel="stylesheet" href="/search-ui.css?v=5">
+
+
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<script defer src="/lib/motion.js"></script><script defer src="/journal.js?v=5"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="kyle 的博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">kyle 的博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术笔记与生活随笔</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section">首页</a></li><li class="menu-item menu-item-栏目"><a href="/categories/" rel="section">栏目</a></li><li class="menu-item menu-item-技能库"><a href="/skills/" rel="section">技能库</a></li><li class="menu-item menu-item-工作流"><a href="/workflows/" rel="section">工作流</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section">归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section">标签</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section">关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger">搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://potterbroom.github.io/posts/iso-week-year/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/mark.svg">
+      <meta itemprop="name" content="kyle">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="kyle 的博客">
+      <meta itemprop="description" content="kyle 的个人博客，分享 AI 开发实践、开源工具、技能与工作流，也写生活随笔。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="元旦这周，周报怎么只算了四天？ | kyle 的博客">
+      <meta itemprop="description" content="用 Python 重现跨年周报分组错误，看看 1 月初和 12 月底的日期分别去了哪儿，再用两组固定日期检查修复结果。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          元旦这周，周报怎么只算了四天？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2027-01-02 21:23:40 / 修改时间：21:25:08" itemprop="dateCreated datePublished" datetime="2027-01-02T21:23:40+08:00">2027-01-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E7%A0%94%E5%8F%91%E6%95%88%E7%8E%87/" itemprop="url" rel="index"><span itemprop="name">研发效率</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">用 Python 重现跨年周报分组错误，看看 1 月初和 12 月底的日期分别去了哪儿，再用两组固定日期检查修复结果。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>假设从 12 月 28 日开始，每天发一篇文章。到 1 月 4 日，周一，发完第八篇，顺手看了眼上周的统计。</p>
+<p>上周只发了四篇？</p>
+<p>翻回列表，元旦那篇还在，周六、周日的也都在。再看周报，底下多了一行，叫 <code>2027-W53</code>。</p>
+<span id="more"></span>
+
+<nav class="toc-inline" aria-label="文章目录"><ol class="chapter-list"><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#2027-%E5%B9%B4%E6%9C%89%E7%AC%AC-53-%E5%91%A8%E5%90%97%EF%BC%9F"><span class="chapter-list-text">2027 年有第 53 周吗？</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E4%B8%A4%E4%B8%AA%E6%95%B0%E5%AD%97%EF%BC%8C%E5%88%86%E5%88%AB%E5%8F%96%E9%83%BD%E5%AF%B9"><span class="chapter-list-text">两个数字，分别取都对</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%86%8D%E8%AF%95%E4%B8%80%E6%AC%A1%EF%BC%8C%E6%8D%A2%E6%88%90-12-%E6%9C%88%E5%BA%95"><span class="chapter-list-text">再试一次，换成 12 月底</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%9C%A8-PowerShell-%E9%87%8C%E8%B7%91%E4%B8%80%E9%81%8D"><span class="chapter-list-text">在 PowerShell 里跑一遍</span></a></li><li class="chapter-list-item chapter-list-level-2"><a class="chapter-list-link" href="#%E5%8F%82%E8%80%83"><span class="chapter-list-text">参考</span></a></li></ol></nav><h2 id="2027-年有第-53-周吗？"><a href="#2027-年有第-53-周吗？" class="headerlink" title="2027 年有第 53 周吗？"></a>2027 年有第 53 周吗？</h2><p>拿这八天做了个小实验。一天一条记录，按周分组。特意多放了下一个周一，看看新的一周从哪天开始算。</p>
+<table>
+<thead>
+<tr>
+<th>周报分组</th>
+<th>实际日期</th>
+<th align="right">条数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-W53</td>
+<td>12 月 28 日至 31 日</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>2027-W53</td>
+<td>1 月 1 日至 3 日</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>2027-W01</td>
+<td>1 月 4 日</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<p>四加三加一，八条。只核对总数的话，这个测试就过了。</p>
+<p>我让 Python 算了一下，2027 年第 53 周的周一是哪天。</p>
+<figure class="highlight pycon"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">&gt;&gt;&gt;</span> <span class="language-python"><span class="keyword">from</span> datetime <span class="keyword">import</span> date</span></span><br><span class="line"><span class="meta prompt_">&gt;&gt;&gt;</span> <span class="language-python">date.<span class="title function_ invoke__">fromisocalendar</span>(<span class="number">2027</span>, <span class="number">53</span>, <span class="number">1</span>)</span></span><br><span class="line">Traceback (most recent call last):</span><br><span class="line">  ...</span><br><span class="line">ValueError: Invalid week: 53</span><br></pre></td></tr></table></figure>
+
+<p>按 ISO 周历，2027 年压根没有第 53 周。那这行是谁拼出来的？</p>
+<h2 id="两个数字，分别取都对"><a href="#两个数字，分别取都对" class="headerlink" title="两个数字，分别取都对"></a>两个数字，分别取都对</h2><p>问题出在这行分组代码。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">key = (d.<span class="property">year</span>, d.<span class="title function_ invoke__">isocalendar</span>().<span class="property">week</span>)</span><br></pre></td></tr></table></figure>
+
+<p>拿元旦当天试一下。以下示例用 Python 3.13.0。</p>
+<figure class="highlight pycon"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">&gt;&gt;&gt;</span> <span class="language-python">d = date(<span class="number">2027</span>, <span class="number">1</span>, <span class="number">1</span>)</span></span><br><span class="line"><span class="meta prompt_">&gt;&gt;&gt;</span> <span class="language-python">d.<span class="property">year</span></span></span><br><span class="line">2027</span><br><span class="line"><span class="meta prompt_">&gt;&gt;&gt;</span> <span class="language-python">d.<span class="title function_ invoke__">isocalendar</span>()</span></span><br><span class="line">datetime.IsoCalendarDate(year=2026, week=53, weekday=5)</span><br></pre></td></tr></table></figure>
+
+<p>左边拿了日历上的 2027，右边拿了 <strong>2026 年的第 53 周</strong>。拼起来就是刚才那个查不到的星期。</p>
+<p>判断这周归哪一年，看周四就行。ISO 周从周一开始，包含当年第一个周四的那周算第一周。元旦是周五，往前一天是 2026 年 12 月 31 日，所以这整个星期都归 2026 年。到 1 月 4 日才轮到 2027 年第一周。</p>
+<p>Python 已经把周所属的年份算出来了。取周号时，把旁边的年份一起拿走就行。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">year, week, _ = d.<span class="title function_ invoke__">isocalendar</span>()</span><br><span class="line">key = (year, week)</span><br></pre></td></tr></table></figure>
+
+<h2 id="再试一次，换成-12-月底"><a href="#再试一次，换成-12-月底" class="headerlink" title="再试一次，换成 12 月底"></a>再试一次，换成 12 月底</h2><p>只测元旦，很容易想到给 1 月初加个特殊判断。换一张日历就知道这招不够用。</p>
+<p>2024 年 12 月 30 日是周一，周四是 2025 年 1 月 2 日。12 月最后两天已经算进了 2025 年第一周。旧写法却把它们塞到了 <strong>2024 年第一周</strong>。</p>
+<p>这个错误更难发现。2024 年确实有第一周。如果拉一整年的数据，年末那两条记录就跟年初的混在一起了。</p>
+<table>
+<thead>
+<tr>
+<th>从周一开始，连续八天</th>
+<th>旧写法每组条数</th>
+<th>改完以后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-28 起</td>
+<td>4、3、1</td>
+<td>7、1</td>
+</tr>
+<tr>
+<td>2024-12-30 起</td>
+<td>2、5、1</td>
+<td>7、1</td>
+</tr>
+</tbody></table>
+<h2 id="在-PowerShell-里跑一遍"><a href="#在-PowerShell-里跑一遍" class="headerlink" title="在 PowerShell 里跑一遍"></a>在 PowerShell 里跑一遍</h2><p>下面整段可以直接粘贴。只用 Python 标准库，日期写死，不用改系统时间。最后检查每一组的年份、周号和条数。想看看测试能不能拦住原来的错误，把 <code>iso[year, week]</code> 改成 <code>iso[d.year, week]</code> 再跑一次。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">@&#x27;</span></span><br><span class="line"><span class="string">from collections import Counter</span></span><br><span class="line"><span class="string">from datetime import date, timedelta</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">def check(start, expected):</span></span><br><span class="line"><span class="string">    mixed, iso = Counter(), Counter()</span></span><br><span class="line"><span class="string">    for offset in range(8):</span></span><br><span class="line"><span class="string">        d = start + timedelta(days=offset)</span></span><br><span class="line"><span class="string">        year, week, _ = d.isocalendar()</span></span><br><span class="line"><span class="string">        mixed[d.year, week] += 1</span></span><br><span class="line"><span class="string">        iso[year, week] += 1</span></span><br><span class="line"><span class="string">    print(start, &quot;mixed&quot;, dict(mixed))</span></span><br><span class="line"><span class="string">    print(start, &quot;ISO  &quot;, dict(iso))</span></span><br><span class="line"><span class="string">    if dict(iso) != expected:</span></span><br><span class="line"><span class="string">        raise ValueError(iso)</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">check(date(2026, 12, 28), &#123;(2026, 53): 7, (2027, 1): 1&#125;)</span></span><br><span class="line"><span class="string">check(date(2024, 12, 30), &#123;(2025, 1): 7, (2025, 2): 1&#125;)</span></span><br><span class="line"><span class="string">&#x27;@</span> | python -</span><br></pre></td></tr></table></figure>
+
+<p>两次输出里，修正后的分组分别是</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">2026-12-28 ISO   &#123;(2026, 53): 7, (2027, 1): 1&#125;</span><br><span class="line">2024-12-30 ISO   &#123;(2025, 1): 7, (2025, 2): 1&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这次只测了按 ISO 周统计的日期。手里如果是 UTC 时间戳，先按业务时区换算到当地日期。团队习惯从周日开始算，或者财务有自己的周历，也得另定规则。</p>
+<p>至于报表上那行标题，我会把「2026 年第 53 周」后面补上「12 月 28 日至 1 月 3 日」。省得下次看到一月份的文章归在去年，还得再翻一遍日历。</p>
+<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://docs.python.org/3/library/datetime.html#datetime.date.isocalendar">Python 文档中的 isocalendar</a> 和 <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/datetime.html#datetime.date.fromisocalendar">fromisocalendar</a></li>
+<li><a target="_blank" rel="noopener" href="https://technology.blog.gov.uk/2021/03/24/how-we-fixed-a-strange-week-year-bug/">GOV.UK Pay 团队遇到的跨年问题</a>，同一个日期在不同地区设置下显示出了不同的年份。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/" rel="tag"># 回归测试</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/ISO-8601/" rel="tag"># ISO 8601</a>
+              <a href="/tags/%E6%97%A5%E6%9C%9F%E5%A4%84%E7%90%86/" rel="tag"># 日期处理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/sql-missing-row/" rel="prev" title="SQL 从 5 条减到 1 条，怎么少了一篇文章？">
+                  <i class="fa fa-angle-left"></i> SQL 从 5 条减到 1 条，怎么少了一篇文章？
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2026 – 
+    <span itemprop="copyrightYear">2027</span>
+    <span class="with-love">
+      <i class="fa-solid fa-square"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">kyle</span>
+  </div><div class="reading-links"><a target="_blank" rel="noopener" href="https://github.com/potterbroom">GitHub</a><a href="/atom.xml" aria-label="RSS 订阅">RSS</a></div>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

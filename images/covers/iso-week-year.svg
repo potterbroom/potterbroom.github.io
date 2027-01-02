@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<title>2026-W53 · 12 月 28 日到 1 月 3 日</title>
+<defs>
+  <radialGradient id="bg" cx=".64" cy=".2" r=".9"><stop stop-color="#414141"/><stop offset="1" stop-color="#111"/></radialGradient>
+  <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#bdbdb8"/><stop offset=".38" stop-color="#f8f8f4"/><stop offset="1" stop-color="#c8c8c4"/></linearGradient>
+  <linearGradient id="wire"><stop stop-color="#555"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#797979"/></linearGradient>
+  <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle r="1.25" cx="2" cy="2" fill="#eee" opacity=".3"/></pattern>
+  <g id="pin"><circle r="12" fill="#161616"/><rect x="-7" y="-51" width="14" height="55" rx="7" stroke="#161616" fill="url(#wire)"/></g>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+<path d="M40 55h28M54 41v28M732 395h28M746 381v28" stroke="#eee" stroke-width="2"/>
+<g transform="translate(400 231) rotate(-9)" font-family="Helvetica,Arial,sans-serif" font-weight="700">
+  <path fill="#101010" d="M-248-116h536v294h-536z"/>
+  <path fill="#777" stroke="#151515" stroke-width="2" d="M-268-121h536v282h-536z"/>
+  <path fill="#bbb" stroke="#151515" stroke-width="2" d="M-268-129h536v282h-536z"/>
+  <rect x="-268" y="-137" width="536" height="282" fill="url(#paper)" stroke="#151515" stroke-width="2"/>
+  <g transform="translate(0 -109)"><use href="#pin" x="-217"/><use href="#pin" x="-155"/><use href="#pin" x="-93"/><use href="#pin" x="-31"/><use href="#pin" x="31"/><use href="#pin" x="93"/><use href="#pin" x="155"/><use href="#pin" x="217"/></g>
+  <path stroke="#181818" stroke-width="4" d="M-238-80H238"/>
+  <text x="-243" y="30" font-size="129" letter-spacing="-9" fill="#171717">W53</text>
+  <text x="238" y="29" font-size="44" text-anchor="end" letter-spacing="-2" fill="#171717">2026</text>
+  <path fill="#1b1b1a" d="M-238 50H34v64h-272z"/><path fill="#ff681b" d="M34 50h204v64H34z"/>
+  <g font-size="34" text-anchor="middle"><text x="-204" y="94" fill="#f7f7f4">28</text><text x="-136" y="94" fill="#f7f7f4">29</text><text x="-68" y="94" fill="#f7f7f4">30</text><text x="0" y="94" fill="#f7f7f4">31</text><text x="68" y="94" fill="#141414">01</text><text x="136" y="94" fill="#141414">02</text><text x="204" y="94" fill="#141414">03</text></g>
+  <path d="M34 39v88" stroke="#161616" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+</svg>
